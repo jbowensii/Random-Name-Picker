@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -23,7 +24,8 @@ import butterknife.OnClick;
 public class NameListsAdapter extends RecyclerView.Adapter<NameListsAdapter.NameListViewHolder> {
 
     private final Comparator<ListDO> LIST_SORTER =
-            (listOne, listTwo) -> listOne.getName().toLowerCase().compareTo(listTwo.getName().toLowerCase());
+            (listOne, listTwo) -> listOne.getName().toLowerCase(Locale.ROOT)
+                    .compareTo(listTwo.getName().toLowerCase(Locale.ROOT));
 
     public interface Delegate {
         void onItemClick(ListDO listDO);

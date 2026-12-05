@@ -266,9 +266,8 @@ public class HomeActivity extends AppCompatActivity implements
             Uri uri = data.getData();
 
             // Persist ability to read from this file
-            int takeFlags = data.getFlags()
-                    & (Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
             getContentResolver().takePersistableUriPermission(uri, takeFlags);
 
             String uriString = uri.toString();

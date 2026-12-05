@@ -72,7 +72,10 @@ public class FileImportManager {
 
             String listNameText = "";
             if (cursor != null && cursor.moveToFirst()) {
-                String displayName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
+                int displayNameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                String displayName = (displayNameColumn >= 0)
+                        ? cursor.getString(displayNameColumn)
+                        : "";
                 listNameText = displayName.replace(".txt", "");
                 cursor.close();
             }
@@ -120,7 +123,10 @@ public class FileImportManager {
 
             String listNameText = "";
             if (cursor != null && cursor.moveToFirst()) {
-                String displayName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
+                int displayNameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                String displayName = (displayNameColumn >= 0)
+                        ? cursor.getString(displayNameColumn)
+                        : "";
                 listNameText = displayName.replace(".csv", "");
                 cursor.close();
             }

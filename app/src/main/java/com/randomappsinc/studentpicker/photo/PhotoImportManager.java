@@ -93,9 +93,8 @@ public class PhotoImportManager {
                 data.getData();
 
                 // Persist ability to read from this file
-                int takeFlags = data.getFlags()
-                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
-                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
                 context.getContentResolver().takePersistableUriPermission(data.getData(), takeFlags);
 
                 try {

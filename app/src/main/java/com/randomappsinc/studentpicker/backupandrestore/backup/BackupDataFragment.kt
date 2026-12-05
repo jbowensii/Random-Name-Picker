@@ -137,8 +137,7 @@ class BackupDataFragment : Fragment() {
                 backupDataListener.onBackupFailed()
             } else {
                 // Persist ability to read/write to this file
-                val takeFlags = (resultData.flags
-                    and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION))
+                val takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 context.contentResolver.takePersistableUriPermission(uri, takeFlags)
 
                 BackupDataManager.setBackupUri(context, uri.toString())

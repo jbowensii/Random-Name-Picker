@@ -1,6 +1,7 @@
 package com.randomappsinc.studentpicker.utils;
 
 import android.text.TextUtils;
+import java.util.Locale;
 
 public class StringUtil {
 
@@ -18,7 +19,7 @@ public class StringUtil {
                 capitalizedVersion.append(" ");
             }
             capitalizedVersion
-                    .append(first.toUpperCase())
+                    .append(first.toUpperCase(Locale.ROOT))
                     .append(restOfWord);
         }
         return capitalizedVersion.toString();
