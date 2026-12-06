@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <integer name="default_anim_length">250</integer>
-    <integer name="shorter_anim_length">150</integer>
+    <!-- Reduced from 250ms to 150ms to make activity transitions feel snappier
+         (issue #51: activity animations were super laggy). -->
+    <integer name="default_anim_length">150</integer>
+    <!-- Reduced from 150ms to 100ms for the same reason. -->
+    <integer name="shorter_anim_length">100</integer>
 </resources>
