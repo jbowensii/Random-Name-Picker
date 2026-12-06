@@ -59,8 +59,13 @@ public class DataSource {
         // Historical safety: ensure group-making columns exist on older installations.
         // onUpgrade() handles this for version bumps, but this defensive call covers databases
         // that were created before group columns were added and never re-upgraded.
+        // Open, run the defensive migration, then close so we don't leak a database handle.
         SQLiteDatabase writableDb = dbHelper.getWritableDatabase();
-        dbHelper.addGroupColumns(writableDb);
+        try {
+            dbHelper.addGroupColumns(writableDb);
+        } finally {
+            writableDb.close();
+        }
     }
 
     // ========================================================================================

@@ -74,7 +74,7 @@ object JSONUtils {
      */
     @JvmStatic
     fun extractNamesHistory(namesArrayText: String?): List<NameDO> {
-        if (TextUtils.isEmpty(namesArrayText)) {
+        if (namesArrayText == null || namesArrayText.isEmpty()) {
             return emptyList()
         }
         val alreadyChosenNames: MutableList<NameDO> = ArrayList()
@@ -151,6 +151,9 @@ object JSONUtils {
      * @return the list of ListDO objects, or an empty list if parsing fails
      */
     fun deserializeNameListsJson(nameListsJson: String?): List<ListDO> {
+        if (nameListsJson == null || nameListsJson.isEmpty()) {
+            return emptyList()
+        }
         val listDOs = ArrayList<ListDO>()
         try {
             val nameListsArray = JSONArray(nameListsJson)

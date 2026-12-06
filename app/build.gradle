@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'jacoco'
+
+jacoco {
+    toolVersion = "0.8.12"
+}
 
 android {
     compileSdk 34
@@ -45,6 +50,13 @@ android {
     viewBinding {
         enabled = true
     }
+    
+    testOptions {
+        unitTests {
+            // Pure JVM tests — no Android resources needed
+            returnDefaultValues = true
+        }
+    }
 }
 
 dependencies {
@@ -72,4 +84,36 @@ dependencies {
     implementation ('com.github.chrisbanes:PhotoView:2.1.4') {
         exclude group: 'com.android.support'
     }
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.3.1'
+    testImplementation 'org.robolectric:robolectric:4.11'
+    testImplementation 'org.json:json:20231013'
+    testImplementation 'androidx.test:core:1.5.0'
+    testImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
+
+def coverageSourceDirs = [
+        "$projectDir/src/main/java"
+]
+
+tasks.withType(Test) {
+    systemProperty 'robolectric.instrumentedPackages', 'android'
+    systemProperty 'robolectric.dependency.mode', 'local-environment-retriever'
+}
+
+task jacocoTestReport(type: JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+    executionData = fileTree(dir: "$buildDir/jacoco", include: "*.exec")
+    sourceDirectories = files(coverageSourceDirs)
+    classDirectories = files(
+            files("$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes").builtBy('compileDebugJavaWithJavac'),
+            files("$buildDir/tmp/kotlin-classes/debug").builtBy('compileDebugKotlin')
+    )
+    reports {
+        html.destination = file("$buildDir/reports/jacoco")
+    }
+    onlyIf = { true }
 }

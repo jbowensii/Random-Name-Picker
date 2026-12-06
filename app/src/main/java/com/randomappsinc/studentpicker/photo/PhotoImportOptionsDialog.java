@@ -46,7 +46,7 @@ public class PhotoImportOptionsDialog {
     }
 
     private Activity getActivity() {
-        return (Activity) context;
+        return context instanceof Activity ? (Activity) context : null;
     }
 
     /**

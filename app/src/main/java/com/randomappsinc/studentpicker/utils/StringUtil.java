@@ -6,10 +6,10 @@ import java.util.Locale;
 public class StringUtil {
 
     public static String capitalizeWords(String input) {
-        String[] words = input.split("\\s+");
+        String[] words = input.split("\s+");
         StringBuilder capitalizedVersion = new StringBuilder();
         for (String word : words) {
-            if (TextUtils.isEmpty(word)) {
+            if (word == null || word.isEmpty()) {
                 continue;
             }
 

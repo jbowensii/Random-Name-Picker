@@ -70,7 +70,7 @@ public class DuplicationDialog {
                 .positiveText(R.string.add) // "Add" -> "Submit" via string resource
                 .onPositive((dialogInterface, which) -> {
                     String input = inputEditText.getText().toString().trim();
-                    int newTotalAmount = TextUtils.isEmpty(input) ? 0 : Integer.parseInt(input);
+                    int newTotalAmount = parseAmountSafely(input);
                     listener.onDuplicationSubmitted(
                             currentName.getId(), currentName.getName(), newTotalAmount);
                 })
@@ -78,6 +78,22 @@ public class DuplicationDialog {
 
         // Cap the amount at 3 digits so the user can't enter 999999 copies.
         // The filter is applied in show() once we have the EditText reference.
+    }
+
+    /**
+     * Parses the user's numeric input into an int, returning 0 if the input is empty
+     * or not a valid number. The EditText is already constrained to digits via
+     * InputType.TYPE_CLASS_NUMBER and a LengthFilter, but this is defensive.
+     */
+    private static int parseAmountSafely(String input) {
+        if (TextUtils.isEmpty(input)) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     /**
@@ -115,7 +131,7 @@ public class DuplicationDialog {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String input = s.toString().trim();
-                int requestedAmount = TextUtils.isEmpty(input) ? 0 : Integer.parseInt(input);
+                int requestedAmount = parseAmountSafely(input);
                 boolean changed = requestedAmount != currentName.getAmount();
                 boolean valid = changed && requestedAmount >= 0;
                 dialog.getActionButton(DialogAction.POSITIVE).setEnabled(valid);
