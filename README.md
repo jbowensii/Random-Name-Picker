@@ -24,6 +24,52 @@ class that is intentionally excluded from version control. This fork:
 - Replaces the defunct `jcenter()` repository with `mavenCentral()`
 - Provides a `PremiumBackdoor.java` template (see below) so developers can set their own
   premium unlock password
+- Includes a comprehensive unit test suite (33 test files, 89 tests) runnable with
+  `gradlew.bat testDebugUnitTest`. All tests pass. Jacoco coverage report is generated
+  with `gradlew.bat jacocoTestReport`.
+
+The project includes a growing unit test suite (33 test files, 89 tests) covering
+choosing logic, group creation, data models, backup/restore JSON serialization,
+database operations, premium features, theme, export, speech, home, list page, editing,
+settings, presentation, import, common utilities, and string/name/JSON/time/random
+utilities.
+
+### Running Tests
+
+```cmd
+gradlew.bat testDebugUnitTest
+```
+
+All tests must pass before committing. To generate a Jacoco code coverage report:
+
+```cmd
+gradlew.bat jacocoTestReport
+```
+
+Coverage report HTML is written to `app/build/reports/jacoco/index.html`.
+
+### Test File Organization
+
+| Directory | Packages covered |
+|-----------|-----------------|
+| `choosing/` | `ChoosingSettings` |
+| `common/` | `Constants`, `Language` |
+| `database/` | `DataSource` (Robolectric), `MySQLiteHelper` |
+| `editing/` | `DuplicationDialog`, `DeleteNameDialog`, `EditNameListAdapter`, `NameCreationAutoCompleteAdapter`, `NameEditChoicesDialog`, `NameListImporterDialog`, `RenameDialog` |
+| `export/` | `CsvExporter`, `TxtExporter` |
+| `grouping/` | `GroupMakingSettings` |
+| `importdata/` | `FileImportManager` |
+| `models/` | `ListDO`, `ListInfo`, `NameDO` |
+| `premium/` | `PremiumBackdoor`, `PremiumFeatureOpener` |
+| `presentation/` | `PresentationActivity` |
+| `settings/` | `SettingsFragment` |
+| `theme/` | `ThemeManager`, `ThemeMode` |
+| `utils/` | `FileUtils`, `JSONUtils`, `NameUtils`, `PreferencesManager`, `RandomUtils`, `StringUtil`, `TimeUtils` |
+| `backupandrestore/` | `BackupDataManager`, `RestoreDataManager` |
+
+Note: `PremiumBackdoor.java` in `app/src/main/java/.../premium/` is intentionally
+excluded from version control via `.gitignore`. Developers must create their own copy
+with their own `PASSWORD` constant (see "The Code Doesn't Compile?" above).
 
 ## The Code Doesn't Compile?
 
