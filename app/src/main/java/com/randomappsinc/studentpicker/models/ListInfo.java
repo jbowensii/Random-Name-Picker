@@ -41,7 +41,7 @@ public class ListInfo {
     private Map<String, NameDO> nameMap;
     private List<String> uniqueNames;
     private int numInstances;
-    private List<String> nameHistory;
+    private List<NameDO> nameHistory;
 
     /**
      * Creates a fully populated choosing state.
@@ -55,7 +55,7 @@ public class ListInfo {
             Map<String, NameDO> nameMap,
             List<String> uniqueNames,
             int numInstances,
-            List<String> history) {
+            List<NameDO> history) {
         this.nameMap = nameMap;
         this.uniqueNames = uniqueNames;
         this.numInstances = numInstances;
@@ -66,7 +66,7 @@ public class ListInfo {
         return nameMap;
     }
 
-    public List<String> getNameHistory() {
+    public List<NameDO> getNameHistory() {
         return nameHistory;
     }
 
@@ -186,8 +186,9 @@ public class ListInfo {
         int namesToAdd = Math.min(settings.getNumNamesToChoose(), allNames.size());
         for (int i = 0; i < namesToAdd; i++) {
             String chosenName = allNames.get(i);
+            NameDO chosenNameDO = nameMap.get(chosenName);
             chosenNames.add(chosenName);
-            nameHistory.add(chosenName);
+            nameHistory.add(chosenNameDO);
             if (!settings.getWithReplacement()) {
                 removeNames(chosenName, 1);
             }
@@ -213,8 +214,9 @@ public class ListInfo {
         int namesToAdd = Math.min(settings.getNumNamesToChoose(), allNames.size());
         for (int i = 0; i < namesToAdd; i++) {
             String chosenName = allNames.get(i);
-            chosenNames.add(nameMap.get(chosenName));
-            nameHistory.add(chosenName);
+            NameDO chosenNameDO = nameMap.get(chosenName);
+            chosenNames.add(chosenNameDO);
+            nameHistory.add(chosenNameDO);
             if (!settings.getWithReplacement()) {
                 removeNames(chosenName, 1);
             }

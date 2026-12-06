@@ -40,44 +40,53 @@ object JSONUtils {
     private const val LIST_NAME = "listName"
     private const val NAME = "name"
     private const val AMOUNT = "amount"
+    private const val PHOTO_URI = "photoUri"
 
     /**
-     * Converts a list of chosen-name strings into a JSON array string.
+     * Converts a list of chosen-name objects into a JSON array string.
      * <p>
-     * Used to persist the choosing history (which names have been picked) so it can be stored
-     * in the database and restored later.
+     * Used to persist the choosing history (which names have been picked, along with their
+     * photo URIs) so it can be stored in the database and restored later.
      *
-     * @param chosenNames the names to serialize
-     * @return a JSON array string like `["Alice","Bob","Carol"]`
+     * @param chosenNames the NameDO objects to serialize
+     * @return a JSON array string like `[{"name":"Alice","photoUri":null},...]`
      */
     @JvmStatic
-    fun namesArrayToJsonString(chosenNames: List<String>): String {
+    fun namesArrayToJsonString(chosenNames: List<NameDO>): String {
         val alreadyChosenNamesArray = JSONArray()
         for (alreadyChosenName in chosenNames) {
-            alreadyChosenNamesArray.put(alreadyChosenName)
+            val nameJson = JSONObject()
+            nameJson.put(NAME, alreadyChosenName.name)
+            nameJson.put(PHOTO_URI, alreadyChosenName.photoUri)
+            alreadyChosenNamesArray.put(nameJson)
         }
         return alreadyChosenNamesArray.toString()
     }
 
     /**
-     * Parses a JSON array string back into a list of name strings.
+     * Parses a JSON array string back into a list of NameDO objects.
      * <p>
      * The inverse of namesArrayToJsonString(). If the input is null, empty, or malformed JSON,
      * returns an empty list rather than throwing — the caller can treat that as "no history."
      *
      * @param namesArrayText a JSON array string, or null/empty
-     * @return the list of names, or an empty list if parsing fails
+     * @return the list of NameDO objects (name + photoUri), or an empty list if parsing fails
      */
     @JvmStatic
-    fun extractNamesHistory(namesArrayText: String?): List<String> {
+    fun extractNamesHistory(namesArrayText: String?): List<NameDO> {
         if (TextUtils.isEmpty(namesArrayText)) {
             return emptyList()
         }
-        val alreadyChosenNames: MutableList<String> = ArrayList()
+        val alreadyChosenNames: MutableList<NameDO> = ArrayList()
         try {
             val namesArray = JSONArray(namesArrayText)
             for (i in 0 until namesArray.length()) {
-                alreadyChosenNames.add(namesArray.getString(i))
+                val nameJson = namesArray.getJSONObject(i)
+                val nameDo = NameDO().apply {
+                    name = nameJson.getString(NAME)
+                    photoUri = nameJson.optString(PHOTO_URI).takeIf { it.isNotEmpty() }
+                }
+                alreadyChosenNames.add(nameDo)
             }
         } catch (ignored: JSONException) {
         }

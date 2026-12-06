@@ -384,7 +384,7 @@ public class DataSource {
                 null,
                 null,
                 null);
-        List<String> namesHistory = new ArrayList<>();
+        List<NameDO> namesHistory = new ArrayList<>();
         if (historyCursor.moveToFirst()) {
             String namesHistoryJsonBlurb = historyCursor.getString(0);
             namesHistory.addAll(JSONUtils.extractNamesHistory(namesHistoryJsonBlurb));
