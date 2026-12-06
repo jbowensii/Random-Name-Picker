@@ -24,15 +24,19 @@ class that is intentionally excluded from version control. This fork:
 - Replaces the defunct `jcenter()` repository with `mavenCentral()`
 - Provides a `PremiumBackdoor.java` template (see below) so developers can set their own
   premium unlock password
-- Includes a comprehensive unit test suite (33 test files, 89 tests) runnable with
+- Includes JaCoCo offline instrumentation so Robolectric tests register in code coverage
+- Extracts pure-Java presenters out of Android Activities/Adapters across all packages
+  (choosing, editing, grouping, home, listpage, importdata, premium, backupandrestore,
+  settings, speech, presentation, photo, views)
+- Includes a comprehensive unit test suite (~135 test files, 520+ tests) runnable with
   `gradlew.bat testDebugUnitTest`. All tests pass. Jacoco coverage report is generated
   with `gradlew.bat jacocoTestReport`.
+- Bumped app version to **5.0.0**
 
-The project includes a growing unit test suite (33 test files, 89 tests) covering
-choosing logic, group creation, data models, backup/restore JSON serialization,
-database operations, premium features, theme, export, speech, home, list page, editing,
-settings, presentation, import, common utilities, and string/name/JSON/time/random
-utilities.
+The project includes a growing unit test suite covering choosing logic, group creation,
+data models, backup/restore JSON serialization, database operations, premium features,
+theme, export, speech, home, list page, editing, settings, presentation, import, common
+utilities, and string/name/JSON/time/random utilities.
 
 ### Running Tests
 
@@ -48,24 +52,33 @@ gradlew.bat jacocoTestReport
 
 Coverage report HTML is written to `app/build/reports/jacoco/index.html`.
 
+**Current coverage:** ~48% instruction coverage across app-owned classes (up from ~15%).
+Coverage is tracked per-package in `app/build/reports/jacoco/com.randomappsinc.studentpicker.*/index.html`.
+
 ### Test File Organization
 
 | Directory | Packages covered |
 |-----------|-----------------|
-| `choosing/` | `ChoosingSettings` |
-| `common/` | `Constants`, `Language` |
-| `database/` | `DataSource` (Robolectric), `MySQLiteHelper` |
-| `editing/` | `DuplicationDialog`, `DeleteNameDialog`, `EditNameListAdapter`, `NameCreationAutoCompleteAdapter`, `NameEditChoicesDialog`, `NameListImporterDialog`, `RenameDialog` |
-| `export/` | `CsvExporter`, `TxtExporter` |
-| `grouping/` | `GroupMakingSettings` |
-| `importdata/` | `FileImportManager` |
+| `choosing/` | `NameChoosingPresenter`, `NameChoosingActivity` (Robolectric), `ChoosingSettings`, `ChoicesDisplayDialog`, `NameChoosingAdapter`, `NameChoosingHistoryManager` |
+| `common/` | `Constants`, `Language`, `StandardActivity` (Robolectric) |
+| `database/` | `DataSource` (Robolectric), `MySQLiteHelper`, `DatabaseTables`, `DatabaseColumns` |
+| `editing/` | `EditNameListPresenter`, `EditNameListActivity` (Robolectric), `DuplicationDialog`, `DeleteNameDialog`, `EditNameListAdapter`, `NameEditChoicesDialog`, `NameListImporterDialog`, `RenameDialog` |
+| `export/` | `CsvExporter` (plain + Robolectric), `TxtExporter` (plain + Robolectric) |
+| `grouping/` | `GroupMakingPresenter`, `GroupMakingActivity` (Robolectric), `GroupMakingSettings`, `GroupMakingAdapter` |
+| `home/` | `HomePresenter`, `HomeActivity` (Robolectric), `NameListsPresenter`, `NameListsAdapter` |
+| `importdata/` | `FileImportPresenter`, `FileImportManager`, `FileImportType`, `ImportFromFileActivity` (Robolectric), `PhotoImportPresenter` |
+| `init/` | `MyApplication`, `SplashActivity` (Robolectric) |
+| `listpage/` | `ListLandingPagePresenter`, `ListLandingPageActivity` (Robolectric), `ListOptionsPresenter`, `ListOptionsAdapter`, fragment tests |
 | `models/` | `ListDO`, `ListInfo`, `NameDO` |
-| `premium/` | `PremiumBackdoor`, `PremiumFeatureOpener` |
-| `presentation/` | `PresentationActivity` |
-| `settings/` | `SettingsFragment` |
+| `photo/` | `PhotoUtilsPresenter`, `PhotoPresenter`, `PictureUtils` (Robolectric), `PictureFullViewActivity` (Robolectric), `PhotoImportManager`, `PhotoImportOptionsDialog` |
+| `premium/` | `PremiumPresenter`, `PremiumFeaturePresenter`, `PaymentPresenter`, `BuyPremiumActivity` (Robolectric), `PaymentManager`, `PremiumFeatureOpener` |
+| `presentation/` | `PresentationPresenter`, `PresentationActivity` (Robolectric), `PresentationManager`, `PresentationTextSizeDialog` |
+| `settings/` | `SettingsPresenter`, `SettingsFragment` (Robolectric), `SettingsAdapter` |
+| `speech/` | `SpeechPresenter`, `SpeechToTextPresenter`, `TextToSpeechPresenter`, `TextToSpeechManager` (Robolectric), `SpeechToTextManager` |
 | `theme/` | `ThemeManager`, `ThemeMode` |
-| `utils/` | `FileUtils`, `JSONUtils`, `NameUtils`, `PreferencesManager`, `RandomUtils`, `StringUtil`, `TimeUtils` |
-| `backupandrestore/` | `BackupDataManager`, `RestoreDataManager` |
+| `utils/` | `FileUtils`, `JSONUtils`, `NameUtils`, `PreferencesManager`, `RandomUtils`, `StringUtil`, `TimeUtils`, `UIUtils`, `PermissionUtils` |
+| `backupandrestore/` | `BackupRestorePresenter`, `BackupDataManager`, `RestoreDataManager` |
+| `views/` | `BottomNavigationPresenter`, `BottomNavigationView` |
 
 Note: `PremiumBackdoor.java` in `app/src/main/java/.../premium/` is intentionally
 excluded from version control via `.gitignore`. Developers must create their own copy
