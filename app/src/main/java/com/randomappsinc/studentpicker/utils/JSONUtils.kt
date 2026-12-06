@@ -8,13 +8,48 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.util.*
 
+/**
+ * Utility class for converting between the app's name-list data objects and JSON strings.
+ * <p>
+ * JSONUtils is used by the backup/restore feature to serialize the entire database to a JSON
+ * string (for saving to a file or cloud storage) and to deserialize that string back into
+ * in-memory objects when restoring.
+ * <p>
+ * It is declared as a Kotlin `object`, which means it is a singleton — there is exactly one
+ * instance shared across the whole app. Its methods are also annotated with `@JvmStatic` where
+ * called from Java, so Java code can call them as static methods (e.g.
+ * `JSONUtils.namesArrayToJsonString(list)`).
+ * <p>
+ * For a CS graduate:
+ *   - Singleton pattern: `object` in Kotlin creates a class with a single instance. Use it for
+ *     stateless utility classes or shared managers so you don't pass instances around.
+ *   - @JvmStatic: tells the Kotlin compiler to generate a static method on the JVM class so
+ *     Java callers can use `ClassName.method()` syntax instead of `INSTANCE.method()`.
+ *   - JSONArray / JSONObject: Android's JSON APIs. A JSONArray is an ordered list of values; a
+ *     JSONObject is a map of string keys to values. They throw JSONException on malformed input,
+ *     which we catch and handle gracefully.
+ *   - TextUtils.isEmpty(): checks whether a string is null or zero-length. Safe to call on null.
+ *   - MutableList / ArrayList: Kotlin's List is read-only by default; use MutableList (or
+ *     ArrayList) when you need to add elements.
+ */
 object JSONUtils {
 
+    // JSON key names used when serializing/deserializing. Keeping them as constants prevents
+    // typos from causing silent data loss during backup/restore.
     private const val NAME_LIST = "nameList"
     private const val LIST_NAME = "listName"
     private const val NAME = "name"
     private const val AMOUNT = "amount"
 
+    /**
+     * Converts a list of chosen-name strings into a JSON array string.
+     * <p>
+     * Used to persist the choosing history (which names have been picked) so it can be stored
+     * in the database and restored later.
+     *
+     * @param chosenNames the names to serialize
+     * @return a JSON array string like `["Alice","Bob","Carol"]`
+     */
     @JvmStatic
     fun namesArrayToJsonString(chosenNames: List<String>): String {
         val alreadyChosenNamesArray = JSONArray()
@@ -24,6 +59,15 @@ object JSONUtils {
         return alreadyChosenNamesArray.toString()
     }
 
+    /**
+     * Parses a JSON array string back into a list of name strings.
+     * <p>
+     * The inverse of namesArrayToJsonString(). If the input is null, empty, or malformed JSON,
+     * returns an empty list rather than throwing — the caller can treat that as "no history."
+     *
+     * @param namesArrayText a JSON array string, or null/empty
+     * @return the list of names, or an empty list if parsing fails
+     */
     @JvmStatic
     fun extractNamesHistory(namesArrayText: String?): List<String> {
         if (TextUtils.isEmpty(namesArrayText)) {
@@ -40,6 +84,15 @@ object JSONUtils {
         return alreadyChosenNames
     }
 
+    /**
+     * Serializes a list of ListDO objects (each containing its names) into a JSON string.
+     * <p>
+     * Used by the backup feature to save all lists and names to a single string that can be
+     * written to a file.
+     *
+     * @param listDOs the lists to serialize
+     * @return a JSON array string representing all lists and their names
+     */
     fun serializeNameList(listDOs: List<ListDO>): String {
         val nameListArray = JSONArray()
         for (listDO in listDOs) {
@@ -51,6 +104,12 @@ object JSONUtils {
         return nameListArray.toString()
     }
 
+    /**
+     * Converts a single ListDO into a JSONObject containing its name and its names.
+     *
+     * @param listDO the list to convert
+     * @return a JSONObject, or null if serialization fails
+     */
     private fun createNameListJson(listDO: ListDO): JSONObject? {
         try {
             val nameListJsonObject = JSONObject().apply {
@@ -73,6 +132,15 @@ object JSONUtils {
         }
     }
 
+    /**
+     * Deserializes a JSON string back into a list of ListDO objects.
+     * <p>
+     * Used by the restore feature to rebuild all lists and names from a backup file. If the
+     * JSON is malformed, returns an empty list rather than crashing.
+     *
+     * @param nameListsJson a JSON array string, or null
+     * @return the list of ListDO objects, or an empty list if parsing fails
+     */
     fun deserializeNameListsJson(nameListsJson: String?): List<ListDO> {
         val listDOs = ArrayList<ListDO>()
         try {
@@ -85,6 +153,12 @@ object JSONUtils {
         return listDOs
     }
 
+    /**
+     * Reads a single list JSONObject and returns a populated ListDO with its names.
+     *
+     * @param nameListJson the JSONObject for one list
+     * @return a ListDO with name and namesInList populated
+     */
     private fun getNameListFromJson(nameListJson: JSONObject): ListDO {
         val listDO = ListDO()
         try {
@@ -101,8 +175,7 @@ object JSONUtils {
                 nameDOs.add(nameDo)
             }
             listDO.namesInList = nameDOs
-        }
-        catch (ignored: JSONException) {}
+        } catch (ignored: JSONException) {}
         return listDO
     }
 }

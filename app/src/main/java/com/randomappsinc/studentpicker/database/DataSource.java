@@ -23,6 +23,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Central data access object (DAO) for the Random Name Picker app.
+ * <p>
+ * DataSource is the single class that every screen uses to read from and write to the app's
+ * SQLite database. It encapsulates all SQL so that the rest of the app (activities, fragments,
+ * dialogs, adapters) never touches raw database calls directly.
+ * <p>
+ * Responsibilities include:
+ *   - CRUD operations for name lists (create, read, update, delete)
+ *   - CRUD operations for individual names within a list
+ *   - Persisting and restoring "choosing state" (which names have been picked, TTS settings, etc.)
+ *   - Importing names from one list into another
+ *   - Looking up choosing messages and speech-language preferences
+ * <p>
+ * Key concepts for a CS graduate to understand here:
+ *   - ContentValues: Android's key-value container used for SQL INSERT and UPDATE operations
+ *   - SQLiteDatabase: Android's wrapper around SQLite; provides query(), insert(), update(),
+ *     delete(), and rawQuery() methods
+ *   - Cursor: the result set returned by a SELECT query; iterate with moveToFirst()/moveToNext()
+ *   - open()/close(): obtain a writable/readable database handle from the SQLiteOpenHelper and
+ *     release it when done. Every public method opens, does its work, then closes.
+ *   - Database abstraction: keeping all SQL in one class makes the app easier to maintain,
+ *     test, and evolve without scattering raw SQL across the UI layer.
+ */
 public class DataSource {
 
     // Database fields
@@ -32,20 +56,49 @@ public class DataSource {
     public DataSource(Context context) {
         dbHelper = new MySQLiteHelper(context);
 
-        // We botched the database upgrade for group settings, so we need this safety for a while
-        dbHelper.addGroupColumns();
+        // Historical safety: ensure group-making columns exist on older installations.
+        // onUpgrade() handles this for version bumps, but this defensive call covers databases
+        // that were created before group columns were added and never re-upgraded.
+        SQLiteDatabase writableDb = dbHelper.getWritableDatabase();
+        dbHelper.addGroupColumns(writableDb);
     }
 
-    // Open connection to database
+    // ========================================================================================
+    // Connection management
+    // ========================================================================================
+
+    /**
+     * Obtains a writable handle to the SQLite database.
+     * <p>
+     * Call this before any write operation (insert, update, delete). Must be paired with a call
+     * to close() when finished to avoid leaking database connections.
+     *
+     * @throws SQLException if the database cannot be opened for writing
+     */
     private void open() throws SQLException {
         database = dbHelper.getWritableDatabase();
     }
 
-    // Terminate connection to database
+    /**
+     * Releases the database handle obtained by open().
+     * <p>
+     * Always call this after finishing a sequence of database operations to return the connection
+     * to the pool and avoid resource leaks.
+     */
     private void close() {
         dbHelper.close();
     }
 
+    // ========================================================================================
+    // Name list CRUD operations
+    // ========================================================================================
+
+    /**
+     * Returns the display name of a list, given its database ID.
+     *
+     * @param listId the primary key of the list in the Lists table
+     * @return the list's name, or an empty string if no such list exists
+     */
     public String getListName(int listId) {
         open();
         String[] columns = {DatabaseColumns.LIST_NAME};
@@ -62,6 +115,11 @@ public class DataSource {
         return listName;
     }
 
+    /**
+     * Returns the total number of name lists stored in the database.
+     *
+     * @return the row count of the Lists table
+     */
     public long getNumLists() {
         open();
         long numLists = DatabaseUtils.queryNumEntries(
@@ -70,15 +128,23 @@ public class DataSource {
         return numLists;
     }
 
+    /**
+     * Returns all name lists whose names match the given search term (case-insensitive prefix).
+     *
+     * @param searchTerm text fragment to match; pass an empty string to return every list
+     * @return a list of ListDO objects, ordered by insertion (no sort specified in the query)
+     */
     public List<ListDO> getNameLists(String searchTerm) {
         List<ListDO> lists = new ArrayList<>();
         open();
         Cursor cursor;
         if (TextUtils.isEmpty(searchTerm)) {
+            // No filter: return every list
             String[] columns = {DatabaseColumns.ID, DatabaseColumns.LIST_NAME};
             cursor = database.query(DatabaseTables.LISTS, columns, null,
                     null, null, null, null);
         } else {
+            // Filter: names that start with the search term, case-insensitive
             cursor = database.rawQuery("SELECT * FROM " + DatabaseTables.LISTS + " WHERE " +
                     DatabaseColumns.LIST_NAME + " like ? COLLATE NOCASE",
                     new String[] {searchTerm + "%"});
@@ -91,6 +157,12 @@ public class DataSource {
         return lists;
     }
 
+    /**
+     * Creates a new empty name list in the database.
+     *
+     * @param newListName the display name for the new list (e.g. "Period 3 Students")
+     * @return a ListDO object containing the new list's auto-generated ID and its name
+     */
     public ListDO addNameList(String newListName) {
         open();
         ContentValues values = new ContentValues();
@@ -100,23 +172,32 @@ public class DataSource {
         return new ListDO(result, newListName);
     }
 
+    /**
+     * Deletes a name list and every name belonging to it.
+     * <p>
+     * This performs a cascade delete: it removes the row from the Lists table and all child rows
+     * from both the Names table and the NamesInList table. The app does not rely on SQLite
+     * foreign-key cascade rules, so the deletion is done explicitly here.
+     *
+     * @param listId the database ID of the list to remove
+     */
     public void deleteList(int listId) {
         open();
         String[] whereArgs = {String.valueOf(listId)};
 
-        // Delete the list
+        // Delete the list row itself
         database.delete(
                 DatabaseTables.LISTS,
                 DatabaseColumns.ID + " = ?",
                 whereArgs);
 
-        // Delete the names in the list
+        // Delete all names associated with this list
         database.delete(
                 DatabaseTables.NAMES,
                 DatabaseColumns.LIST_ID + " = ?",
                 whereArgs);
 
-        // Delete the name list choosing state
+        // Delete all choosing-state rows for this list
         database.delete(
                 DatabaseTables.NAMES_IN_LIST,
                 DatabaseColumns.LIST_ID + " = ?",
@@ -125,6 +206,12 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Renames an existing list.
+     *
+     * @param listId  the database ID of the list to rename
+     * @param newName the new display name
+     */
     public void renameList(int listId, String newName) {
         open();
         ContentValues newValues = new ContentValues();
@@ -135,6 +222,14 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Returns every name list in the database, each populated with its names.
+     * <p>
+     * Uses a LEFT JOIN so that lists with no names are still included. This method is used by
+     * the backup feature to serialize the entire database to JSON.
+     *
+     * @return a list of ListDO objects, each containing its NameDO children
+     */
     public List<ListDO> getAllNameList() {
         Map<Integer, ListDO> allNamesMap = new HashMap<>();
         open();
@@ -169,6 +264,12 @@ public class DataSource {
         return new ArrayList<>(allNamesMap.values());
     }
 
+    /**
+     * Returns all names belonging to a specific list.
+     *
+     * @param listId the database ID of the list
+     * @return a list of NameDO objects, ordered alphabetically by name
+     */
     public List<NameDO> getNamesInList(int listId) {
         List<NameDO> nameDOs = new ArrayList<>();
         open();
@@ -194,6 +295,18 @@ public class DataSource {
         return nameDOs;
     }
 
+    /**
+     * Reconstructs the base (non-persisted) choosing state for a list.
+     * <p>
+     * Builds a ListInfo containing:
+     *   - a map from name -> NameDO (for O(1) lookup by name)
+     *   - a list of unique names (used for random selection)
+     *   - the total instance count (sum of all amounts)
+     *   - an empty history list (history is loaded separately by getChoosingStateListInfo)
+     *
+     * @param listId the database ID of the list
+     * @return a ListInfo populated with the list's names and amounts
+     */
     public ListInfo getListInfo(int listId) {
         Map<String, NameDO> nameMap = new HashMap<>();
         List<String> names = new ArrayList<>();
@@ -224,6 +337,17 @@ public class DataSource {
         return new ListInfo(nameMap, names, totalAmountOfNames, new ArrayList<>());
     }
 
+    /**
+     * Reconstructs the full choosing state for a list, including name history.
+     * <p>
+     * Unlike getListInfo(), this method also queries the NamesInList table (which stores the
+     * current, possibly mutated, choosing state) and reads the persisted name history from the
+     * Lists table. Used when the user returns to the choosing screen so their progress is
+     * preserved.
+     *
+     * @param listId the database ID of the list
+     * @return a fully populated ListInfo including name history
+     */
     public ListInfo getChoosingStateListInfo(int listId) {
         Map<String, NameDO> nameMap = new HashMap<>();
         List<String> names = new ArrayList<>();
@@ -271,11 +395,37 @@ public class DataSource {
         return new ListInfo(nameMap, names, totalAmountOfNames, namesHistory);
     }
 
+    // ========================================================================================
+    // Name CRUD operations (within a list)
+    // ========================================================================================
+
+    /**
+     * Adds a name to a list, or increases its count if it already exists.
+     * <p>
+     * Writes to both the Names table (the canonical name list) and the NamesInList table
+     * (the current choosing state). Each table tracks how many times a name should appear
+     * in random choosing via the "amount" column.
+     *
+     * @param name   the student's name
+     * @param amount how many instances of this name to add
+     * @param listId the database ID of the list
+     */
     public void addNames(String name, int amount, int listId) {
         addNamesInternal(name, amount, listId, DatabaseTables.NAMES);
         addNamesInternal(name, amount, listId, DatabaseTables.NAMES_IN_LIST);
     }
 
+    /**
+     * Internal helper that inserts or updates a single row in one of the name tables.
+     * <p>
+     * If the name already exists in the given table for the given list, its amount is increased.
+     * Otherwise a new row is inserted.
+     *
+     * @param name     the name to add
+     * @param amount   how many instances to add
+     * @param listId   the database ID of the list
+     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
+     */
     private void addNamesInternal(String name, int amount, int listId, String tableName) {
         int currentAmount = getAmountOfName(name, listId, tableName);
 
@@ -297,11 +447,30 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Removes a given number of instances of a name from a list.
+     * <p>
+     * Applies to both the Names table and the NamesInList table. If the amount to remove is
+     * greater than or equal to the current count, the entire row is deleted. Otherwise the
+     * amount is decremented.
+     *
+     * @param name   the name to remove instances of
+     * @param amount how many instances to remove
+     * @param listId the database ID of the list
+     */
     public void removeNames(String name, int amount, int listId) {
         removeNamesInternal(name, amount, listId, DatabaseTables.NAMES);
         removeNamesInternal(name, amount, listId, DatabaseTables.NAMES_IN_LIST);
     }
 
+    /**
+     * Internal helper that decrements or deletes a single row in one of the name tables.
+     *
+     * @param name     the name to remove instances of
+     * @param amount   how many instances to remove
+     * @param listId   the database ID of the list
+     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
+     */
     private void removeNamesInternal(String name, int amount, int listId, String tableName) {
         int currentAmount = getAmountOfName(name, listId, tableName);
 
@@ -325,6 +494,14 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Looks up the current count (amount) of a name in a given table for a list.
+     *
+     * @param name     the name to look up
+     * @param listId   the database ID of the list
+     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
+     * @return the current amount, or 0 if the name does not exist in that table/list
+     */
     private int getAmountOfName(String name, int listId, String tableName) {
         open();
         String[] columns = {DatabaseColumns.NAME_COUNT};
@@ -342,6 +519,12 @@ public class DataSource {
         return 0;
     }
 
+    /**
+     * Returns names that start with the given prefix, used for auto-complete while typing.
+     *
+     * @param prefix the text the user has typed so far
+     * @return a list of matching name strings, ordered alphabetically
+     */
     public List<String> getMatchingNames(String prefix) {
         List<String> matchingNames = new ArrayList<>();
         open();
@@ -357,11 +540,36 @@ public class DataSource {
         return matchingNames;
     }
 
+    /**
+     * Renames some instances of a name to a new name.
+     * <p>
+     * Implemented as a remove followed by an add: it removes <code>amount</code> instances of
+     * <code>oldName</code> and adds <code>amount</code> instances of <code>newName</code>. This
+     * supports renaming only a subset of duplicates (e.g. rename 2 of 5 "John Doe" entries to
+     * "John Smith").
+     *
+     * @param oldName   the current name
+     * @param newName   the name to change to
+     * @param listId    the database ID of the list
+     * @param amount    how many instances to rename
+     */
     public void renamePeople(String oldName, String newName, int listId, int amount) {
         removeNames(oldName, amount, listId);
         addNames(newName, amount, listId);
     }
 
+    // ========================================================================================
+    // Choosing settings persistence
+    // ========================================================================================
+
+    /**
+     * Reads a list's choosing preferences from the database.
+     *
+     * @param listId the database ID of the list
+     * @return a ChoosingSettings object populated with stored values (presentation mode,
+     *         with-replacement, automatic TTS, show-as-list, number of names to choose,
+     *         speech language, prevent duplicates)
+     */
     public ChoosingSettings getChoosingSettings(int listId) {
         open();
         String[] columns = {
@@ -393,6 +601,13 @@ public class DataSource {
         return choosingSettings;
     }
 
+    /**
+     * Reads group-making settings (names per group, number of groups) for a list.
+     *
+     * @param listId   the database ID of the list
+     * @param listSize the total number of name instances (used as a constructor argument)
+     * @return a GroupMakingSettings object with stored values
+     */
     public GroupMakingSettings getGroupMakingSettings(int listId, int listSize) {
         open();
         String[] columns = {
@@ -414,10 +629,21 @@ public class DataSource {
         return groupMakingSettings;
     }
 
+    /**
+     * Persists all choosing-related settings and state for a list back to the database.
+     * <p>
+     * Called when the user leaves the choosing screen so that the next time they return,
+     * their progress (which names remain, presentation mode, TTS language, etc.) is restored.
+     * First clears the NamesInList table for this list, then re-inserts the current state.
+     *
+     * @param listId          the database ID of the list
+     * @param listInfo        the current choosing state (name map, amounts, history)
+     * @param choosingSettings the user's choosing preferences
+     */
     public void saveNameListState(int listId, ListInfo listInfo, ChoosingSettings choosingSettings) {
         open();
 
-        // Persist names in list
+        // Persist names in list: clear existing choosing state, then re-insert current amounts
         String[] whereArgsToClearNamesState = {String.valueOf(listId)};
         database.delete(
                 DatabaseTables.NAMES_IN_LIST,
@@ -433,7 +659,7 @@ public class DataSource {
             database.insert(DatabaseTables.NAMES_IN_LIST, null, values);
         }
 
-        // Persist choosing settings
+        // Persist choosing settings as boolean/int columns (1 = true, 0 = false)
         ContentValues newValues = new ContentValues();
         newValues.put(
                 DatabaseColumns.PRESENTATION_MODE,
@@ -463,6 +689,12 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Persists group-making settings (names per group, number of groups) for a list.
+     *
+     * @param listId                the database ID of the list
+     * @param groupMakingSettings   the group-making settings to save
+     */
     public void saveGroupMakingSettingState(int listId, GroupMakingSettings groupMakingSettings) {
         open();
         ContentValues newValues = new ContentValues();
@@ -475,8 +707,23 @@ public class DataSource {
         String[] whereArgs = new String[]{String.valueOf(listId)};
         String whereStatement = DatabaseColumns.ID + " = ?";
         database.update(DatabaseTables.LISTS, newValues, whereStatement, whereArgs);
+
+        close();
     }
 
+    // ========================================================================================
+    // Import / list discovery helpers
+    // ========================================================================================
+
+    /**
+     * Returns all non-empty lists except the one currently being viewed.
+     * <p>
+     * Used by the "import names from another list" feature so the user can choose source lists.
+     * Performs an INNER JOIN between Lists and Names to exclude lists that have no names.
+     *
+     * @param listIdToExclude the list to exclude from results (the destination list)
+     * @return a list of ListDO objects that have at least one name
+     */
     public List<ListDO> getNonEmptyOtherLists(int listIdToExclude) {
         open();
         String query = "SELECT DISTINCT "
@@ -497,6 +744,15 @@ public class DataSource {
         return nameLists;
     }
 
+    /**
+     * Copies all names from one or more source lists into a destination list.
+     * <p>
+     * Aggregates duplicate names across source lists (summing their amounts), then writes the
+     * combined result into the receiving list using addNames().
+     *
+     * @param receivingListId   the destination list's database ID
+     * @param listsToImportFrom the source lists to copy names from
+     */
     public void importOtherLists(int receivingListId, List<ListDO> listsToImportFrom) {
         open();
         String[] columns = {
@@ -504,6 +760,7 @@ public class DataSource {
                 DatabaseColumns.NAME_COUNT
         };
 
+        // Build a dynamic WHERE clause: list_id = ? OR list_id = ? OR ...
         StringBuilder whereQuery = new StringBuilder();
         for (int i = 0; i < listsToImportFrom.size(); i++) {
             if (whereQuery.length() > 0) {
@@ -542,6 +799,16 @@ public class DataSource {
         }
     }
 
+    // ========================================================================================
+    // Choosing message and speech language
+    // ========================================================================================
+
+    /**
+     * Returns the custom choosing message for a list, if one was set.
+     *
+     * @param listId the database ID of the list
+     * @return the message string, or null if no custom message has been configured
+     */
     @Nullable
     public String getChoosingMessage(int listId) {
         open();
@@ -562,6 +829,12 @@ public class DataSource {
         return choosingMessage;
     }
 
+    /**
+     * Updates the custom choosing message for a list (premium feature).
+     *
+     * @param listId    the database ID of the list
+     * @param newMessage the custom message to display when names are chosen
+     */
     public void updateChoosingMessage(int listId, String newMessage) {
         open();
 
@@ -574,6 +847,12 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Updates the text-to-speech language preference for a list.
+     *
+     * @param listId       the database ID of the list
+     * @param speechLanguage a Language constant (e.g. Language.ENGLISH, Language.SPANISH)
+     */
     public void updateSpeechLanguage(int listId, @Language int speechLanguage) {
         open();
 
@@ -586,6 +865,12 @@ public class DataSource {
         close();
     }
 
+    /**
+     * Associates a photo URI with a name (premium feature).
+     *
+     * @param nameId   the database ID of the name
+     * @param photoUri the URI of the photo, or null to clear it
+     */
     public void updateNamePhoto(int nameId, String photoUri) {
         open();
 
