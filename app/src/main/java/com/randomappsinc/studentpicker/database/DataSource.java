@@ -495,6 +495,20 @@ public class DataSource {
     }
 
     /**
+     * Returns the current count (amount) of a name in a given list.
+     * <p>
+     * Used by the duplication dialog to compute how many copies to add or remove
+     * when the user adjusts a name's amount (issue #102).
+     *
+     * @param name   the name to look up
+     * @param listId the database ID of the list
+     * @return the current amount, or 0 if the name does not exist in the list
+     */
+    public int getAmountOfName(String name, int listId) {
+        return getAmountOfName(name, listId, DatabaseTables.NAMES);
+    }
+
+    /**
      * Looks up the current count (amount) of a name in a given table for a list.
      *
      * @param name     the name to look up

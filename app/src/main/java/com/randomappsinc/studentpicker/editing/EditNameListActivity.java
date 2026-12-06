@@ -182,9 +182,17 @@ public class EditNameListActivity extends AppCompatActivity implements
     }
 
     @Override
-    public void onDuplicationSubmitted(int nameId, String name, int amountToAdd) {
+    public void onDuplicationSubmitted(int nameId, String name, int newTotalAmount) {
         listHasChanged = true;
-        dataSource.addNames(name, amountToAdd, listId);
+        // Compute the delta between the requested total and the current amount.
+        // Positive delta -> add copies; negative delta -> remove copies.
+        int currentAmount = dataSource.getAmountOfName(name, listId);
+        int delta = newTotalAmount - currentAmount;
+        if (delta > 0) {
+            dataSource.addNames(name, delta, listId);
+        } else if (delta < 0) {
+            dataSource.removeNames(name, -delta, listId);
+        }
         List<NameDO> names = dataSource.getNamesInList(listId);
         namesAdapter.setNameList(names);
         UIUtils.showLongToast(R.string.clones_added, this);
