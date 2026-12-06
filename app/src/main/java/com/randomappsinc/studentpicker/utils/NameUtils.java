@@ -11,6 +11,7 @@ import com.randomappsinc.studentpicker.choosing.ChoosingSettings;
 import com.randomappsinc.studentpicker.database.DataSource;
 import com.randomappsinc.studentpicker.models.ListInfo;
 import com.randomappsinc.studentpicker.models.NameDO;
+import com.randomappsinc.studentpicker.utils.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -74,7 +75,7 @@ public class NameUtils {
         // Put names into lists until we have all the names we need or run out of names
         int totalNamesToAttemptToAdd = numGroups * namesPerGroup;
         int numNamesAdded = 0;
-        Collections.shuffle(allNames);
+        RandomUtils.shuffleSecure(allNames);
         while (numNamesAdded < Math.min(allNames.size(), totalNamesToAttemptToAdd)) {
             // Go through every list and add a single name. This will prevent uneven groups.
             for (List<String> nameList : groups) {

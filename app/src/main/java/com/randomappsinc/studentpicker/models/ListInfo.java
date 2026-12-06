@@ -1,6 +1,7 @@
 package com.randomappsinc.studentpicker.models;
 
 import com.randomappsinc.studentpicker.choosing.ChoosingSettings;
+import com.randomappsinc.studentpicker.utils.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -178,7 +179,7 @@ public class ListInfo {
         // If preventing duplicates, choose from unique names only. Otherwise choose from the
         // weighted long list where names with higher amounts appear more often.
         List<String> allNames = settings.getPreventDuplicates() ? new ArrayList<>(uniqueNames) : getLongList();
-        Collections.shuffle(allNames);
+        RandomUtils.shuffleSecure(allNames);
 
         List<String> chosenNames = new ArrayList<>();
 
@@ -206,7 +207,7 @@ public class ListInfo {
      */
     public List<NameDO> chooseNames(ChoosingSettings settings) {
         List<String> allNames = settings.getPreventDuplicates() ? new ArrayList<>(uniqueNames) : getLongList();
-        Collections.shuffle(allNames);
+        RandomUtils.shuffleSecure(allNames);
         List<NameDO> chosenNames = new ArrayList<>();
 
         int namesToAdd = Math.min(settings.getNumNamesToChoose(), allNames.size());
