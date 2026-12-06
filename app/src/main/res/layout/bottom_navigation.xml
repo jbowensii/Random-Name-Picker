@@ -21,7 +21,7 @@
         <com.joanzapata.iconify.widget.IconTextView
             android:id="@+id/add"
             android:text="@string/add_circle_icon"
-            android:textSize="40dp"
+            android:textSize="40sp"
             style="@style/bottom_navigation_item"
             />
 

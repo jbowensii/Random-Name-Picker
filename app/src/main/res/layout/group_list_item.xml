@@ -19,7 +19,7 @@
             android:id="@+id/group_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="17dp"
+            android:textSize="17sp"
             android:textColor="@color/text_title"
             android:padding="8dp"
             />
@@ -34,7 +34,7 @@
             android:id="@+id/group_names"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="15dp"
+            android:textSize="15sp"
             android:textColor="@color/text_normal"
             android:padding="8dp"
             />

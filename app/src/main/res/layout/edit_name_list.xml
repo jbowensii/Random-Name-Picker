@@ -51,7 +51,7 @@
             android:completionThreshold="1"
             android:padding="8dp"
             android:textColor="@color/text_normal"
-            android:textSize="17dp"
+            android:textSize="17sp"
             android:background="@drawable/rounded_blue_rectangle_border"
             android:singleLine="true"
             android:imeOptions="actionDone"

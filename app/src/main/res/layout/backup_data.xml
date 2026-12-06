@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:text="@string/backup_icon"
-            android:textSize="120dp"
+            android:textSize="120sp"
             android:textColor="@color/text_normal"
             />
 

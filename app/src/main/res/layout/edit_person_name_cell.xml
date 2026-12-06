@@ -25,7 +25,7 @@
         android:layout_height="60dp"
         android:text="@string/image_icon"
         android:textColor="@color/text_normal"
-        android:textSize="56dp"
+        android:textSize="56sp"
         android:visibility="gone"
         android:gravity="center"
         />
@@ -36,6 +36,6 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:textColor="@color/text_normal"
-        android:textSize="27dp"
+        android:textSize="27sp"
         />
 </LinearLayout>

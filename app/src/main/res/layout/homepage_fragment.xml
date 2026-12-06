@@ -27,7 +27,7 @@
             android:layout_height="48dp"
             android:gravity="center"
             android:text="@string/clear_icon"
-            android:textSize="24dp"
+            android:textSize="24sp"
             android:textColor="@color/text_normal"
             android:layout_alignParentEnd="true"
             />
