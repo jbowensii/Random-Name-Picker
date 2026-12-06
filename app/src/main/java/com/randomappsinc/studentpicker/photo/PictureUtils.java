@@ -7,7 +7,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.net.Uri;
 import android.os.Environment;
-import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
@@ -193,18 +192,23 @@ class PictureUtils {
         return inSampleSize;
     }
 
-    static void deleteFileWithUri(@Nullable String uri) {
-        if (TextUtils.isEmpty(uri)) {
+    /**
+     * Deletes the file identified by the given content URI.
+     * <p>
+     * Uses {@link ContentResolver#delete} so this works under scoped storage
+     * (Android 10+, API 29+) where {@link Environment#getExternalStorageDirectory()}
+     * is no longer accessible. The previous implementation reconstructed a filesystem
+     * path from the URI, which crashed on Android 11+ and was the root cause of the
+     * "app closes automatically" bug on Android 13 (issue #188).
+     *
+     * @param context the application context (used to obtain a ContentResolver)
+     * @param uri     the content URI (typically from FileProvider) of the file to delete
+     */
+    static void deleteFileWithUri(Context context, @Nullable Uri uri) {
+        if (context == null || uri == null) {
             return;
         }
-
-        String filePath = uri.substring(uri.lastIndexOf('/'));
-        String completePath = Environment.getExternalStorageDirectory().getPath()
-                + Constants.FILE_PROVIDER_PATH
-                + filePath;
-        File imageFile = new File(completePath);
-        if (imageFile.exists()) {
-            imageFile.delete();
-        }
+        int rowsDeleted = context.getContentResolver().delete(uri, null, null);
+        // rowsDeleted is informational; the URI may already be gone, which is not an error.
     }
 }

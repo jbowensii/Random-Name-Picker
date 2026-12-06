@@ -282,7 +282,7 @@ public class EditNameListActivity extends AppCompatActivity implements
                     UIUtils.showShortToast(R.string.processing_your_photo, this);
                     photoImportManager.processTakenPhoto(this);
                 } else if (resultCode == RESULT_CANCELED) {
-                    photoImportManager.deleteLastTakenPhoto();
+                    photoImportManager.deleteLastTakenPhoto(this);
                 }
                 break;
             case GALLERY_REQUEST_CODE:

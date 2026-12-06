@@ -113,9 +113,9 @@ public class PhotoImportManager {
         }
     }
 
-    public void deleteLastTakenPhoto() {
-        if (currentPhotoUri != null) {
-            PictureUtils.deleteFileWithUri(currentPhotoUri.toString());
+    public void deleteLastTakenPhoto(Context context) {
+        if (context != null && currentPhotoUri != null) {
+            PictureUtils.deleteFileWithUri(context, currentPhotoUri);
         }
     }
 }
