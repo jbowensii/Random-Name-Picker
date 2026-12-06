@@ -53,6 +53,7 @@
     <string name="name_history_cleared">Your chosen names history has been cleared.</string>
     <string name="name_history_copied">Your chosen names history has been copied to your clipboard.</string>
     <string name="name_history_photo_description">Student photo</string>
+    <string name="group_row_photo_description">Student photo</string>
 
     <string name="say_name">Say name</string>
     <string name="say_names">Say names</string>

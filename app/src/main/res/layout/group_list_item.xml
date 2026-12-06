@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Single group card for the group-making screen (issue #185).
+  Shows the group number, each member name on its own line, and an optional photo thumbnail
+  beside each name when that student has a photo attached.
+-->
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -30,13 +35,13 @@
             android:background="@drawable/line_divider"
             />
 
-        <TextView
-            android:id="@+id/group_names"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/group_names_container"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="15sp"
-            android:textColor="@color/text_normal"
+            android:orientation="vertical"
             android:padding="8dp"
             />
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>

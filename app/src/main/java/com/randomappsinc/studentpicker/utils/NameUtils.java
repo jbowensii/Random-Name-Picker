@@ -91,6 +91,56 @@ public class NameUtils {
         return groups;
     }
 
+    /**
+     * Creates groups of NameDO objects (instead of plain name strings) so the UI can show
+     * each name's photo alongside the name when rendering groups (issue #185).
+     * <p>
+     * The logic mirrors {@link #createGroups(ListInfo, int, int)} but retains the full NameDO
+     * for each chosen name so photo URIs travel with the name into the adapter.
+     *
+     * @param listInfo    the choosing state (contains nameMap, amounts, photos)
+     * @param namesPerGroup how many names to put in each group
+     * @param numGroups   how many groups to create
+     * @return a list of groups, each containing NameDO objects (with photoUri)
+     */
+    public static List<List<NameDO>> createGroupsWithPhotos(
+            ListInfo listInfo, int namesPerGroup, int numGroups) {
+        List<List<NameDO>> groups = new ArrayList<>();
+        if (numGroups == 0 || namesPerGroup == 0) {
+            return groups;
+        }
+
+        List<NameDO> allNames = new ArrayList<>(listInfo.getNameMap().values());
+        // Expand duplicates: a name with amount 3 appears three times in the choosing pool.
+        List<NameDO> expanded = new ArrayList<>();
+        for (NameDO nameDO : allNames) {
+            for (int i = 0; i < nameDO.getAmount(); i++) {
+                expanded.add(nameDO);
+            }
+        }
+
+        // Add as many group lists as we can fill.
+        for (int i = 0; i < Math.min(expanded.size(), numGroups); i++) {
+            groups.add(new ArrayList<>());
+        }
+
+        int totalNamesToAttemptToAdd = numGroups * namesPerGroup;
+        int numNamesAdded = 0;
+        RandomUtils.shuffleSecure(expanded);
+        while (numNamesAdded < Math.min(expanded.size(), totalNamesToAttemptToAdd)) {
+            for (List<NameDO> nameList : groups) {
+                nameList.add(expanded.get(numNamesAdded));
+                numNamesAdded++;
+
+                if (numNamesAdded >= Math.min(expanded.size(), totalNamesToAttemptToAdd)) {
+                    break;
+                }
+            }
+        }
+
+        return groups;
+    }
+
     /** Use convertNameListToString() instead */
     @Deprecated
     public static String flattenListToString(List<String> names, ChoosingSettings settings) {
