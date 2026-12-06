@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -76,6 +77,7 @@ public class EditNameListActivity extends AppCompatActivity implements
         super.onCreate(savedInstanceState);
         setContentView(R.layout.edit_name_list);
         ButterKnife.bind(this);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar()
                 .setHomeAsUpIndicator(new IconDrawable(this, IoniconsIcons.ion_android_close)

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.hardware.SensorManager;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -80,6 +81,9 @@ public class NameChoosingActivity extends AppCompatActivity
 
         dataSource = new DataSource(this);
         preferencesManager = new PreferencesManager(this);
+        // Route hardware volume keys to the music stream so the user can adjust
+        // TTS/speech volume while choosing (issue #26).
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         shakeDetector = new ShakeDetector(this);
         if (preferencesManager.isShakeEnabled()) {
             shakeDetector.start((SensorManager) getSystemService(SENSOR_SERVICE));

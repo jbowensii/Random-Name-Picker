@@ -1,6 +1,7 @@
 package com.randomappsinc.studentpicker.presentation;
 
 import android.content.Intent;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -70,6 +71,7 @@ public class PresentationActivity extends AppCompatActivity
                         .actionBarSize());
 
         preferencesManager = new PreferencesManager(this);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         dataSource = new DataSource(this);
         listId = getIntent().getIntExtra(LIST_ID_KEY, 0);
         listState = dataSource.getChoosingStateListInfo(listId);

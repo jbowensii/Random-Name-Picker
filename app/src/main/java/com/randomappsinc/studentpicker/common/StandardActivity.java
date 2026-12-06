@@ -15,7 +15,11 @@ public class StandardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        // Intentionally do NOT call setVolumeControlStream here. Only screens that
+        // play audio (choosing, presentation, editing) should route the hardware
+        // volume keys to the music stream; other screens leave the default stream
+        // so the volume keys control the ring/notification volume instead
+        // (issue #26: 'Only control media stream on applicable screens').
     }
 
     @Override
