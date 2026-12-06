@@ -1,5 +1,6 @@
 package com.randomappsinc.studentpicker.photo;
 
+import android.app.Activity;
 import android.content.Context;
 import android.text.TextUtils;
 
@@ -8,7 +9,20 @@ import androidx.annotation.Nullable;
 import com.afollestad.materialdialogs.MaterialDialog;
 import com.randomappsinc.studentpicker.R;
 import com.randomappsinc.studentpicker.models.NameDO;
+import com.randomappsinc.studentpicker.premium.PremiumFeatureOpener;
 
+/**
+ * Displays the bottom-sheet style dialog that lets the user import, view, or remove a
+ * name's attached photo.
+ *
+ * <p>Premium-gating behavior (issue #156): when the user is on the free version, the dialog
+ * still appears — but every item that requires premium is prefixed with "[PREMIUM]". Tapping
+ * a premium item opens the BuyPremium upsell flow instead of performing the action. This way
+ * free users can see which features exist and what they'd unlock by upgrading.
+ *
+ * <p>The dialog holds no long-lived references to its delegate (cleared via {@link
+ * #cleanUp()}) so it can be safely garbage-collected after dismissal.
+ */
 public class PhotoImportOptionsDialog {
 
     public interface Delegate {
@@ -24,19 +38,43 @@ public class PhotoImportOptionsDialog {
     private Context context;
     private @Nullable MaterialDialog removeImageDialog;
     private Delegate delegate;
+    private boolean premiumLocked;
 
     public PhotoImportOptionsDialog(Context context, Delegate delegate) {
         this.context = context;
         this.delegate = delegate;
     }
 
+    private Activity getActivity() {
+        return (Activity) context;
+    }
+
+    /**
+     * Shows the photo options dialog for {@code nameDO}.
+     *
+     * <p>When premium is locked, {@code photo_import_options_*_premium} string arrays are used
+     * instead of the plain ones. Premium items route their click to {@link
+     * PremiumFeatureOpener#openFeature(int, Activity, Delegate)} so the user lands on the
+     * BuyPremium screen. Non-premium items (view/remove image when already uploaded) behave
+     * normally.
+     */
     public void showPhotoOptions(NameDO nameDO) {
         boolean imageAlreadyUploaded = !TextUtils.isEmpty(nameDO.getPhotoUri());
+
+        MaterialDialog.Builder builder = new MaterialDialog.Builder(context)
+                .title(R.string.photo_options_dialog_title)
+                .positiveText(R.string.cancel);
+
         if (imageAlreadyUploaded) {
-            new MaterialDialog.Builder(context)
-                    .title(R.string.photo_options_dialog_title)
-                    .items(R.array.photo_import_options_with_upload)
+            builder.items(premiumLocked
+                            ? R.array.photo_import_options_with_upload_premium
+                            : R.array.photo_import_options_with_upload)
                     .itemsCallback((dialog, itemView, position, text) -> {
+                        if (premiumLocked && position != 0) {
+                            // Premium-locked items: only index 0 (View image) is free on this list.
+                            openPremiumFeature(R.string.attaching_image_to_names);
+                            return;
+                        }
                         switch (position) {
                             case 0:
                                 delegate.viewImage(nameDO);
@@ -51,14 +89,17 @@ public class PhotoImportOptionsDialog {
                                 showImageDeletionDialog(nameDO);
                                 break;
                         }
-                    })
-                    .positiveText(R.string.cancel)
-                    .show();
+                    });
         } else {
-            new MaterialDialog.Builder(context)
-                    .title(R.string.photo_options_dialog_title)
-                    .items(R.array.photo_import_options_without_upload)
+            builder.items(premiumLocked
+                            ? R.array.photo_import_options_without_upload_premium
+                            : R.array.photo_import_options_without_upload)
                     .itemsCallback((dialog, itemView, position, text) -> {
+                        if (premiumLocked) {
+                            // All import/camera items are premium-locked when no image exists.
+                            openPremiumFeature(R.string.attaching_image_to_names);
+                            return;
+                        }
                         switch (position) {
                             case 0:
                                 delegate.addWithGallery();
@@ -67,10 +108,17 @@ public class PhotoImportOptionsDialog {
                                 delegate.addWithCamera();
                                 break;
                         }
-                    })
-                    .positiveText(R.string.cancel)
-                    .show();
+                    });
         }
+
+        builder.show();
+    }
+
+    /** Starts the premium upsell flow for the given feature name. */
+    private void openPremiumFeature(@androidx.annotation.StringRes int featureNameId) {
+        PremiumFeatureOpener.openFeature(featureNameId, getActivity(), () -> {
+            // Delegate is a no-op here: BuyPremiumActivity is started inside openFeature.
+        });
     }
 
     public void showImageDeletionDialog(NameDO nameDO) {
@@ -91,5 +139,10 @@ public class PhotoImportOptionsDialog {
     public void cleanUp() {
         context = null;
         delegate = null;
+    }
+
+    /** Called by {@link EditNameListActivity} after checking premium status. */
+    public void setPremiumLocked(boolean premiumLocked) {
+        this.premiumLocked = premiumLocked;
     }
 }

@@ -2,22 +2,45 @@
 <resources>
     <string name="photo_options_dialog_title">Photo Options</string>
 
-    <string name="import_from_gallery">Import from gallery</string>
-    <string name="take_picture_with_camera">Take picture with camera</string>
-    <string name="view_image">View image</string>
-    <string name="remove_image">Remove image</string>
+        <!-- Free-version strings (shown when premium is locked). Prefixed with [PREMIUM] so the
+             user can see at a glance which features require upgrading. -->
+        <string name="photo_premium_prefix">[PREMIUM] </string>
 
-    <string-array name="photo_import_options_without_upload">
-        <item>@string/import_from_gallery</item>
-        <item>@string/take_picture_with_camera</item>
-    </string-array>
+        <string name="import_from_gallery">Import from gallery</string>
+        <string name="take_picture_with_camera">Take picture with camera</string>
+        <string name="view_image">View image</string>
+        <string name="remove_image">Remove image</string>
 
-    <string-array name="photo_import_options_with_upload">
-        <item>@string/view_image</item>
-        <item>@string/import_from_gallery</item>
-        <item>@string/take_picture_with_camera</item>
-        <item>@string/remove_image</item>
-    </string-array>
+        <!-- Premium-locked versions of the above, prefixed so users know they're paid features. -->
+        <string name="import_from_gallery_premium">[PREMIUM] Import from gallery</string>
+        <string name="take_picture_with_camera_premium">[PREMIUM] Take picture with camera</string>
+        <string name="view_image_premium">[PREMIUM] View image</string>
+        <string name="remove_image_premium">[PREMIUM] Remove image</string>
+
+        <string-array name="photo_import_options_without_upload">
+            <item>@string/import_from_gallery</item>
+            <item>@string/take_picture_with_camera</item>
+        </string-array>
+
+        <string-array name="photo_import_options_with_upload">
+            <item>@string/view_image</item>
+            <item>@string/import_from_gallery</item>
+            <item>@string/take_picture_with_camera</item>
+            <item>@string/remove_image</item>
+        </string-array>
+
+        <!-- Premium-locked equivalents of the arrays above. -->
+        <string-array name="photo_import_options_without_upload_premium">
+            <item>@string/import_from_gallery_premium</item>
+            <item>@string/take_picture_with_camera_premium</item>
+        </string-array>
+
+        <string-array name="photo_import_options_with_upload_premium">
+            <item>@string/view_image_premium</item>
+            <item>@string/import_from_gallery_premium</item>
+            <item>@string/take_picture_with_camera_premium</item>
+            <item>@string/remove_image_premium</item>
+        </string-array>
 
     <string name="image_load_fail">Failed to load image.</string>
     <string name="take_photo_with_camera_failed">

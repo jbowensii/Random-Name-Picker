@@ -28,9 +28,9 @@ import com.randomappsinc.studentpicker.models.NameDO;
 import com.randomappsinc.studentpicker.photo.PhotoImportManager;
 import com.randomappsinc.studentpicker.photo.PhotoImportOptionsDialog;
 import com.randomappsinc.studentpicker.photo.PictureFullViewActivity;
-import com.randomappsinc.studentpicker.premium.PremiumFeatureOpener;
 import com.randomappsinc.studentpicker.speech.SpeechToTextManager;
 import com.randomappsinc.studentpicker.utils.PermissionUtils;
+import com.randomappsinc.studentpicker.utils.PreferencesManager;
 import com.randomappsinc.studentpicker.utils.UIUtils;
 
 import java.util.List;
@@ -113,6 +113,9 @@ public class EditNameListActivity extends AppCompatActivity implements
         deleteNameDialog = new DeleteNameDialog(this, this);
         duplicationDialog = new DuplicationDialog(this, this);
         photoOptionsDialog = new PhotoImportOptionsDialog(this, this);
+        // Wire premium-gating into the dialog so free users see [PREMIUM]-prefixed items
+        // instead of being blocked from seeing the photo options at all (issue #156).
+        photoOptionsDialog.setPremiumLocked(new PreferencesManager(this).isOnFreeVersion());
         photoImportManager = new PhotoImportManager(this);
     }
 
@@ -208,10 +211,9 @@ public class EditNameListActivity extends AppCompatActivity implements
 
     @Override
     public void showPhotoOptions(NameDO nameDO) {
-        PremiumFeatureOpener.openFeature(
-                R.string.attaching_image_to_names,
-                this,
-                () -> photoOptionsDialog.showPhotoOptions(nameDO));
+        // The dialog handles premium gating internally (shows [PREMIUM]-prefixed items on free
+        // version and routes premium taps to BuyPremiumActivity). Issue #156.
+        photoOptionsDialog.showPhotoOptions(nameDO);
     }
 
     @Override
