@@ -6,7 +6,7 @@ import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.viewpager.widget.ViewPager;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayout;
 import com.joanzapata.iconify.IconDrawable;
@@ -24,7 +24,7 @@ import butterknife.ButterKnife;
 public class ListLandingPageActivity extends AppCompatActivity implements DeleteListDialog.Listener {
 
     @BindView(R.id.toolbar) Toolbar toolbar;
-    @BindView(R.id.name_list_pager) ViewPager nameListPager;
+    @BindView(R.id.name_list_pager) ViewPager2 nameListPager;
     @BindView(R.id.name_list_tabs) TabLayout nameListTabs;
     @BindArray(R.array.list_options) String[] listTabTitles;
 
@@ -50,12 +50,17 @@ public class ListLandingPageActivity extends AppCompatActivity implements Delete
         setTitle(dataSource.getListName(listId));
 
         ListTabsAdapter listTabsAdapter = new ListTabsAdapter(
-                getSupportFragmentManager(),
+                this,
                 listId,
                 listTabTitles);
         nameListPager.setAdapter(listTabsAdapter);
         nameListPager.setOffscreenPageLimit(2);
-        nameListTabs.setupWithViewPager(nameListPager);
+
+        new com.google.android.material.tabs.TabLayoutMediator(
+                nameListTabs,
+                nameListPager,
+                (tab, position) -> tab.setText(listTabsAdapter.getTabTitle(position))
+        ).attach();
 
         deleteListDialog = new DeleteListDialog(this, this);
     }

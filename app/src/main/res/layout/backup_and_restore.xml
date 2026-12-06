@@ -33,7 +33,7 @@
             style="@style/tabs"
             />
 
-        <androidx.viewpager.widget.ViewPager
+        <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/backup_and_restore_pager"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

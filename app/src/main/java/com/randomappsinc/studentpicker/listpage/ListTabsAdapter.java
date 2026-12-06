@@ -2,28 +2,23 @@ package com.randomappsinc.studentpicker.listpage;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.fragment.app.FragmentActivity;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
 
-public class ListTabsAdapter extends FragmentStatePagerAdapter {
+public class ListTabsAdapter extends FragmentStateAdapter {
 
     private final String[] tabTitles;
     private final int listId;
 
-    ListTabsAdapter(FragmentManager fragmentManager, int listId, String[] tabTitles) {
-        super(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
+    ListTabsAdapter(FragmentActivity fragmentActivity, int listId, String[] tabTitles) {
+        super(fragmentActivity);
         this.tabTitles = tabTitles;
         this.listId = listId;
     }
 
-    @Override
-    public int getCount() {
-        return tabTitles.length;
-    }
-
     @NonNull
     @Override
-    public Fragment getItem(int position) {
+    public Fragment createFragment(int position) {
         switch (position) {
             case 0:
                 return ChoosingOptionsFragment.getInstance(listId);
@@ -37,7 +32,15 @@ public class ListTabsAdapter extends FragmentStatePagerAdapter {
     }
 
     @Override
-    public CharSequence getPageTitle(int position) {
+    public int getItemCount() {
+        return tabTitles.length;
+    }
+
+    /**
+     * Returns the tab title for the given position. Used by the {@link
+     * com.google.android.material.tabs.TabLayoutMediator} wiring in the activity.
+     */
+    String getTabTitle(int position) {
         return tabTitles[position];
     }
 }

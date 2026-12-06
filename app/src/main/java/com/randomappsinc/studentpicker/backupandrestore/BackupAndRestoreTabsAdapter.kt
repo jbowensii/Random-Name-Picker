@@ -1,17 +1,17 @@
 package com.randomappsinc.studentpicker.backupandrestore
 
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentStatePagerAdapter
+import androidx.fragment.app.FragmentActivity
+import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.randomappsinc.studentpicker.backupandrestore.backup.BackupDataFragment
 import com.randomappsinc.studentpicker.backupandrestore.restore.RestoreDataFragment
 
 class BackupAndRestoreTabsAdapter(
-        fragmentManager: FragmentManager,
+        fragmentActivity: FragmentActivity,
         private val tabNames: Array<String>
-) : FragmentStatePagerAdapter(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+) : FragmentStateAdapter(fragmentActivity) {
 
-    override fun getItem(position: Int): Fragment {
+    override fun createFragment(position: Int): Fragment {
         return when (position) {
             0 -> BackupDataFragment()
             1 -> RestoreDataFragment()
@@ -19,12 +19,7 @@ class BackupAndRestoreTabsAdapter(
         }
     }
 
-    override fun getCount(): Int {
+    override fun getItemCount(): Int {
         return tabNames.size
     }
-
-    override fun getPageTitle(position: Int): CharSequence? {
-        return tabNames[position]
-    }
-
 }
