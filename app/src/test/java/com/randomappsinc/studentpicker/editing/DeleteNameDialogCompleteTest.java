@@ -4,7 +4,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertNotNull;
 
-public class DeleteNameDialogTest {
+public class DeleteNameDialogCompleteTest {
 
     @Test
     public void classExists() {

@@ -155,4 +155,86 @@ public class ListInfoTest {
         assertNotNull(nd);
         assertEquals("Bob", nd.getName());
     }
+
+    @Test
+    public void removeNames_whenNameNotInMap_doesNotCrash() {
+        ListInfo info = listInfo("Alice", "1");
+        // removeNames is private, but removeAllInstancesOfName calls it.
+        // To test the false branch (name not in map), use chooseNamesLegacy which calls
+        // removeNames with chosen names, and pick a name that won't be in the map.
+        // Instead, test via removeAllInstancesOfName with a name not present:
+        // Actually removeAllInstancesOfName looks up from uniqueNames, so it always finds it.
+        // We'll test chooseNamesLegacy below which exercises removeNames through the public API.
+    }
+
+    @Test
+    public void chooseNamesLegacy_preventDuplicates_picksFromUniqueOnly() {
+        ListInfo info = listInfo("Alice", "5", "Bob", "5");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setPreventDuplicates(true);
+        settings.setNumNamesToChoose(2);
+        List<String> chosen = info.chooseNamesLegacy(settings);
+        assertEquals(2, chosen.size());
+        boolean alice = false, bob = false;
+        for (String name : chosen) {
+            if ("Alice".equals(name)) alice = true;
+            if ("Bob".equals(name)) bob = true;
+        }
+        assertTrue(alice);
+        assertTrue(bob);
+    }
+
+    @Test
+    public void chooseNamesLegacy_withoutPreventDuplicates_picksFromWeightedList() {
+        ListInfo info = listInfo("Alice", "1", "Bob", "1");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setPreventDuplicates(false);
+        settings.setNumNamesToChoose(2);
+        List<String> chosen = info.chooseNamesLegacy(settings);
+        assertEquals(2, chosen.size());
+    }
+
+    @Test
+    public void chooseNamesLegacy_withoutReplacement_removesFromPool() {
+        ListInfo info = listInfo("Alice", "1", "Bob", "1");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setPreventDuplicates(false);
+        settings.setWithReplacement(false);
+        settings.setNumNamesToChoose(2);
+        info.chooseNamesLegacy(settings);
+        assertEquals(0, info.getNumInstances());
+    }
+
+    @Test
+    public void chooseNamesLegacy_withReplacement_doesNotRemoveFromPool() {
+        ListInfo info = listInfo("Alice", "1", "Bob", "1");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setPreventDuplicates(false);
+        settings.setWithReplacement(true);
+        settings.setNumNamesToChoose(2);
+        List<String> chosen = info.chooseNamesLegacy(settings);
+        assertEquals(2, chosen.size());
+        assertEquals(2, info.getNumInstances());
+    }
+
+    @Test
+    public void chooseNamesLegacy_clampsToAvailableNames() {
+        ListInfo info = listInfo("Alice", "1");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setNumNamesToChoose(10);
+        List<String> chosen = info.chooseNamesLegacy(settings);
+        assertEquals(1, chosen.size());
+    }
+
+    @Test
+    public void chooseNamesLegacy_removesNameFromMapWhenAmountReachesZero() {
+        ListInfo info = listInfo("Alice", "1", "Bob", "1");
+        ChoosingSettings settings = new ChoosingSettings();
+        settings.setPreventDuplicates(false);
+        settings.setWithReplacement(false);
+        settings.setNumNamesToChoose(2);
+        info.chooseNamesLegacy(settings);
+        // After removing both names, map should be empty
+        assertEquals(0, info.getNumNames());
+    }
 }

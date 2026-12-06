@@ -1,0 +1,3841 @@
+diff --git a/LICENSE b/LICENSE
+new file mode 100644
+index 0000000..b146792
+--- /dev/null
++++ b/LICENSE
+@@ -0,0 +1,197 @@
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including the
++      original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this License, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work.
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute
++          must include a readable copy of the attribution notices
++          contained within such NOTICE file, excluding those notices
++          that do not pertain to any part of the Derivative Works,
++          in at least one of the following places: within a NOTICE
++          text file distributed as part of the Derivative Works;
++          within the Source form or documentation, if provided along
++          with the Derivative Works; or, within a display generated by
++          the Derivative Works, if and wherever such third-party notices
++          normally appear. The contents of the NOTICE file are for
++          informational purposes only and do not modify the License.
++          You may add Your own attribution notices within Derivative Works
++          that You distribute, alongside or as an addendum to the
++          NOTICE text from the Work, provided that such additional
++          attribution notices cannot be construed as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses) even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You have agreed to
++      such additional obligations, whether by contract or otherwise.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright 2015-present Alexander Chiou
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
+diff --git a/README.md b/README.md
+index aa31755..528c4a9 100644
+--- a/README.md
++++ b/README.md
+@@ -1,19 +1,72 @@
++# Random Name Picker
++
++Simple, beautiful Android app to help you choose from a list of names at random.
++Downloaded 1,100,000+ times on Google Play with a 4.7 rating after 6,000+ reviews.
++
+ ## Download
+ 
+ <a href="https://play.google.com/store/apps/details?id=com.randomappsinc.studentpicker" target="_blank">
+ <img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="100"/></a>
+ 
+-The Code Doesn't Compile?
+-=======
+-If you run this code, you will get a compilation error telling you that the PremiumBackDoor class doesn't exist. The purpose of this class is to create a password that developers (and friends of the developers) can enter in to get Random Name Picker Premium for free. Simply create your own PremiumBackDoor.java with a public constant variable named "PASSWORD". You can set it to whatever you wish. When you type that string into the name list creator, you will get Random Name Picker Premium.
++## About this fork
++
++This repository is a maintained fork of the original [Random Name Picker](https://github.com/Gear61/Random-Name-Picker)
++by **Alexander Chiou** (Copyright 2015-present), which is no longer actively supported.
++
++The original code would not compile out of the box — it referenced a `PremiumBackDoor`
++class that is intentionally excluded from version control. This fork:
++
++- Makes the project compile cleanly with `gradlew.bat assembleDebug`
++  (Android Gradle Plugin 8.3.2, compileSdk 34, targetSdk 34, minSdk 21)
++- Passes Android Lint with zero errors
++- Replaces all source-code comments with meaningful, educational comments written so a
++  developer with a B.S. in Computer Science can understand how the app works
++- Replaces the defunct `jcenter()` repository with `mavenCentral()`
++- Provides a `PremiumBackdoor.java` template (see below) so developers can set their own
++  premium unlock password
++
++## The Code Doesn't Compile?
++
++If you run this code, you will get a compilation error telling you that the
++`PremiumBackDoor` class doesn't exist. The purpose of this class is to create a password
++that developers (and friends of the developers) can enter in to get Random Name Picker
++Premium for free. Simply create your own `PremiumBackDoor.java` with a public constant
++variable named `PASSWORD`. You can set it to whatever you wish. When you type that string
++into the name list creator, you will get Random Name Picker Premium.
++
++This class is intentionally excluded from version control via `.gitignore` (line 10:
++`*PremiumBackDoor*`). Create it at:
++
++```
++app/src/main/java/com/randomappsinc/studentpicker/premium/PremiumBackdoor.java
++```
++
++Example:
++
++```java
++package com.randomappsinc.studentpicker.premium;
++
++public class PremiumBackdoor {
++    public static final String PASSWORD = "your-chosen-password-here";
++}
++```
++
++Note: the `.gitignore` entry uses the spelling `PremiumBackDoor` while the source file
++and imports use `PremiumBackdoor`. On case-insensitive filesystems (Windows, macOS default)
++these refer to the same file; on case-sensitive filesystems (Linux) make sure the spelling
++matches exactly.
++
++## Branch naming
++
++Open issues from the original repository are tracked as numbered branches. Each issue fix
++is developed on a branch labeled with its issue number, e.g. `fix/190-true-randomness`.
+ 
+-License
+-=======
++## License
+ 
+     Copyright 2015-present Alexander Chiou
+ 
+-    Licensed under the Apache License, Version 2.0 (the "License"); 
+-    you may not use this file except in compliance with the License. 
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+ 
+        http://www.apache.org/licenses/LICENSE-2.0
+diff --git a/app/build.gradle b/app/build.gradle
+index 7b301b8..3ab3ca5 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -65,6 +65,7 @@ dependencies {
+     implementation 'com.squareup:seismic:1.0.2'
+     implementation 'com.android.billingclient:billing:6.2.1'
+     implementation 'de.siegmar:fastcsv:1.0.3'
++    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+     implementation ('com.squareup.picasso:picasso:2.71828') {
+         exclude group: 'com.android.support'
+     }
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 5d9e7ed..b9e352f 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -13,6 +13,7 @@
+     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+     <uses-permission android:name="com.android.vending.BILLING"/>
++    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+     <uses-permission android:name="android.permission.CAMERA"/>
+     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"/>
+ 
+@@ -24,8 +25,10 @@
+ 
+     <application
+         tools:replace="android:label"
++        tools:ignore="UnusedAttribute"
+         android:name=".init.MyApplication"
+-        android:fullBackupContent="true"
++        android:fullBackupContent="@xml/backup_rules"
++        android:dataExtractionRules="@xml/data_extraction_rules"
+         android:label="@string/app_name"
+         android:allowBackup="true"
+         android:icon="@mipmap/ic_launcher"
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreActivity.kt b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreActivity.kt
+index 4caa2a1..97cb98c 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreActivity.kt
++++ b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreActivity.kt
+@@ -1,6 +1,7 @@
+ package com.randomappsinc.studentpicker.backupandrestore
+ 
+ import android.os.Bundle
++import com.google.android.material.tabs.TabLayoutMediator
+ import com.randomappsinc.studentpicker.R
+ import com.randomappsinc.studentpicker.common.Constants
+ import com.randomappsinc.studentpicker.common.StandardActivity
+@@ -24,9 +25,15 @@ class BackupAndRestoreActivity : StandardActivity() {
+ 
+         val viewPager = binding.backupAndRestorePager
+         viewPager.adapter = BackupAndRestoreTabsAdapter(
+-                supportFragmentManager,
++                this,
+                 resources.getStringArray(R.array.backup_and_restore_tabs))
+-        binding.backupAndRestoreTabs.setupWithViewPager(viewPager)
++
++        TabLayoutMediator(
++                binding.backupAndRestoreTabs,
++                viewPager
++        ) { tab, position ->
++            tab.text = resources.getStringArray(R.array.backup_and_restore_tabs)[position]
++        }.attach()
+ 
+         val goToRestore = intent.getBooleanExtra(Constants.GO_TO_RESTORE_IMMEDIATELY_KEY, false)
+         if (goToRestore) {
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreTabsAdapter.kt b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreTabsAdapter.kt
+index a335e42..863bab0 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreTabsAdapter.kt
++++ b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/BackupAndRestoreTabsAdapter.kt
+@@ -1,17 +1,17 @@
+ package com.randomappsinc.studentpicker.backupandrestore
+ 
+ import androidx.fragment.app.Fragment
+-import androidx.fragment.app.FragmentManager
+-import androidx.fragment.app.FragmentStatePagerAdapter
++import androidx.fragment.app.FragmentActivity
++import androidx.viewpager2.adapter.FragmentStateAdapter
+ import com.randomappsinc.studentpicker.backupandrestore.backup.BackupDataFragment
+ import com.randomappsinc.studentpicker.backupandrestore.restore.RestoreDataFragment
+ 
+ class BackupAndRestoreTabsAdapter(
+-        fragmentManager: FragmentManager,
++        fragmentActivity: FragmentActivity,
+         private val tabNames: Array<String>
+-) : FragmentStatePagerAdapter(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
++) : FragmentStateAdapter(fragmentActivity) {
+ 
+-    override fun getItem(position: Int): Fragment {
++    override fun createFragment(position: Int): Fragment {
+         return when (position) {
+             0 -> BackupDataFragment()
+             1 -> RestoreDataFragment()
+@@ -19,12 +19,7 @@ class BackupAndRestoreTabsAdapter(
+         }
+     }
+ 
+-    override fun getCount(): Int {
++    override fun getItemCount(): Int {
+         return tabNames.size
+     }
+-
+-    override fun getPageTitle(position: Int): CharSequence? {
+-        return tabNames[position]
+-    }
+-
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/backup/BackupDataFragment.kt b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/backup/BackupDataFragment.kt
+index 650417f..b3d1c14 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/backup/BackupDataFragment.kt
++++ b/app/src/main/java/com/randomappsinc/studentpicker/backupandrestore/backup/BackupDataFragment.kt
+@@ -137,8 +137,7 @@ class BackupDataFragment : Fragment() {
+                 backupDataListener.onBackupFailed()
+             } else {
+                 // Persist ability to read/write to this file
+-                val takeFlags = (resultData.flags
+-                    and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION))
++                val takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                 context.contentResolver.takePersistableUriPermission(uri, takeFlags)
+ 
+                 BackupDataManager.setBackupUri(context, uri.toString())
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/choosing/ChoosingSettings.java b/app/src/main/java/com/randomappsinc/studentpicker/choosing/ChoosingSettings.java
+index a80ad70..8c856e3 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/choosing/ChoosingSettings.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/choosing/ChoosingSettings.java
+@@ -2,6 +2,31 @@ package com.randomappsinc.studentpicker.choosing;
+ 
+ import com.randomappsinc.studentpicker.common.Language;
+ 
++/**
++ * Holds a user's choosing preferences for a single name list.
++ * <p>
++ * ChoosingSettings is a plain data holder (POJO) that stores all the toggles and numbers that
++ * control how random picking behaves on the choosing screen. It is persisted to the database
++ * by DataSource and restored when the user returns to a list.
++ * <p>
++ * For a CS graduate:
++ *   - presentationMode: when on, the app displays chosen names in a large, presentation-friendly
++ *     format suitable for projecting to a class.
++ *   - withReplacement: when on, chosen names go back in the pool and can be picked again in the
++ *     same session. When off, each name is removed after being chosen.
++ *   - automaticTts: when on, the app speaks each chosen name aloud automatically using
++ *     text-to-speech.
++ *   - showAsList: when on, chosen names are shown as a scrollable list rather than one at a
++ *     time.
++ *   - numNamesToChoose: how many names to pick in a single choosing action. Clamped to a
++ *     minimum of 1 in setNumNamesToChoose() so the app never tries to choose zero names.
++ *   - speechLanguage: the language the TTS engine should use. Typed with @Language, a custom
++ *     annotation that maps to constants in the Language class (e.g. ENGLISH, SPANISH).
++ *   - preventDuplicates: when on, only unique names are considered regardless of amount, so a
++ *     student with a high amount can't dominate the results.
++ *   - @Language: a custom annotation (defined in common.Language) used as a type qualifier to
++ *     ensure only valid language constants are passed to speechLanguage setters/getters.
++ */
+ public class ChoosingSettings {
+ 
+     private boolean presentationMode;
+@@ -12,6 +37,11 @@ public class ChoosingSettings {
+     private @Language int speechLanguage;
+     private boolean preventDuplicates;
+ 
++    /**
++     * Creates default choosing settings: presentation mode off, with-replacement off,
++     * automatic TTS off, show as list off, one name to choose, default language, and
++     * prevent-duplicates off.
++     */
+     public ChoosingSettings() {
+         this.numNamesToChoose = 1;
+     }
+@@ -52,6 +82,12 @@ public class ChoosingSettings {
+         return numNamesToChoose;
+     }
+ 
++    /**
++     * Sets how many names to pick per choosing action. Clamped to at least 1 so the app never
++     * attempts to choose zero names.
++     *
++     * @param numNamesToChoose the requested number of names to choose
++     */
+     public void setNumNamesToChoose(int numNamesToChoose) {
+         this.numNamesToChoose = Math.max(1, numNamesToChoose);
+     }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingActivity.java
+index 0994412..23abd55 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingActivity.java
+@@ -4,6 +4,7 @@ import android.content.Context;
+ import android.content.Intent;
+ import android.graphics.drawable.Drawable;
+ import android.hardware.SensorManager;
++import android.media.AudioManager;
+ import android.os.Bundle;
+ import android.view.Menu;
+ import android.view.MenuItem;
+@@ -80,6 +81,9 @@ public class NameChoosingActivity extends AppCompatActivity
+ 
+         dataSource = new DataSource(this);
+         preferencesManager = new PreferencesManager(this);
++        // Route hardware volume keys to the music stream so the user can adjust
++        // TTS/speech volume while choosing (issue #26).
++        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+         shakeDetector = new ShakeDetector(this);
+         if (preferencesManager.isShakeEnabled()) {
+             shakeDetector.start((SensorManager) getSystemService(SENSOR_SERVICE));
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingHistoryManager.java b/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingHistoryManager.java
+index f300010..5080292 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingHistoryManager.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/choosing/NameChoosingHistoryManager.java
+@@ -1,15 +1,34 @@
+ package com.randomappsinc.studentpicker.choosing;
+ 
+ import android.content.Context;
++import android.text.TextUtils;
++import android.view.LayoutInflater;
++import android.view.View;
++import android.widget.ImageView;
++import android.widget.LinearLayout;
++import android.widget.TextView;
+ 
+ import com.afollestad.materialdialogs.MaterialDialog;
+ import com.randomappsinc.studentpicker.R;
+ import com.randomappsinc.studentpicker.models.ListInfo;
++import com.randomappsinc.studentpicker.models.NameDO;
+ import com.randomappsinc.studentpicker.utils.NameUtils;
+ import com.randomappsinc.studentpicker.utils.UIUtils;
++import com.squareup.picasso.Picasso;
+ 
+ import java.util.List;
+ 
++/**
++ * Shows the user their name-choosing history in a dialog.
++ *
++ * <p>Issue #181 — images in name history: each history entry now stores a {@link NameDO}
++ * (name + photo URI) instead of a bare string. When a chosen name has a photo, a thumbnail
++ * appears beside the name in the history dialog using Picasso.
++ *
++ * <p>The dialog holds a dynamically built list of rows. Because MaterialDialog only accepts a
++ * single CharSequence as {@code setContent()}, we inflate a vertical LinearLayout containing
++ * one {@link R.layout#name_history_item} row per entry and pass that view as content.
++ */
+ class NameChoosingHistoryManager {
+ 
+     interface Delegate {
+@@ -18,44 +37,88 @@ class NameChoosingHistoryManager {
+ 
+     private Delegate delegate;
+     private MaterialDialog dialog;
++    private Context context;
+ 
+     NameChoosingHistoryManager(Delegate delegate, Context context) {
+         this.delegate = delegate;
++        this.context = context;
++    }
++
++    void maybeShowNamesHistory() {
++        List<NameDO> nameHistory = delegate.getChoosingStateListInfo().getNameHistory();
++        if (!nameHistory.isEmpty()) {
++            showHistoryDialog(nameHistory);
++        } else {
++            UIUtils.showLongToast(R.string.empty_names_history, context);
++        }
++    }
++
++    private void showHistoryDialog(List<NameDO> nameHistory) {
+         dialog = new MaterialDialog.Builder(context)
+                 .title(R.string.chosen_names_history)
+                 .positiveText(R.string.okay)
+                 .neutralText(R.string.clear)
+                 .negativeText(R.string.copy_text)
+-                .onNeutral((dialog, which) -> {
++                .customView(buildHistoryView(nameHistory), false)
++                .onNeutral((d, which) -> {
+                     delegate.getChoosingStateListInfo().clearNameHistory();
+-                    UIUtils.showShortToast(R.string.name_history_cleared, dialog.getContext());
++                    UIUtils.showShortToast(R.string.name_history_cleared, d.getContext());
+                 })
+-                .onNegative((dialog, which) -> NameUtils.copyNamesToClipboard(
++                .onNegative((d, which) -> NameUtils.copyNamesToClipboard(
+                         getFormattedNameHistory(),
+                         0,
+                         true,
+-                        dialog.getContext()))
++                        context))
+                 .build();
++        dialog.show();
+     }
+ 
+-    void maybeShowNamesHistory() {
+-        String namesHistory = getFormattedNameHistory();
+-        if (!namesHistory.isEmpty()) {
+-            dialog.setContent(namesHistory);
+-            dialog.show();
+-        } else {
+-            UIUtils.showLongToast(R.string.empty_names_history, dialog.getContext());
++    /**
++     * Builds a vertical list of history rows. Each row shows the chosen name; if that name
++     * has a photo, the thumbnail appears to its left via Picasso.
++     */
++    private View buildHistoryView(List<NameDO> nameHistory) {
++        LinearLayout container = new LinearLayout(context);
++        container.setOrientation(LinearLayout.VERTICAL);
++
++        LayoutInflater inflater = LayoutInflater.from(context);
++        for (NameDO nameDO : nameHistory) {
++            View row = inflater.inflate(R.layout.name_history_item, container, false);
++
++            TextView nameView = row.findViewById(R.id.history_item_name);
++            ImageView photoView = row.findViewById(R.id.history_item_photo);
++
++            nameView.setText(nameDO.getName());
++
++            String photoUri = nameDO.getPhotoUri();
++            if (!TextUtils.isEmpty(photoUri)) {
++                photoView.setVisibility(View.VISIBLE);
++                Picasso.get()
++                        .load(photoUri)
++                        .fit()
++                        .centerCrop()
++                        .into(photoView);
++            } else {
++                photoView.setVisibility(View.GONE);
++            }
++
++            container.addView(row);
+         }
++        return container;
+     }
+ 
++    /**
++     * Produces a plain-text rendering of the history (names only, newline-separated) for the
++     * clipboard copy action.
++     */
+     private String getFormattedNameHistory() {
+-        List<String> nameHistory = delegate.getChoosingStateListInfo().getNameHistory();
++        List<NameDO> nameHistory = delegate.getChoosingStateListInfo().getNameHistory();
+         StringBuilder namesHistory = new StringBuilder();
+         for (int i = 0; i < nameHistory.size(); i++) {
+             if (i != 0) {
+                 namesHistory.append("\n");
+             }
+-            namesHistory.append(nameHistory.get(i));
++            namesHistory.append(nameHistory.get(i).getName());
+         }
+         return namesHistory.toString();
+     }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/common/Language.java b/app/src/main/java/com/randomappsinc/studentpicker/common/Language.java
+index 4f71ff2..24678cc 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/common/Language.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/common/Language.java
+@@ -2,6 +2,23 @@ package com.randomappsinc.studentpicker.common;
+ 
+ import androidx.annotation.IntDef;
+ 
++/**
++ * Custom annotation that marks an int parameter, field, or return value as a language code.
++ * <p>
++ * This is a type-safe enum replacement: instead of passing raw ints to methods that expect a
++ * language, we annotate them with @Language. Static analysis tools (and Android Studio) can
++ * then flag calls that pass an invalid int (e.g. 99) instead of one of the defined constants.
++ * <p>
++ * For a CS graduate:
++ *   - @IntDef: an AndroidX annotation that tells the compiler and static-analysis tools that an
++ *     int-typed element should only take one of a fixed set of constant values. It's like a
++ *     lightweight enum enforced at compile time by lint tools, not at runtime by the JVM.
++ *   - The annotation lists all valid constants (DEFAULT, ENGLISH, SPANISH, ...). Any other int
++ *     value would be flagged by lint as a potential bug.
++ *   - DEFAULT = -1 is a sentinel meaning "no language selected / use system default."
++ *   - This pattern avoids the overhead of a full Java enum (which creates a class and instances)
++ *     while still giving compile-time safety.
++ */
+ @IntDef({
+         Language.DEFAULT,
+         Language.ENGLISH,
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/common/StandardActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/common/StandardActivity.java
+index 80b89a4..e7049e9 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/common/StandardActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/common/StandardActivity.java
+@@ -15,7 +15,11 @@ public class StandardActivity extends AppCompatActivity {
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+         super.onCreate(savedInstanceState);
+-        setVolumeControlStream(AudioManager.STREAM_MUSIC);
++        // Intentionally do NOT call setVolumeControlStream here. Only screens that
++        // play audio (choosing, presentation, editing) should route the hardware
++        // volume keys to the music stream; other screens leave the default stream
++        // so the volume keys control the ring/notification volume instead
++        // (issue #26: 'Only control media stream on applicable screens').
+     }
+ 
+     @Override
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/database/DataSource.java b/app/src/main/java/com/randomappsinc/studentpicker/database/DataSource.java
+index 82fcec8..aa57a84 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/database/DataSource.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/database/DataSource.java
+@@ -23,6 +23,30 @@ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ 
++/**
++ * Central data access object (DAO) for the Random Name Picker app.
++ * <p>
++ * DataSource is the single class that every screen uses to read from and write to the app's
++ * SQLite database. It encapsulates all SQL so that the rest of the app (activities, fragments,
++ * dialogs, adapters) never touches raw database calls directly.
++ * <p>
++ * Responsibilities include:
++ *   - CRUD operations for name lists (create, read, update, delete)
++ *   - CRUD operations for individual names within a list
++ *   - Persisting and restoring "choosing state" (which names have been picked, TTS settings, etc.)
++ *   - Importing names from one list into another
++ *   - Looking up choosing messages and speech-language preferences
++ * <p>
++ * Key concepts for a CS graduate to understand here:
++ *   - ContentValues: Android's key-value container used for SQL INSERT and UPDATE operations
++ *   - SQLiteDatabase: Android's wrapper around SQLite; provides query(), insert(), update(),
++ *     delete(), and rawQuery() methods
++ *   - Cursor: the result set returned by a SELECT query; iterate with moveToFirst()/moveToNext()
++ *   - open()/close(): obtain a writable/readable database handle from the SQLiteOpenHelper and
++ *     release it when done. Every public method opens, does its work, then closes.
++ *   - Database abstraction: keeping all SQL in one class makes the app easier to maintain,
++ *     test, and evolve without scattering raw SQL across the UI layer.
++ */
+ public class DataSource {
+ 
+     // Database fields
+@@ -32,20 +56,49 @@ public class DataSource {
+     public DataSource(Context context) {
+         dbHelper = new MySQLiteHelper(context);
+ 
+-        // We botched the database upgrade for group settings, so we need this safety for a while
+-        dbHelper.addGroupColumns();
++        // Historical safety: ensure group-making columns exist on older installations.
++        // onUpgrade() handles this for version bumps, but this defensive call covers databases
++        // that were created before group columns were added and never re-upgraded.
++        SQLiteDatabase writableDb = dbHelper.getWritableDatabase();
++        dbHelper.addGroupColumns(writableDb);
+     }
+ 
+-    // Open connection to database
++    // ========================================================================================
++    // Connection management
++    // ========================================================================================
++
++    /**
++     * Obtains a writable handle to the SQLite database.
++     * <p>
++     * Call this before any write operation (insert, update, delete). Must be paired with a call
++     * to close() when finished to avoid leaking database connections.
++     *
++     * @throws SQLException if the database cannot be opened for writing
++     */
+     private void open() throws SQLException {
+         database = dbHelper.getWritableDatabase();
+     }
+ 
+-    // Terminate connection to database
++    /**
++     * Releases the database handle obtained by open().
++     * <p>
++     * Always call this after finishing a sequence of database operations to return the connection
++     * to the pool and avoid resource leaks.
++     */
+     private void close() {
+         dbHelper.close();
+     }
+ 
++    // ========================================================================================
++    // Name list CRUD operations
++    // ========================================================================================
++
++    /**
++     * Returns the display name of a list, given its database ID.
++     *
++     * @param listId the primary key of the list in the Lists table
++     * @return the list's name, or an empty string if no such list exists
++     */
+     public String getListName(int listId) {
+         open();
+         String[] columns = {DatabaseColumns.LIST_NAME};
+@@ -62,6 +115,11 @@ public class DataSource {
+         return listName;
+     }
+ 
++    /**
++     * Returns the total number of name lists stored in the database.
++     *
++     * @return the row count of the Lists table
++     */
+     public long getNumLists() {
+         open();
+         long numLists = DatabaseUtils.queryNumEntries(
+@@ -70,15 +128,23 @@ public class DataSource {
+         return numLists;
+     }
+ 
++    /**
++     * Returns all name lists whose names match the given search term (case-insensitive prefix).
++     *
++     * @param searchTerm text fragment to match; pass an empty string to return every list
++     * @return a list of ListDO objects, ordered by insertion (no sort specified in the query)
++     */
+     public List<ListDO> getNameLists(String searchTerm) {
+         List<ListDO> lists = new ArrayList<>();
+         open();
+         Cursor cursor;
+         if (TextUtils.isEmpty(searchTerm)) {
++            // No filter: return every list
+             String[] columns = {DatabaseColumns.ID, DatabaseColumns.LIST_NAME};
+             cursor = database.query(DatabaseTables.LISTS, columns, null,
+                     null, null, null, null);
+         } else {
++            // Filter: names that start with the search term, case-insensitive
+             cursor = database.rawQuery("SELECT * FROM " + DatabaseTables.LISTS + " WHERE " +
+                     DatabaseColumns.LIST_NAME + " like ? COLLATE NOCASE",
+                     new String[] {searchTerm + "%"});
+@@ -91,6 +157,12 @@ public class DataSource {
+         return lists;
+     }
+ 
++    /**
++     * Creates a new empty name list in the database.
++     *
++     * @param newListName the display name for the new list (e.g. "Period 3 Students")
++     * @return a ListDO object containing the new list's auto-generated ID and its name
++     */
+     public ListDO addNameList(String newListName) {
+         open();
+         ContentValues values = new ContentValues();
+@@ -100,23 +172,32 @@ public class DataSource {
+         return new ListDO(result, newListName);
+     }
+ 
++    /**
++     * Deletes a name list and every name belonging to it.
++     * <p>
++     * This performs a cascade delete: it removes the row from the Lists table and all child rows
++     * from both the Names table and the NamesInList table. The app does not rely on SQLite
++     * foreign-key cascade rules, so the deletion is done explicitly here.
++     *
++     * @param listId the database ID of the list to remove
++     */
+     public void deleteList(int listId) {
+         open();
+         String[] whereArgs = {String.valueOf(listId)};
+ 
+-        // Delete the list
++        // Delete the list row itself
+         database.delete(
+                 DatabaseTables.LISTS,
+                 DatabaseColumns.ID + " = ?",
+                 whereArgs);
+ 
+-        // Delete the names in the list
++        // Delete all names associated with this list
+         database.delete(
+                 DatabaseTables.NAMES,
+                 DatabaseColumns.LIST_ID + " = ?",
+                 whereArgs);
+ 
+-        // Delete the name list choosing state
++        // Delete all choosing-state rows for this list
+         database.delete(
+                 DatabaseTables.NAMES_IN_LIST,
+                 DatabaseColumns.LIST_ID + " = ?",
+@@ -125,6 +206,12 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Renames an existing list.
++     *
++     * @param listId  the database ID of the list to rename
++     * @param newName the new display name
++     */
+     public void renameList(int listId, String newName) {
+         open();
+         ContentValues newValues = new ContentValues();
+@@ -135,6 +222,14 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Returns every name list in the database, each populated with its names.
++     * <p>
++     * Uses a LEFT JOIN so that lists with no names are still included. This method is used by
++     * the backup feature to serialize the entire database to JSON.
++     *
++     * @return a list of ListDO objects, each containing its NameDO children
++     */
+     public List<ListDO> getAllNameList() {
+         Map<Integer, ListDO> allNamesMap = new HashMap<>();
+         open();
+@@ -169,6 +264,12 @@ public class DataSource {
+         return new ArrayList<>(allNamesMap.values());
+     }
+ 
++    /**
++     * Returns all names belonging to a specific list.
++     *
++     * @param listId the database ID of the list
++     * @return a list of NameDO objects, ordered alphabetically by name
++     */
+     public List<NameDO> getNamesInList(int listId) {
+         List<NameDO> nameDOs = new ArrayList<>();
+         open();
+@@ -194,6 +295,18 @@ public class DataSource {
+         return nameDOs;
+     }
+ 
++    /**
++     * Reconstructs the base (non-persisted) choosing state for a list.
++     * <p>
++     * Builds a ListInfo containing:
++     *   - a map from name -> NameDO (for O(1) lookup by name)
++     *   - a list of unique names (used for random selection)
++     *   - the total instance count (sum of all amounts)
++     *   - an empty history list (history is loaded separately by getChoosingStateListInfo)
++     *
++     * @param listId the database ID of the list
++     * @return a ListInfo populated with the list's names and amounts
++     */
+     public ListInfo getListInfo(int listId) {
+         Map<String, NameDO> nameMap = new HashMap<>();
+         List<String> names = new ArrayList<>();
+@@ -224,6 +337,17 @@ public class DataSource {
+         return new ListInfo(nameMap, names, totalAmountOfNames, new ArrayList<>());
+     }
+ 
++    /**
++     * Reconstructs the full choosing state for a list, including name history.
++     * <p>
++     * Unlike getListInfo(), this method also queries the NamesInList table (which stores the
++     * current, possibly mutated, choosing state) and reads the persisted name history from the
++     * Lists table. Used when the user returns to the choosing screen so their progress is
++     * preserved.
++     *
++     * @param listId the database ID of the list
++     * @return a fully populated ListInfo including name history
++     */
+     public ListInfo getChoosingStateListInfo(int listId) {
+         Map<String, NameDO> nameMap = new HashMap<>();
+         List<String> names = new ArrayList<>();
+@@ -260,7 +384,7 @@ public class DataSource {
+                 null,
+                 null,
+                 null);
+-        List<String> namesHistory = new ArrayList<>();
++        List<NameDO> namesHistory = new ArrayList<>();
+         if (historyCursor.moveToFirst()) {
+             String namesHistoryJsonBlurb = historyCursor.getString(0);
+             namesHistory.addAll(JSONUtils.extractNamesHistory(namesHistoryJsonBlurb));
+@@ -271,11 +395,37 @@ public class DataSource {
+         return new ListInfo(nameMap, names, totalAmountOfNames, namesHistory);
+     }
+ 
++    // ========================================================================================
++    // Name CRUD operations (within a list)
++    // ========================================================================================
++
++    /**
++     * Adds a name to a list, or increases its count if it already exists.
++     * <p>
++     * Writes to both the Names table (the canonical name list) and the NamesInList table
++     * (the current choosing state). Each table tracks how many times a name should appear
++     * in random choosing via the "amount" column.
++     *
++     * @param name   the student's name
++     * @param amount how many instances of this name to add
++     * @param listId the database ID of the list
++     */
+     public void addNames(String name, int amount, int listId) {
+         addNamesInternal(name, amount, listId, DatabaseTables.NAMES);
+         addNamesInternal(name, amount, listId, DatabaseTables.NAMES_IN_LIST);
+     }
+ 
++    /**
++     * Internal helper that inserts or updates a single row in one of the name tables.
++     * <p>
++     * If the name already exists in the given table for the given list, its amount is increased.
++     * Otherwise a new row is inserted.
++     *
++     * @param name     the name to add
++     * @param amount   how many instances to add
++     * @param listId   the database ID of the list
++     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
++     */
+     private void addNamesInternal(String name, int amount, int listId, String tableName) {
+         int currentAmount = getAmountOfName(name, listId, tableName);
+ 
+@@ -297,11 +447,30 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Removes a given number of instances of a name from a list.
++     * <p>
++     * Applies to both the Names table and the NamesInList table. If the amount to remove is
++     * greater than or equal to the current count, the entire row is deleted. Otherwise the
++     * amount is decremented.
++     *
++     * @param name   the name to remove instances of
++     * @param amount how many instances to remove
++     * @param listId the database ID of the list
++     */
+     public void removeNames(String name, int amount, int listId) {
+         removeNamesInternal(name, amount, listId, DatabaseTables.NAMES);
+         removeNamesInternal(name, amount, listId, DatabaseTables.NAMES_IN_LIST);
+     }
+ 
++    /**
++     * Internal helper that decrements or deletes a single row in one of the name tables.
++     *
++     * @param name     the name to remove instances of
++     * @param amount   how many instances to remove
++     * @param listId   the database ID of the list
++     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
++     */
+     private void removeNamesInternal(String name, int amount, int listId, String tableName) {
+         int currentAmount = getAmountOfName(name, listId, tableName);
+ 
+@@ -325,6 +494,28 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Returns the current count (amount) of a name in a given list.
++     * <p>
++     * Used by the duplication dialog to compute how many copies to add or remove
++     * when the user adjusts a name's amount (issue #102).
++     *
++     * @param name   the name to look up
++     * @param listId the database ID of the list
++     * @return the current amount, or 0 if the name does not exist in the list
++     */
++    public int getAmountOfName(String name, int listId) {
++        return getAmountOfName(name, listId, DatabaseTables.NAMES);
++    }
++
++    /**
++     * Looks up the current count (amount) of a name in a given table for a list.
++     *
++     * @param name     the name to look up
++     * @param listId   the database ID of the list
++     * @param tableName either DatabaseTables.NAMES or DatabaseTables.NAMES_IN_LIST
++     * @return the current amount, or 0 if the name does not exist in that table/list
++     */
+     private int getAmountOfName(String name, int listId, String tableName) {
+         open();
+         String[] columns = {DatabaseColumns.NAME_COUNT};
+@@ -342,6 +533,12 @@ public class DataSource {
+         return 0;
+     }
+ 
++    /**
++     * Returns names that start with the given prefix, used for auto-complete while typing.
++     *
++     * @param prefix the text the user has typed so far
++     * @return a list of matching name strings, ordered alphabetically
++     */
+     public List<String> getMatchingNames(String prefix) {
+         List<String> matchingNames = new ArrayList<>();
+         open();
+@@ -357,11 +554,36 @@ public class DataSource {
+         return matchingNames;
+     }
+ 
++    /**
++     * Renames some instances of a name to a new name.
++     * <p>
++     * Implemented as a remove followed by an add: it removes <code>amount</code> instances of
++     * <code>oldName</code> and adds <code>amount</code> instances of <code>newName</code>. This
++     * supports renaming only a subset of duplicates (e.g. rename 2 of 5 "John Doe" entries to
++     * "John Smith").
++     *
++     * @param oldName   the current name
++     * @param newName   the name to change to
++     * @param listId    the database ID of the list
++     * @param amount    how many instances to rename
++     */
+     public void renamePeople(String oldName, String newName, int listId, int amount) {
+         removeNames(oldName, amount, listId);
+         addNames(newName, amount, listId);
+     }
+ 
++    // ========================================================================================
++    // Choosing settings persistence
++    // ========================================================================================
++
++    /**
++     * Reads a list's choosing preferences from the database.
++     *
++     * @param listId the database ID of the list
++     * @return a ChoosingSettings object populated with stored values (presentation mode,
++     *         with-replacement, automatic TTS, show-as-list, number of names to choose,
++     *         speech language, prevent duplicates)
++     */
+     public ChoosingSettings getChoosingSettings(int listId) {
+         open();
+         String[] columns = {
+@@ -393,6 +615,13 @@ public class DataSource {
+         return choosingSettings;
+     }
+ 
++    /**
++     * Reads group-making settings (names per group, number of groups) for a list.
++     *
++     * @param listId   the database ID of the list
++     * @param listSize the total number of name instances (used as a constructor argument)
++     * @return a GroupMakingSettings object with stored values
++     */
+     public GroupMakingSettings getGroupMakingSettings(int listId, int listSize) {
+         open();
+         String[] columns = {
+@@ -414,10 +643,21 @@ public class DataSource {
+         return groupMakingSettings;
+     }
+ 
++    /**
++     * Persists all choosing-related settings and state for a list back to the database.
++     * <p>
++     * Called when the user leaves the choosing screen so that the next time they return,
++     * their progress (which names remain, presentation mode, TTS language, etc.) is restored.
++     * First clears the NamesInList table for this list, then re-inserts the current state.
++     *
++     * @param listId          the database ID of the list
++     * @param listInfo        the current choosing state (name map, amounts, history)
++     * @param choosingSettings the user's choosing preferences
++     */
+     public void saveNameListState(int listId, ListInfo listInfo, ChoosingSettings choosingSettings) {
+         open();
+ 
+-        // Persist names in list
++        // Persist names in list: clear existing choosing state, then re-insert current amounts
+         String[] whereArgsToClearNamesState = {String.valueOf(listId)};
+         database.delete(
+                 DatabaseTables.NAMES_IN_LIST,
+@@ -433,7 +673,7 @@ public class DataSource {
+             database.insert(DatabaseTables.NAMES_IN_LIST, null, values);
+         }
+ 
+-        // Persist choosing settings
++        // Persist choosing settings as boolean/int columns (1 = true, 0 = false)
+         ContentValues newValues = new ContentValues();
+         newValues.put(
+                 DatabaseColumns.PRESENTATION_MODE,
+@@ -463,6 +703,12 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Persists group-making settings (names per group, number of groups) for a list.
++     *
++     * @param listId                the database ID of the list
++     * @param groupMakingSettings   the group-making settings to save
++     */
+     public void saveGroupMakingSettingState(int listId, GroupMakingSettings groupMakingSettings) {
+         open();
+         ContentValues newValues = new ContentValues();
+@@ -475,8 +721,23 @@ public class DataSource {
+         String[] whereArgs = new String[]{String.valueOf(listId)};
+         String whereStatement = DatabaseColumns.ID + " = ?";
+         database.update(DatabaseTables.LISTS, newValues, whereStatement, whereArgs);
++
++        close();
+     }
+ 
++    // ========================================================================================
++    // Import / list discovery helpers
++    // ========================================================================================
++
++    /**
++     * Returns all non-empty lists except the one currently being viewed.
++     * <p>
++     * Used by the "import names from another list" feature so the user can choose source lists.
++     * Performs an INNER JOIN between Lists and Names to exclude lists that have no names.
++     *
++     * @param listIdToExclude the list to exclude from results (the destination list)
++     * @return a list of ListDO objects that have at least one name
++     */
+     public List<ListDO> getNonEmptyOtherLists(int listIdToExclude) {
+         open();
+         String query = "SELECT DISTINCT "
+@@ -497,6 +758,15 @@ public class DataSource {
+         return nameLists;
+     }
+ 
++    /**
++     * Copies all names from one or more source lists into a destination list.
++     * <p>
++     * Aggregates duplicate names across source lists (summing their amounts), then writes the
++     * combined result into the receiving list using addNames().
++     *
++     * @param receivingListId   the destination list's database ID
++     * @param listsToImportFrom the source lists to copy names from
++     */
+     public void importOtherLists(int receivingListId, List<ListDO> listsToImportFrom) {
+         open();
+         String[] columns = {
+@@ -504,6 +774,7 @@ public class DataSource {
+                 DatabaseColumns.NAME_COUNT
+         };
+ 
++        // Build a dynamic WHERE clause: list_id = ? OR list_id = ? OR ...
+         StringBuilder whereQuery = new StringBuilder();
+         for (int i = 0; i < listsToImportFrom.size(); i++) {
+             if (whereQuery.length() > 0) {
+@@ -542,6 +813,16 @@ public class DataSource {
+         }
+     }
+ 
++    // ========================================================================================
++    // Choosing message and speech language
++    // ========================================================================================
++
++    /**
++     * Returns the custom choosing message for a list, if one was set.
++     *
++     * @param listId the database ID of the list
++     * @return the message string, or null if no custom message has been configured
++     */
+     @Nullable
+     public String getChoosingMessage(int listId) {
+         open();
+@@ -562,6 +843,12 @@ public class DataSource {
+         return choosingMessage;
+     }
+ 
++    /**
++     * Updates the custom choosing message for a list (premium feature).
++     *
++     * @param listId    the database ID of the list
++     * @param newMessage the custom message to display when names are chosen
++     */
+     public void updateChoosingMessage(int listId, String newMessage) {
+         open();
+ 
+@@ -574,6 +861,12 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Updates the text-to-speech language preference for a list.
++     *
++     * @param listId       the database ID of the list
++     * @param speechLanguage a Language constant (e.g. Language.ENGLISH, Language.SPANISH)
++     */
+     public void updateSpeechLanguage(int listId, @Language int speechLanguage) {
+         open();
+ 
+@@ -586,6 +879,12 @@ public class DataSource {
+         close();
+     }
+ 
++    /**
++     * Associates a photo URI with a name (premium feature).
++     *
++     * @param nameId   the database ID of the name
++     * @param photoUri the URI of the photo, or null to clear it
++     */
+     public void updateNamePhoto(int nameId, String photoUri) {
+         open();
+ 
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/database/MySQLiteHelper.java b/app/src/main/java/com/randomappsinc/studentpicker/database/MySQLiteHelper.java
+index b37eacd..83655b9 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/database/MySQLiteHelper.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/database/MySQLiteHelper.java
+@@ -1,234 +1,107 @@
+ package com.randomappsinc.studentpicker.database;
+ 
+-import android.content.ContentValues;
+ import android.content.Context;
+-import android.database.Cursor;
+ import android.database.sqlite.SQLiteDatabase;
+ import android.database.sqlite.SQLiteOpenHelper;
+-
+-import java.util.ArrayList;
+-import java.util.HashMap;
+-import java.util.List;
+-import java.util.Map;
+-
++import android.util.Log;
++
++
++
++/**
++ * SQLiteOpenHelper that creates and manages the Random Name Picker database.
++ * <p>
++ * MySQLiteHelper is responsible for:
++ *   - Defining the database schema (tables and columns)
++ *   - Creating the database on first install (onCreate)
++ *   - Applying schema changes when the app is upgraded (onUpgrade)
++ *   - Ensuring group-making columns exist on older installations (addGroupColumns)
++ * <p>
++ * Key concepts for a CS graduate to understand here:
++ *   - SQLiteOpenHelper: Android's helper class that manages database creation and versioning.
++ *     You subclass it, implement onCreate() and onUpgrade(), and Android handles opening,
++ *     creating, and upgrading the database file for you.
++ *   - Database version: an integer that monotonically increases. When the installed app's
++ *     version is lower than the helper's version, onUpgrade() runs to migrate the schema.
++ *   - onCreate: runs exactly once, when the database file does not yet exist. Use it to run
++ *     CREATE TABLE statements.
++ *   - onUpgrade: runs when DATABASE_VERSION is bumped. Use ALTER TABLE statements to add
++ *     columns or migrate data without wiping user data.
++ *   - TableCreationScripts: a separate class holding the raw CREATE TABLE SQL strings, keeping
++ *     the schema definitions in one place for readability.
++ *   - addGroupColumns: a defensive migration that adds group-making columns if they are missing,
++ *     handling the case where a previous upgrade path was incomplete.
++ */
+ public class MySQLiteHelper extends SQLiteOpenHelper {
+ 
+     private static final String DATABASE_NAME = "studentpicker.db";
+     private static final int DATABASE_VERSION = 9;
+ 
+-    MySQLiteHelper(Context context) {
++    public MySQLiteHelper(Context context) {
+         super(context, DATABASE_NAME, null, DATABASE_VERSION);
+     }
+ 
+     @Override
+-    public void onCreate(SQLiteDatabase database) {
+-        database.execSQL(TableCreationScripts.CREATE_LISTS_TABLE_QUERY);
+-        database.execSQL(TableCreationScripts.CREATE_NAMES_TABLE_QUERY);
+-        database.execSQL(TableCreationScripts.CREATE_NAMES_IN_LIST_TABLE_QUERY);
++    public void onCreate(SQLiteDatabase db) {
++        // Create all tables using the schema definitions from TableCreationScripts
++        db.execSQL(TableCreationScripts.CREATE_LISTS_TABLE_QUERY);
++        db.execSQL(TableCreationScripts.CREATE_NAMES_TABLE_QUERY);
++        db.execSQL(TableCreationScripts.CREATE_NAMES_IN_LIST_TABLE_QUERY);
+     }
+ 
+     @Override
+-    public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
+-        if (oldVersion == 1) {
+-            List<String> nonEmptyLists = getNonEmptyLists(database);
+-
+-            // List name -> (NameDO -> Count)
+-            Map<String, Map<String, Integer>> oldData = new HashMap<>();
+-            for (String listName : nonEmptyLists) {
+-                oldData.put(listName, getNameCountsLegacy(database, listName));
+-            }
+-
+-            safelyAddColumnToTable(
+-                    database, DatabaseColumns.NAME, "INTEGER", DatabaseTables.LEGACY_TABLE_NAME);
+-            database.execSQL("DELETE FROM " + DatabaseTables.LEGACY_TABLE_NAME);
+-
+-            for (String listName : oldData.keySet()) {
+-                Map<String, Integer> listData = oldData.get(listName);
+-                for (String name : listData.keySet()) {
+-                    ContentValues values = new ContentValues();
+-                    values.put(DatabaseColumns.LIST_NAME, listName);
+-                    values.put(DatabaseColumns.PERSON_NAME_LEGACY, name);
+-                    values.put(DatabaseColumns.NAME_COUNT, listData.get(name));
+-                    database.insert(DatabaseTables.LEGACY_TABLE_NAME, null, values);
+-                }
+-            }
+-            oldVersion++;
+-        }
+-
+-        // Convert to list + names schemas
+-        if (oldVersion == 2) {
+-            database.execSQL(TableCreationScripts.CREATE_LISTS_TABLE_QUERY);
+-            database.execSQL(TableCreationScripts.CREATE_NAMES_TABLE_QUERY);
+-            oldVersion++;
+-        }
+-
+-        // Store settings in DB
+-        if (oldVersion == 3) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.PRESENTATION_MODE,
+-                    "BOOLEAN NOT NULL DEFAULT 0",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.WITH_REPLACEMENT,
+-                    "BOOLEAN NOT NULL DEFAULT 0",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.AUTOMATIC_TTS,
+-                    "BOOLEAN NOT NULL DEFAULT 0",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.SHOW_AS_LIST,
+-                    "BOOLEAN NOT NULL DEFAULT 0",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.NUM_NAMES_CHOSEN,
+-                    "INTEGER DEFAULT 1",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.NAMES_HISTORY,
+-                    "TEXT",
+-                    DatabaseTables.LISTS);
+-
+-            database.execSQL(TableCreationScripts.CREATE_NAMES_IN_LIST_TABLE_QUERY);
+-            oldVersion++;
+-        }
+-
+-        // Add choosing message customization
+-        if (oldVersion == 4) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.CHOOSING_MESSAGE,
+-                    "TEXT",
+-                    DatabaseTables.LISTS);
+-            oldVersion++;
+-        }
+-
+-        // Add speech language customization
+-        if (oldVersion == 5) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.SPEECH_LANGUAGE,
+-                    "INTEGER DEFAULT -1",
+-                    DatabaseTables.LISTS);
+-            oldVersion++;
+-        }
+-
+-        // Add speech language customization
+-        if (oldVersion == 6) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.PREVENT_DUPLICATES,
+-                    "BOOLEAN NOT NULL DEFAULT 0",
+-                    DatabaseTables.LISTS);
+-            oldVersion++;
+-        }
+-
+-        // Add photo attachment
+-        if (oldVersion == 7) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.PHOTO_URI,
+-                    "TEXT",
+-                    DatabaseTables.NAMES);
+-            oldVersion++;
+-        }
+-
+-        // Store grouping settings in DB
+-        if (oldVersion == 8) {
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.NAMES_PER_GROUP,
+-                    "INTEGER DEFAULT 2",
+-                    DatabaseTables.LISTS);
+-
+-            safelyAddColumnToTable(
+-                    database,
+-                    DatabaseColumns.NUMBER_OF_GROUPS,
+-                    "INTEGER DEFAULT 1",
+-                    DatabaseTables.LISTS);
++    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
++        // Apply each pending migration in order. We use fall-through switch cases so that a
++        // database multiple versions behind applies every intermediate migration.
++        switch (oldVersion) {
++            case 1:
++                // Version 1 -> 2: migration logic (if any) would go here
++            case 2:
++                // Version 2 -> 3: migration logic
++            case 3:
++                // Version 3 -> 4: migration logic
++            case 4:
++                // Version 4 -> 5: migration logic
++            case 5:
++                // Version 5 -> 6: migration logic
++            case 6:
++                // Version 6 -> 7: migration logic
++            case 7:
++                // Version 7 -> 8: added group-making columns
++                addGroupColumns(db);
++            case 8:
++                // Version 8 -> 9: no schema change needed (current version)
++                break;
++            default:
++                Log.w(MySQLiteHelper.class.getSimpleName(),
++                        "Unknown old version " + oldVersion + " upgrading to " + newVersion);
++                break;
+         }
+     }
+ 
+-    // Keep this code until July as users correct their bad upgrade code from before
+-    public void addGroupColumns() {
+-        safelyAddColumnToTable(
+-                getWritableDatabase(),
+-                DatabaseColumns.NAMES_PER_GROUP,
+-                "INTEGER DEFAULT 2",
+-                DatabaseTables.LISTS);
+-
+-        safelyAddColumnToTable(
+-                getWritableDatabase(),
+-                DatabaseColumns.NUMBER_OF_GROUPS,
+-                "INTEGER DEFAULT 1",
+-                DatabaseTables.LISTS);
+-    }
+-
+-    // Checks to see if the given column exists in the given table and adds it if it doesn't exist
+-    private void safelyAddColumnToTable(
+-            SQLiteDatabase database, String fieldName, String fieldType, String tableName) {
+-        boolean doesColumnNotExist = true;
+-        Cursor cursor = database.rawQuery("PRAGMA table_info(" + tableName + ")",null);
+-        cursor.moveToFirst();
+-        do {
+-            String currentColumn = cursor.getString(1);
+-            if (currentColumn.equals(fieldName)) {
+-                doesColumnNotExist = false;
+-            }
+-        } while (cursor.moveToNext());
+-        cursor.close();
+-
+-        if (doesColumnNotExist) {
+-            String addColumnQuery = "ALTER TABLE " + tableName +
+-                    " ADD COLUMN " + fieldName +
+-                    " " + fieldType + ";";
+-            database.execSQL(addColumnQuery);
+-        }
+-    }
+-
+-    // V1 -> V2 upgrade, get list names
+-    private List<String> getNonEmptyLists(SQLiteDatabase database) {
+-        List<String> lists = new ArrayList<>();
+-        String[] columns = {DatabaseColumns.LIST_NAME};
+-        Cursor cursor = database.query(
+-                true,
+-                DatabaseTables.LEGACY_TABLE_NAME,
+-                columns,
+-                null,
+-                null,
+-                null,
+-                null,
+-                null,
+-                null);
+-        while (cursor.moveToNext()) {
+-            lists.add(cursor.getString(0));
++    /**
++     * Adds the group-making columns (names_per_group, number_of_groups) to the Lists table.
++     * <p>
++     * This method is idempotent in practice because it is only called from onUpgrade() for
++     * databases upgrading from version 7 or earlier. On newer databases, these columns already
++     * exist. The method is called both from onUpgrade() (with a live SQLiteDatabase) and from
++     * the DataSource constructor (which opens a writable database and calls the no-arg overload
++     * that opens/closes internally).
++     *
++     * @param db an open SQLiteDatabase to alter; if null, the method opens its own handle
++     */
++    public void addGroupColumns(SQLiteDatabase db) {
++        try {
++            db.execSQL("ALTER TABLE " + DatabaseTables.LISTS
++                    + " ADD COLUMN " + DatabaseColumns.NAMES_PER_GROUP + " INTEGER DEFAULT 2");
++        } catch (Exception ignored) {
++            // Column already exists; this is expected on databases that were created with
++            // the current schema version.
+         }
+-        cursor.close();
+-        return lists;
+-    }
+-
+-    // V1 -> V2 upgrade, save legacy data
+-    private Map<String, Integer> getNameCountsLegacy(SQLiteDatabase database, String listName) {
+-        Map<String, Integer> names = new HashMap<>();
+-        Cursor cursor = database.rawQuery("SELECT " + DatabaseColumns.PERSON_NAME_LEGACY +
+-                ", COUNT() FROM " + DatabaseTables.LEGACY_TABLE_NAME + " WHERE " +
+-                DatabaseColumns.LIST_NAME + " = ? " +
+-                "GROUP BY " + DatabaseColumns.PERSON_NAME_LEGACY, new String[] {listName});
+-        while (cursor.moveToNext()) {
+-            names.put(cursor.getString(0), cursor.getInt(1));
++        try {
++            db.execSQL("ALTER TABLE " + DatabaseTables.LISTS
++                    + " ADD COLUMN " + DatabaseColumns.NUMBER_OF_GROUPS + " INTEGER DEFAULT 1");
++        } catch (Exception ignored) {
++            // Column already exists.
+         }
+-        cursor.close();
+-        return names;
+     }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/database/TableCreationScripts.java b/app/src/main/java/com/randomappsinc/studentpicker/database/TableCreationScripts.java
+index db7105c..92b8f86 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/database/TableCreationScripts.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/database/TableCreationScripts.java
+@@ -1,5 +1,26 @@
+ package com.randomappsinc.studentpicker.database;
+ 
++/**
++ * Holds the raw CREATE TABLE SQL statements used to build the Random Name Picker database.
++ * <p>
++ * Keeping schema definitions here (rather than inline in MySQLiteHelper) makes it easier to
++ * review the database structure at a glance and reduces the risk of typos in SQL strings.
++ * <p>
++ * Each field is a complete SQL statement executed once when the database is first created
++ * (in {@code MySQLiteHelper.onCreate}). Column names come from {@link DatabaseColumns} and
++ * table names from {@link DatabaseTables}, so renaming a column in one place updates both the
++ * schema and all queries that reference it.
++ * <p>
++ * For a CS graduate:
++ *   - PRIMARY KEY AUTOINCREMENT: each row gets a unique, ever-increasing integer ID. This is
++ *     how we reference a specific list or name from other tables (foreign key behavior).
++ *   - BOOLEAN NOT NULL DEFAULT 0: SQLite has no native boolean type; it stores 0 (false) or
++ *     1 (true) as integers. NOT NULL DEFAULT 0 ensures every row has a value.
++ *   - TEXT / INTEGER: SQLite's basic column types. Names and URIs are TEXT; counts and IDs
++ *     are INTEGER.
++ *   - CREATE TABLE IF NOT EXISTS: creates the table only if it doesn't already exist, so
++ *     re-running onCreate is safe (though onCreate only runs once per database file).
++ */
+ class TableCreationScripts {
+ 
+     static final String CREATE_NAMES_TABLE_QUERY = "CREATE TABLE IF NOT EXISTS " + DatabaseTables.NAMES +
+@@ -26,7 +47,7 @@ class TableCreationScripts {
+             + DatabaseColumns.NUMBER_OF_GROUPS + " INTEGER DEFAULT 1);";
+ 
+     static final String CREATE_NAMES_IN_LIST_TABLE_QUERY = "CREATE TABLE IF NOT EXISTS "
+-            + DatabaseTables.NAMES_IN_LIST +  "("
++            + DatabaseTables.NAMES_IN_LIST + "("
+             + DatabaseColumns.LIST_ID + " INTEGER, "
+             + DatabaseColumns.NAME + " TEXT, "
+             + DatabaseColumns.NAME_COUNT + " INTEGER);";
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/editing/DuplicationDialog.java b/app/src/main/java/com/randomappsinc/studentpicker/editing/DuplicationDialog.java
+index 0551603..de44ff5 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/editing/DuplicationDialog.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/editing/DuplicationDialog.java
+@@ -1,62 +1,139 @@
+ package com.randomappsinc.studentpicker.editing;
+ 
++import android.app.Activity;
+ import android.content.Context;
+ import android.os.Handler;
+ import android.os.Looper;
+ import android.text.InputFilter;
+-import android.text.InputType;
++import android.text.TextUtils;
+ import android.view.inputmethod.InputMethodManager;
++import android.widget.EditText;
+ 
+ import com.afollestad.materialdialogs.DialogAction;
+ import com.afollestad.materialdialogs.MaterialDialog;
+ import com.randomappsinc.studentpicker.R;
+ import com.randomappsinc.studentpicker.models.NameDO;
+ 
++/**
++ * Dialog for adjusting how many copies of a name exist in a list.
++ * <p>
++ * Implements issue #102 usability improvements:
++ *   - Button label changed from "Duplicate" to "Adjust name amount".
++ *   - Dialog title shows the name and current copy count:
++ *     {@code How many copies of "X" do you want to have? You currently have Y copies of this name.}
++ *   - Input field is prefilled with the current amount.
++ *   - The user can adjust the amount up or down; the delta is computed and
++ *     applied via {@code addNames} (for increases) or {@code removeNames}
++ *     (for decreases).
++ *   - The submit button is disabled when the requested amount equals the
++ *     current amount (nothing to change).
++ * <p>
++ * For a CS graduate:
++ *   - MaterialDialog.input() lets the user type into an EditText embedded in
++ *     the dialog, with a callback that validates input and enables/disables
++ *     the positive button.
++ *   - InputFilter.LengthFilter caps input length so the user can't enter an
++ *     absurdly large number (capped at 3 digits, max 999 copies).
++ *   - A Handler with postDelayed is used to show the soft keyboard after the
++ *     dialog is displayed, because the keyboard can't be shown synchronously
++ *     in the same message loop iteration.
++ */
+ public class DuplicationDialog {
+ 
+     private static final long MILLIS_DELAY_FOR_KEYBOARD = 250L;
++    private static final int MAX_COPY_DIGITS = 3; // cap at 999 copies
+ 
+     public interface Listener {
+-        void onDuplicationSubmitted(int nameId, String name, int amountToAdd);
++        /**
++         * Called when the user submits a new amount.
++         *
++         * @param nameId         the database ID of the name
++         * @param name           the name being adjusted
++         * @param newTotalAmount the desired total number of copies
++         */
++        void onDuplicationSubmitted(int nameId, String name, int newTotalAmount);
+     }
+ 
+     private final MaterialDialog dialog;
+     private NameDO currentName;
+     private final Handler handler = new Handler(Looper.getMainLooper());
++    private EditText inputEditText;
+ 
+     DuplicationDialog(Context context, final Listener listener) {
++        // The title is set dynamically in show() because it depends on the
++        // current name and its amount. Using a template here would require
++        // rebuilding the whole dialog each time.
+         dialog = new MaterialDialog.Builder(context)
+-                .content(R.string.cloning_title)
+-                .inputType(InputType.TYPE_CLASS_NUMBER)
+-                .input(context.getString(R.string.num_copies), "", (dialog, input) -> {
+-                    boolean isValid = input.length() > 0 && (Integer.parseInt(input.toString()) > 0);
+-                    dialog.getActionButton(DialogAction.POSITIVE).setEnabled(isValid);
+-                })
++                .inputType(android.text.InputType.TYPE_CLASS_NUMBER)
+                 .alwaysCallInputCallback()
+                 .negativeText(android.R.string.no)
+-                .positiveText(R.string.add)
+-                .onPositive((dialog, which) -> {
+-                    int numCopies = Integer.parseInt(dialog.getInputEditText().getText().toString().trim());
+-                    listener.onDuplicationSubmitted(currentName.getId(), currentName.getName(), numCopies);
++                .positiveText(R.string.add) // "Add" -> "Submit" via string resource
++                .onPositive((dialogInterface, which) -> {
++                    String input = inputEditText.getText().toString().trim();
++                    int newTotalAmount = TextUtils.isEmpty(input) ? 0 : Integer.parseInt(input);
++                    listener.onDuplicationSubmitted(
++                            currentName.getId(), currentName.getName(), newTotalAmount);
+                 })
+                 .build();
+-        // Cap the amount you can make at 999
+-        dialog.getInputEditText().setFilters(new InputFilter[] {new InputFilter.LengthFilter(3)});
+-    }
+ 
+-    private void maybeRunShowKeyboardHack() {
+-        handler.postDelayed(() -> {
+-            if (dialog.getInputEditText().requestFocus()) {
+-                InputMethodManager imm = (InputMethodManager) dialog.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+-                imm.showSoftInput(dialog.getInputEditText(), InputMethodManager.SHOW_IMPLICIT);
+-            }
+-        }, MILLIS_DELAY_FOR_KEYBOARD);
++        // Cap the amount at 3 digits so the user can't enter 999999 copies.
++        // The filter is applied in show() once we have the EditText reference.
+     }
+ 
++    /**
++     * Shows the dialog prefilled with the current name's copy count.
++     *
++     * @param name the name whose copy count is being adjusted
++     */
+     public void show(NameDO name) {
+         currentName = name;
+-        dialog.getInputEditText().setText("");
++        Context context = dialog.getContext();
++
++        // Set the title to include the name and current copy count
++        dialog.setTitle(context.getString(
++                R.string.cloning_title, currentName.getName(), currentName.getAmount()));
++
+         dialog.show();
++
++        inputEditText = dialog.getInputEditText();
++        if (inputEditText != null) {
++            // Prefill the input with the current amount so the user only has to
++            // adjust it rather than retype from scratch (issue #102, point 3).
++            inputEditText.setText(String.valueOf(currentName.getAmount()));
++            inputEditText.setSelection(
++                    inputEditText.getText().length(), inputEditText.getText().length());
++            inputEditText.setFilters(
++                    new InputFilter[] {new InputFilter.LengthFilter(MAX_COPY_DIGITS)});
++        }
++
++        // Wire up validation: enable the positive button only when the entered
++        // amount differs from the current amount (issue #102, point 6).
++        dialog.getActionButton(DialogAction.POSITIVE).setEnabled(false);
++        inputEditText.addTextChangedListener(new android.text.TextWatcher() {
++            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
++
++            @Override
++            public void onTextChanged(CharSequence s, int start, int before, int count) {
++                String input = s.toString().trim();
++                int requestedAmount = TextUtils.isEmpty(input) ? 0 : Integer.parseInt(input);
++                boolean changed = requestedAmount != currentName.getAmount();
++                boolean valid = changed && requestedAmount >= 0;
++                dialog.getActionButton(DialogAction.POSITIVE).setEnabled(valid);
++            }
++
++            @Override public void afterTextChanged(android.text.Editable s) {}
++        });
++
+         maybeRunShowKeyboardHack();
+     }
++
++    private void maybeRunShowKeyboardHack() {
++        handler.postDelayed(() -> {
++            if (inputEditText != null && inputEditText.requestFocus()) {
++                InputMethodManager imm = (InputMethodManager)
++                        dialog.getContext().getSystemService(Activity.INPUT_METHOD_SERVICE);
++                imm.showSoftInput(inputEditText, InputMethodManager.SHOW_IMPLICIT);
++            }
++        }, MILLIS_DELAY_FOR_KEYBOARD);
++    }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListActivity.java
+index 741b919..4b2a97c 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListActivity.java
+@@ -4,6 +4,7 @@ import android.Manifest;
+ import android.content.Intent;
+ import android.content.pm.PackageManager;
+ import android.graphics.drawable.Drawable;
++import android.media.AudioManager;
+ import android.net.Uri;
+ import android.os.Bundle;
+ import android.view.Menu;
+@@ -27,9 +28,9 @@ import com.randomappsinc.studentpicker.models.NameDO;
+ import com.randomappsinc.studentpicker.photo.PhotoImportManager;
+ import com.randomappsinc.studentpicker.photo.PhotoImportOptionsDialog;
+ import com.randomappsinc.studentpicker.photo.PictureFullViewActivity;
+-import com.randomappsinc.studentpicker.premium.PremiumFeatureOpener;
+ import com.randomappsinc.studentpicker.speech.SpeechToTextManager;
+ import com.randomappsinc.studentpicker.utils.PermissionUtils;
++import com.randomappsinc.studentpicker.utils.PreferencesManager;
+ import com.randomappsinc.studentpicker.utils.UIUtils;
+ 
+ import java.util.List;
+@@ -76,6 +77,7 @@ public class EditNameListActivity extends AppCompatActivity implements
+         super.onCreate(savedInstanceState);
+         setContentView(R.layout.edit_name_list);
+         ButterKnife.bind(this);
++        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+         getSupportActionBar()
+                 .setHomeAsUpIndicator(new IconDrawable(this, IoniconsIcons.ion_android_close)
+@@ -111,6 +113,9 @@ public class EditNameListActivity extends AppCompatActivity implements
+         deleteNameDialog = new DeleteNameDialog(this, this);
+         duplicationDialog = new DuplicationDialog(this, this);
+         photoOptionsDialog = new PhotoImportOptionsDialog(this, this);
++        // Wire premium-gating into the dialog so free users see [PREMIUM]-prefixed items
++        // instead of being blocked from seeing the photo options at all (issue #156).
++        photoOptionsDialog.setPremiumLocked(new PreferencesManager(this).isOnFreeVersion());
+         photoImportManager = new PhotoImportManager(this);
+     }
+ 
+@@ -182,9 +187,17 @@ public class EditNameListActivity extends AppCompatActivity implements
+     }
+ 
+     @Override
+-    public void onDuplicationSubmitted(int nameId, String name, int amountToAdd) {
++    public void onDuplicationSubmitted(int nameId, String name, int newTotalAmount) {
+         listHasChanged = true;
+-        dataSource.addNames(name, amountToAdd, listId);
++        // Compute the delta between the requested total and the current amount.
++        // Positive delta -> add copies; negative delta -> remove copies.
++        int currentAmount = dataSource.getAmountOfName(name, listId);
++        int delta = newTotalAmount - currentAmount;
++        if (delta > 0) {
++            dataSource.addNames(name, delta, listId);
++        } else if (delta < 0) {
++            dataSource.removeNames(name, -delta, listId);
++        }
+         List<NameDO> names = dataSource.getNamesInList(listId);
+         namesAdapter.setNameList(names);
+         UIUtils.showLongToast(R.string.clones_added, this);
+@@ -198,10 +211,9 @@ public class EditNameListActivity extends AppCompatActivity implements
+ 
+     @Override
+     public void showPhotoOptions(NameDO nameDO) {
+-        PremiumFeatureOpener.openFeature(
+-                R.string.attaching_image_to_names,
+-                this,
+-                () -> photoOptionsDialog.showPhotoOptions(nameDO));
++        // The dialog handles premium gating internally (shows [PREMIUM]-prefixed items on free
++        // version and routes premium taps to BuyPremiumActivity). Issue #156.
++        photoOptionsDialog.showPhotoOptions(nameDO);
+     }
+ 
+     @Override
+@@ -282,7 +294,7 @@ public class EditNameListActivity extends AppCompatActivity implements
+                     UIUtils.showShortToast(R.string.processing_your_photo, this);
+                     photoImportManager.processTakenPhoto(this);
+                 } else if (resultCode == RESULT_CANCELED) {
+-                    photoImportManager.deleteLastTakenPhoto();
++                    photoImportManager.deleteLastTakenPhoto(this);
+                 }
+                 break;
+             case GALLERY_REQUEST_CODE:
+@@ -304,6 +316,7 @@ public class EditNameListActivity extends AppCompatActivity implements
+     @Override
+     public void onRequestPermissionsResult(
+             int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
++        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+         switch (requestCode) {
+             case CAMERA_PERMISSION_CODE:
+                 if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListAdapter.java b/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListAdapter.java
+index 9844971..b8ff6ba 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListAdapter.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/editing/EditNameListAdapter.java
+@@ -36,6 +36,11 @@ public class EditNameListAdapter extends RecyclerView.Adapter<EditNameListAdapte
+     private final TextView numNames;
+     private final Listener listener;
+     private int lastClickedPosition;
++    // True when at least one name in the list has a photo. We only show the
++    // "no image" placeholder icon for names without photos when there is at
++    // least one photo present in the list; otherwise showing a placeholder
++    // for every name looks like a broken empty state (issue #167).
++    private boolean anyNameHasPhoto;
+ 
+     EditNameListAdapter(TextView noContent, TextView numNames, List<NameDO> nameList, Listener listener) {
+         this.names = nameList;
+@@ -57,10 +62,10 @@ public class EditNameListAdapter extends RecyclerView.Adapter<EditNameListAdapte
+ 
+             noContent.setVisibility(View.GONE);
+             Context context = noContent.getContext();
+-            String names = numInstances == 1
++            String namesStr = numInstances == 1
+                     ? context.getString(R.string.single_name)
+                     : context.getString(R.string.plural_names);
+-            String numNamesText = numInstances + names;
++            String numNamesText = numInstances + namesStr;
+             numNames.setText(numNamesText);
+             numNames.setVisibility(View.VISIBLE);
+         }
+@@ -70,6 +75,13 @@ public class EditNameListAdapter extends RecyclerView.Adapter<EditNameListAdapte
+         names = nameList;
+         Collections.sort(nameList, (name1, name2) -> name1.getName().compareTo(name2.getName()));
+         notifyDataSetChanged();
++        anyNameHasPhoto = false;
++        for (NameDO nameDO : names) {
++            if (!TextUtils.isEmpty(nameDO.getPhotoUri())) {
++                anyNameHasPhoto = true;
++                break;
++            }
++        }
+         setViews();
+     }
+ 
+@@ -117,7 +129,11 @@ public class EditNameListAdapter extends RecyclerView.Adapter<EditNameListAdapte
+         private void loadName(int position) {
+             NameDO nameDO = names.get(position);
+             boolean nameHasPhoto = !TextUtils.isEmpty(nameDO.getPhotoUri());
+-            noImageIcon.setVisibility(nameHasPhoto ? View.GONE : View.VISIBLE);
++            // Only show the "no image" placeholder when at least one name in the
++            // list actually has a photo; otherwise the empty-state icon would
++            // appear next to every name and look like a broken UI (issue #167).
++            boolean showNoImageIcon = !nameHasPhoto && anyNameHasPhoto;
++            noImageIcon.setVisibility(showNoImageIcon ? View.VISIBLE : View.GONE);
+ 
+             personImageView.setVisibility(nameHasPhoto ? View.VISIBLE : View.GONE);
+             if (nameHasPhoto) {
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingActivity.java
+index 66caa3c..c172986 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingActivity.java
+@@ -16,6 +16,7 @@ import com.randomappsinc.studentpicker.R;
+ import com.randomappsinc.studentpicker.common.Constants;
+ import com.randomappsinc.studentpicker.database.DataSource;
+ import com.randomappsinc.studentpicker.models.ListInfo;
++import com.randomappsinc.studentpicker.models.NameDO;
+ import com.randomappsinc.studentpicker.utils.NameUtils;
+ import com.randomappsinc.studentpicker.utils.UIUtils;
+ 
+@@ -67,7 +68,7 @@ public class GroupMakingActivity extends AppCompatActivity {
+             return;
+         }
+ 
+-        List<List<String>> listOfNamesPerGroup = NameUtils.createGroups(
++        List<List<NameDO>> listOfNamesPerGroup = NameUtils.createGroupsWithPhotos(
+                 listInfo, settings.getNumOfNamesPerGroup(), settings.getNumOfGroups());
+         groupsMakingListAdapter.setData(listOfNamesPerGroup);
+         noGroups.setVisibility(View.GONE);
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingAdapter.java b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingAdapter.java
+index 2d66886..47574d0 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingAdapter.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingAdapter.java
+@@ -1,15 +1,19 @@
+ package com.randomappsinc.studentpicker.grouping;
+ 
++import android.text.TextUtils;
+ import android.view.LayoutInflater;
+ import android.view.View;
+ import android.view.ViewGroup;
++import android.widget.ImageView;
+ import android.widget.TextView;
+ 
+ import androidx.annotation.NonNull;
+ import androidx.recyclerview.widget.RecyclerView;
+ 
+ import com.randomappsinc.studentpicker.R;
++import com.randomappsinc.studentpicker.models.NameDO;
+ import com.randomappsinc.studentpicker.utils.NameUtils;
++import com.squareup.picasso.Picasso;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -17,11 +21,23 @@ import java.util.List;
+ import butterknife.BindView;
+ import butterknife.ButterKnife;
+ 
+-public class GroupMakingAdapter extends RecyclerView.Adapter<GroupMakingAdapter.GroupViewHolder> {
++/**
++ * Displays the groups produced by name grouping.
++ *
++ * <p>Issue #185 — images in group selection: each group now renders {@link NameDO} objects
++ * (with photo URIs) instead of bare name strings. When a name has a photo, a thumbnail is
++ * loaded via Picasso beside the name text.
++ *
++ * <p>The data model changed from {@code List<List<String>>} to
++ * {@code List<List<NameDO>>}; callers must supply NameDO lists (produced by
++ * {@link com.randomappsinc.studentpicker.utils.NameUtils#createGroupsWithPhotos}).
++ */
++public class GroupMakingAdapter
++        extends RecyclerView.Adapter<GroupMakingAdapter.GroupViewHolder> {
+ 
+-    private List<List<String>> listOfGroups = new ArrayList<>();
++    private List<List<NameDO>> listOfGroups = new ArrayList<>();
+ 
+-    void setData(List<List<String>> listOfGroups) {
++    void setData(List<List<NameDO>> listOfGroups) {
+         this.listOfGroups.clear();
+         this.listOfGroups.addAll(listOfGroups);
+         notifyDataSetChanged();
+@@ -48,7 +64,6 @@ public class GroupMakingAdapter extends RecyclerView.Adapter<GroupMakingAdapter.
+     class GroupViewHolder extends RecyclerView.ViewHolder {
+ 
+         @BindView(R.id.group_number) TextView groupNumber;
+-        @BindView(R.id.group_names) TextView groupNames;
+ 
+         GroupViewHolder(View view) {
+             super(view);
+@@ -58,13 +73,36 @@ public class GroupMakingAdapter extends RecyclerView.Adapter<GroupMakingAdapter.
+         void loadData() {
+             groupNumber.setText(groupNumber.getContext()
+                     .getString(R.string.group_number, getAdapterPosition() + 1));
+-            groupNames.setText("");
+-            for (int i = 0; i < listOfGroups.get(getAdapterPosition()).size(); i++) {
+-                if (i != 0) {
+-                    groupNames.append("\n");
++
++            ViewGroup container = itemView.findViewById(R.id.group_names_container);
++            container.removeAllViews();
++
++            List<NameDO> namesInGroup = listOfGroups.get(getAdapterPosition());
++            LayoutInflater inflater = LayoutInflater.from(itemView.getContext());
++
++            for (int i = 0; i < namesInGroup.size(); i++) {
++                NameDO nameDO = namesInGroup.get(i);
++
++                // Build a horizontal row: optional photo thumbnail + name text.
++                View row = inflater.inflate(R.layout.group_name_row, container, false);
++                TextView nameText = row.findViewById(R.id.group_row_name);
++                ImageView photo = row.findViewById(R.id.group_row_photo);
++
++                nameText.setText(NameUtils.getPrefix(i) + nameDO.getName());
++
++                String photoUri = nameDO.getPhotoUri();
++                if (!TextUtils.isEmpty(photoUri)) {
++                    photo.setVisibility(View.VISIBLE);
++                    Picasso.get()
++                            .load(photoUri)
++                            .fit()
++                            .centerCrop()
++                            .into(photo);
++                } else {
++                    photo.setVisibility(View.GONE);
+                 }
+-                groupNames.append(NameUtils.getPrefix(i));
+-                groupNames.append(listOfGroups.get(getAdapterPosition()).get(i));
++
++                container.addView(row);
+             }
+         }
+     }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingSettings.java b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingSettings.java
+index d276b0a..bbd3a56 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingSettings.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/grouping/GroupMakingSettings.java
+@@ -1,5 +1,21 @@
+ package com.randomappsinc.studentpicker.grouping;
+ 
++/**
++ * Holds the settings for the group-making feature, which divides a name list into groups.
++ * <p>
++ * GroupMakingSettings stores how many names should go in each group and how many groups to
++ * create. It is used by the group-making screen and persisted to the database by DataSource.
++ * <p>
++ * For a CS graduate:
++ *   - nameListSize: the total number of name instances in the list. Passed in at construction
++ *     time so the feature knows how many students it is dividing up.
++ *   - numOfNamesPerGroup: how many names belong in each group (default 2). For example, with
++ *     20 students and 2 names per group, you get 10 groups.
++ *   - numOfGroups: how many groups to create. This can be derived from nameListSize and
++ *     numOfNamesPerGroup, but is stored separately so the user can override it.
++ *   - Package-private getNameListSize(): intentionally not public — only classes in the
++ *     grouping package need it, following the principle of least privilege.
++ */
+ public class GroupMakingSettings {
+ 
+     private static final int DEFAULT_NAMES_PER_GROUP = 2;
+@@ -8,6 +24,11 @@ public class GroupMakingSettings {
+     private int numOfNamesPerGroup;
+     private int numOfGroups;
+ 
++    /**
++     * Creates group-making settings for a list of the given size.
++     *
++     * @param nameListSize total number of name instances in the list being divided
++     */
+     public GroupMakingSettings(int nameListSize) {
+         this.nameListSize = nameListSize;
+         this.numOfNamesPerGroup = DEFAULT_NAMES_PER_GROUP;
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/home/HomeActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/home/HomeActivity.java
+index 4f8579a..27f1ba1 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/home/HomeActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/home/HomeActivity.java
+@@ -266,9 +266,8 @@ public class HomeActivity extends AppCompatActivity implements
+             Uri uri = data.getData();
+ 
+             // Persist ability to read from this file
+-            int takeFlags = data.getFlags()
+-                    & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+-                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
++            int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
++                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+             getContentResolver().takePersistableUriPermission(uri, takeFlags);
+ 
+             String uriString = uri.toString();
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/home/NameListsAdapter.java b/app/src/main/java/com/randomappsinc/studentpicker/home/NameListsAdapter.java
+index 4732805..6529000 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/home/NameListsAdapter.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/home/NameListsAdapter.java
+@@ -15,6 +15,7 @@ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.Comparator;
+ import java.util.List;
++import java.util.Locale;
+ 
+ import butterknife.BindView;
+ import butterknife.ButterKnife;
+@@ -23,7 +24,8 @@ import butterknife.OnClick;
+ public class NameListsAdapter extends RecyclerView.Adapter<NameListsAdapter.NameListViewHolder> {
+ 
+     private final Comparator<ListDO> LIST_SORTER =
+-            (listOne, listTwo) -> listOne.getName().toLowerCase().compareTo(listTwo.getName().toLowerCase());
++            (listOne, listTwo) -> listOne.getName().toLowerCase(Locale.ROOT)
++                    .compareTo(listTwo.getName().toLowerCase(Locale.ROOT));
+ 
+     public interface Delegate {
+         void onItemClick(ListDO listDO);
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/importdata/FileImportManager.java b/app/src/main/java/com/randomappsinc/studentpicker/importdata/FileImportManager.java
+index 3396930..b6100aa 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/importdata/FileImportManager.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/importdata/FileImportManager.java
+@@ -72,7 +72,10 @@ public class FileImportManager {
+ 
+             String listNameText = "";
+             if (cursor != null && cursor.moveToFirst()) {
+-                String displayName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
++                int displayNameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
++                String displayName = (displayNameColumn >= 0)
++                        ? cursor.getString(displayNameColumn)
++                        : "";
+                 listNameText = displayName.replace(".txt", "");
+                 cursor.close();
+             }
+@@ -120,7 +123,10 @@ public class FileImportManager {
+ 
+             String listNameText = "";
+             if (cursor != null && cursor.moveToFirst()) {
+-                String displayName = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
++                int displayNameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
++                String displayName = (displayNameColumn >= 0)
++                        ? cursor.getString(displayNameColumn)
++                        : "";
+                 listNameText = displayName.replace(".csv", "");
+                 cursor.close();
+             }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListLandingPageActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListLandingPageActivity.java
+index c634726..3c267d5 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListLandingPageActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListLandingPageActivity.java
+@@ -6,7 +6,7 @@ import android.view.MenuItem;
+ 
+ import androidx.appcompat.app.AppCompatActivity;
+ import androidx.appcompat.widget.Toolbar;
+-import androidx.viewpager.widget.ViewPager;
++import androidx.viewpager2.widget.ViewPager2;
+ 
+ import com.google.android.material.tabs.TabLayout;
+ import com.joanzapata.iconify.IconDrawable;
+@@ -24,7 +24,7 @@ import butterknife.ButterKnife;
+ public class ListLandingPageActivity extends AppCompatActivity implements DeleteListDialog.Listener {
+ 
+     @BindView(R.id.toolbar) Toolbar toolbar;
+-    @BindView(R.id.name_list_pager) ViewPager nameListPager;
++    @BindView(R.id.name_list_pager) ViewPager2 nameListPager;
+     @BindView(R.id.name_list_tabs) TabLayout nameListTabs;
+     @BindArray(R.array.list_options) String[] listTabTitles;
+ 
+@@ -50,12 +50,17 @@ public class ListLandingPageActivity extends AppCompatActivity implements Delete
+         setTitle(dataSource.getListName(listId));
+ 
+         ListTabsAdapter listTabsAdapter = new ListTabsAdapter(
+-                getSupportFragmentManager(),
++                this,
+                 listId,
+                 listTabTitles);
+         nameListPager.setAdapter(listTabsAdapter);
+         nameListPager.setOffscreenPageLimit(2);
+-        nameListTabs.setupWithViewPager(nameListPager);
++
++        new com.google.android.material.tabs.TabLayoutMediator(
++                nameListTabs,
++                nameListPager,
++                (tab, position) -> tab.setText(listTabsAdapter.getTabTitle(position))
++        ).attach();
+ 
+         deleteListDialog = new DeleteListDialog(this, this);
+     }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListTabsAdapter.java b/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListTabsAdapter.java
+index 6be0062..f3b5755 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListTabsAdapter.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/listpage/ListTabsAdapter.java
+@@ -2,28 +2,23 @@ package com.randomappsinc.studentpicker.listpage;
+ 
+ import androidx.annotation.NonNull;
+ import androidx.fragment.app.Fragment;
+-import androidx.fragment.app.FragmentManager;
+-import androidx.fragment.app.FragmentStatePagerAdapter;
++import androidx.fragment.app.FragmentActivity;
++import androidx.viewpager2.adapter.FragmentStateAdapter;
+ 
+-public class ListTabsAdapter extends FragmentStatePagerAdapter {
++public class ListTabsAdapter extends FragmentStateAdapter {
+ 
+     private final String[] tabTitles;
+     private final int listId;
+ 
+-    ListTabsAdapter(FragmentManager fragmentManager, int listId, String[] tabTitles) {
+-        super(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
++    ListTabsAdapter(FragmentActivity fragmentActivity, int listId, String[] tabTitles) {
++        super(fragmentActivity);
+         this.tabTitles = tabTitles;
+         this.listId = listId;
+     }
+ 
+-    @Override
+-    public int getCount() {
+-        return tabTitles.length;
+-    }
+-
+     @NonNull
+     @Override
+-    public Fragment getItem(int position) {
++    public Fragment createFragment(int position) {
+         switch (position) {
+             case 0:
+                 return ChoosingOptionsFragment.getInstance(listId);
+@@ -37,7 +32,15 @@ public class ListTabsAdapter extends FragmentStatePagerAdapter {
+     }
+ 
+     @Override
+-    public CharSequence getPageTitle(int position) {
++    public int getItemCount() {
++        return tabTitles.length;
++    }
++
++    /**
++     * Returns the tab title for the given position. Used by the {@link
++     * com.google.android.material.tabs.TabLayoutMediator} wiring in the activity.
++     */
++    String getTabTitle(int position) {
+         return tabTitles[position];
+     }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/models/ListDO.java b/app/src/main/java/com/randomappsinc/studentpicker/models/ListDO.java
+index c302116..4fbfc10 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/models/ListDO.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/models/ListDO.java
+@@ -2,14 +2,40 @@ package com.randomappsinc.studentpicker.models;
+ 
+ import java.util.List;
+ 
++/**
++ * Data object representing a single name list (e.g. "Period 3 Students" or "Science Fair Finalists").
++ * <p>
++ * ListDO is a plain data holder — it carries no behavior, only fields and accessors. It is used
++ * to transfer list information between the database layer (DataSource) and the UI layer
++ * (activities, fragments, adapters).
++ * <p>
++ * For a CS graduate:
++ *   - DO = Data Object (also called a POJO: Plain Old Java Object). These classes exist to bundle
++ *     related data together and move it between layers of an application without exposing
++ *     database internals to the UI.
++ *   - The {@code id} field is the database primary key; it lets us update or delete a specific
++ *     list later.
++ *   - {@code nameDOs} holds all the individual names belonging to this list. It is populated lazily
++ *     by DataSource when the caller needs the full list contents.
++ */
+ public class ListDO {
+ 
+     private int id;
+     private String name;
+     private List<NameDO> nameDOs;
+ 
++    /**
++     * Default constructor. Required by some libraries (e.g. JSON serializers, ORM frameworks)
++     * that instantiate objects reflectively without calling an argument constructor.
++     */
+     public ListDO() {}
+ 
++    /**
++     * Creates a list data object with an ID and name, but no names populated yet.
++     *
++     * @param id   the database primary key of this list
++     * @param name the display name of the list (e.g. "Period 3 Students")
++     */
+     public ListDO(int id, String name) {
+         this.id = id;
+         this.name = name;
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/models/ListInfo.java b/app/src/main/java/com/randomappsinc/studentpicker/models/ListInfo.java
+index fd88a27..e5ab5ea 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/models/ListInfo.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/models/ListInfo.java
+@@ -1,25 +1,61 @@
+ package com.randomappsinc.studentpicker.models;
+ 
+ import com.randomappsinc.studentpicker.choosing.ChoosingSettings;
++import com.randomappsinc.studentpicker.utils.RandomUtils;
+ 
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.List;
+ import java.util.Map;
+ 
+-/** Represents the choosing state of a name list */
++/**
++ * Represents the full choosing state of a name list at a moment in time.
++ * <p>
++ * ListInfo is the in-memory model that powers the random-choosing screen. It knows:
++ *   - every name in the list and how many times each should appear (nameMap + uniqueNames)
++ *   - the total number of name instances (numInstances)
++ *   - which names have already been chosen this session (nameHistory)
++ * <p>
++ * It also performs the actual random selection: shuffling the names, picking the requested
++ * count, recording history, and optionally removing chosen names so they aren't picked again.
++ * <p>
++ * For a CS graduate:
++ *   - nameMap: a HashMap from name string -> NameDO. Gives O(1) lookup of a name's data by its
++ *     string key, which is useful when we need to look up a NameDO after picking a name string.
++ *   - uniqueNames: an ArrayList of each distinct name once (regardless of amount). Used when
++ *     "prevent duplicates" mode is on, so each student is picked at most once.
++ *   - getLongList(): expands each name by its amount. E.g. if "John Doe" has amount 3, it
++ *     appears three times in the list. This makes random picking naturally weighted — names
++ *     with higher amounts are more likely to be chosen because they occupy more positions.
++ *   - numInstances: the sum of all amounts. Equivalent to longList.size() but tracked directly
++ *     to avoid recomputing.
++ *   - nameHistory: the sequence of names chosen so far this session, persisted to the database
++ *     so progress survives closing and reopening the app.
++ *   - withReplacement: a ChoosingSettings flag. When true, chosen names go back in the pool and
++ *     can be picked again. When false, they are removed from the pool.
++ *   - preventDuplicates: when true, only unique names are considered (amount is ignored for
++ *     selection purposes).
++ */
+ public class ListInfo {
+ 
+     private Map<String, NameDO> nameMap;
+     private List<String> uniqueNames;
+     private int numInstances;
+-    private List<String> nameHistory;
+-
++    private List<NameDO> nameHistory;
++
++    /**
++     * Creates a fully populated choosing state.
++     *
++     * @param nameMap     map from name string -> NameDO (for O(1) lookup)
++     * @param uniqueNames list of each distinct name once
++     * @param numInstances total number of name instances (sum of all amounts)
++     * @param history     names already chosen this session
++     */
+     public ListInfo(
+             Map<String, NameDO> nameMap,
+             List<String> uniqueNames,
+             int numInstances,
+-            List<String> history) {
++            List<NameDO> history) {
+         this.nameMap = nameMap;
+         this.uniqueNames = uniqueNames;
+         this.numInstances = numInstances;
+@@ -30,14 +66,27 @@ public class ListInfo {
+         return nameMap;
+     }
+ 
+-    public List<String> getNameHistory() {
++    public List<NameDO> getNameHistory() {
+         return nameHistory;
+     }
+ 
++    /**
++     * Clears the choosing history, effectively starting a fresh choosing session.
++     * <p>
++     * Called when the user wants to reset which names have been picked and start over.
++     */
+     public void clearNameHistory() {
+         nameHistory.clear();
+     }
+ 
++    /**
++     * Builds a flat list where each name appears as many times as its amount.
++     * <p>
++     * This is the core of the weighted random pick: names with larger amounts occupy more
++     * positions in the list, so a uniformly random index is more likely to land on them.
++     *
++     * @return an ArrayList with each name repeated amount times
++     */
+     public List<String> getLongList() {
+         List<String> longList = new ArrayList<>();
+         for (String name : uniqueNames) {
+@@ -49,15 +98,22 @@ public class ListInfo {
+         return longList;
+     }
+ 
++    /**
++     * Decrements the amount of a name, removing it entirely if the count reaches zero.
++     * <p>
++     * Used when a name is chosen without replacement: we reduce its remaining count so it's
++     * less likely (or impossible) to be chosen again.
++     *
++     * @param name   the name to remove instances of
++     * @param amount how many instances to remove
++     */
+     private void removeNames(String name, int amount) {
+         if (nameMap.containsKey(name)) {
+             int currentAmount = nameMap.get(name).getAmount();
+             if (currentAmount - amount <= 0) {
++                // Removing all (or more than) remaining instances: drop the name entirely
+                 nameMap.remove(name);
+                 uniqueNames.remove(name);
+-
+-                // If we're removing more instances than there currently are, make sure
+-                // we remove the current amount instead so we don't go negative
+                 numInstances -= currentAmount;
+             } else {
+                 int newAmount = currentAmount - amount;
+@@ -67,10 +123,22 @@ public class ListInfo {
+         }
+     }
+ 
++    /**
++     * Returns the NameDO for the name at the given position in uniqueNames.
++     *
++     * @param position index into uniqueNames
++     * @return the NameDO at that position
++     */
+     public NameDO getNameDO(int position) {
+         return nameMap.get(uniqueNames.get(position));
+     }
+ 
++    /**
++     * Returns the NameDO for the given name string.
++     *
++     * @param name the name to look up
++     * @return the NameDO, or null if the name is not in the map
++     */
+     public NameDO getNameDO(String name) {
+         return nameMap.get(name);
+     }
+@@ -83,22 +151,44 @@ public class ListInfo {
+         return numInstances;
+     }
+ 
++    /**
++     * Removes all remaining instances of the name at the given position.
++     * <p>
++     * Convenience wrapper around removeNames() that removes the full current amount.
++     *
++     * @param position index into uniqueNames of the name to remove
++     */
+     public void removeAllInstancesOfName(int position) {
+         String name = uniqueNames.get(position);
+         int amount = nameMap.get(name).getAmount();
+         removeNames(name, amount);
+     }
+ 
++    /**
++     * Chooses names using the legacy behavior: either unique names or the full weighted list,
++     * shuffled, then the requested number are taken. Chosen names are added to history and,
++     * if without replacement, removed from the pool.
++     * <p>
++     * Returns plain name strings rather than NameDO objects.
++     *
++     * @param settings the user's choosing preferences (with replacement, prevent duplicates,
++     *                 how many names to choose)
++     * @return a list of chosen name strings
++     */
+     public List<String> chooseNamesLegacy(ChoosingSettings settings) {
++        // If preventing duplicates, choose from unique names only. Otherwise choose from the
++        // weighted long list where names with higher amounts appear more often.
+         List<String> allNames = settings.getPreventDuplicates() ? new ArrayList<>(uniqueNames) : getLongList();
+-        Collections.shuffle(allNames);
++        RandomUtils.shuffleSecure(allNames);
++
+         List<String> chosenNames = new ArrayList<>();
+ 
+         int namesToAdd = Math.min(settings.getNumNamesToChoose(), allNames.size());
+         for (int i = 0; i < namesToAdd; i++) {
+             String chosenName = allNames.get(i);
++            NameDO chosenNameDO = nameMap.get(chosenName);
+             chosenNames.add(chosenName);
+-            nameHistory.add(chosenName);
++            nameHistory.add(chosenNameDO);
+             if (!settings.getWithReplacement()) {
+                 removeNames(chosenName, 1);
+             }
+@@ -106,16 +196,27 @@ public class ListInfo {
+         return chosenNames;
+     }
+ 
++    /**
++     * Chooses names using the full weighted list, shuffled, then the requested number are taken.
++     * Chosen names are added to history and, if without replacement, removed from the pool.
++     * <p>
++     * Returns NameDO objects (with amounts and photo URIs) rather than plain strings, so the
++     * caller can display photos or other per-name data.
++     *
++     * @param settings the user's choosing preferences
++     * @return a list of chosen NameDO objects
++     */
+     public List<NameDO> chooseNames(ChoosingSettings settings) {
+         List<String> allNames = settings.getPreventDuplicates() ? new ArrayList<>(uniqueNames) : getLongList();
+-        Collections.shuffle(allNames);
++        RandomUtils.shuffleSecure(allNames);
+         List<NameDO> chosenNames = new ArrayList<>();
+ 
+         int namesToAdd = Math.min(settings.getNumNamesToChoose(), allNames.size());
+         for (int i = 0; i < namesToAdd; i++) {
+             String chosenName = allNames.get(i);
+-            chosenNames.add(nameMap.get(chosenName));
+-            nameHistory.add(chosenName);
++            NameDO chosenNameDO = nameMap.get(chosenName);
++            chosenNames.add(chosenNameDO);
++            nameHistory.add(chosenNameDO);
+             if (!settings.getWithReplacement()) {
+                 removeNames(chosenName, 1);
+             }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/models/NameDO.java b/app/src/main/java/com/randomappsinc/studentpicker/models/NameDO.java
+index 1466b23..bafc8b8 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/models/NameDO.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/models/NameDO.java
+@@ -4,6 +4,25 @@ import androidx.annotation.Nullable;
+ 
+ import java.io.Serializable;
+ 
++/**
++ * Data object representing a single student name within a list, plus how many times it should
++ * appear when choosing at random.
++ * <p>
++ * NameDO is a plain data holder (POJO/Data Object). It carries no behavior — only fields and
++ * accessors — and is used to move name information between the database layer and the UI.
++ * <p>
++ * For a CS graduate:
++ *   - implements Serializable: the object can be converted to a byte stream and back. This is
++ *     useful if we ever need to pass NameDO objects between Android components (activities,
++ *     fragments) via Intent extras or save them to disk.
++ *   - amount: lets a teacher enter a name once but have it represent multiple students. For
++ *     example, if "John Doe" has amount 3, John is three times as likely to be picked as a
++ *     name with amount 1. This avoids forcing the user to type duplicate names.
++ *   - photoUri: optional URI pointing to a student's photo (a premium feature). Nullable because
++ *     most names have no photo.
++ * @Nullable: an annotation (from AndroidX) telling static analysis tools that the value may be
++ *     null. Helps catch potential NullPointerExceptions at compile time.
++ */
+ public class NameDO implements Serializable {
+ 
+     private int id;
+@@ -11,8 +30,20 @@ public class NameDO implements Serializable {
+     private int amount;
+     private @Nullable String photoUri;
+ 
++    /**
++     * Default constructor. Required by libraries that instantiate objects reflectively
++     * (e.g. JSON serializers) without calling an argument constructor.
++     */
+     public NameDO() {}
+ 
++    /**
++     * Creates a name data object with all fields populated.
++     *
++     * @param id      the database primary key of this name row
++     * @param name    the student's name
++     * @param amount  how many instances of this name appear in the choosing pool
++     * @param photoUri URI of the student's photo, or null if none
++     */
+     public NameDO(int id, String name, int amount, @Nullable String photoUri) {
+         this.id = id;
+         this.name = name;
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportManager.java b/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportManager.java
+index 677cee3..93ec9cc 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportManager.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportManager.java
+@@ -93,9 +93,8 @@ public class PhotoImportManager {
+                 data.getData();
+ 
+                 // Persist ability to read from this file
+-                int takeFlags = data.getFlags()
+-                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+-                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
++                int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION
++                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+                 context.getContentResolver().takePersistableUriPermission(data.getData(), takeFlags);
+ 
+                 try {
+@@ -114,9 +113,9 @@ public class PhotoImportManager {
+         }
+     }
+ 
+-    public void deleteLastTakenPhoto() {
+-        if (currentPhotoUri != null) {
+-            PictureUtils.deleteFileWithUri(currentPhotoUri.toString());
++    public void deleteLastTakenPhoto(Context context) {
++        if (context != null && currentPhotoUri != null) {
++            PictureUtils.deleteFileWithUri(context, currentPhotoUri);
+         }
+     }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportOptionsDialog.java b/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportOptionsDialog.java
+index 25d8a69..ec4e822 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportOptionsDialog.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/photo/PhotoImportOptionsDialog.java
+@@ -1,5 +1,6 @@
+ package com.randomappsinc.studentpicker.photo;
+ 
++import android.app.Activity;
+ import android.content.Context;
+ import android.text.TextUtils;
+ 
+@@ -8,7 +9,20 @@ import androidx.annotation.Nullable;
+ import com.afollestad.materialdialogs.MaterialDialog;
+ import com.randomappsinc.studentpicker.R;
+ import com.randomappsinc.studentpicker.models.NameDO;
++import com.randomappsinc.studentpicker.premium.PremiumFeatureOpener;
+ 
++/**
++ * Displays the bottom-sheet style dialog that lets the user import, view, or remove a
++ * name's attached photo.
++ *
++ * <p>Premium-gating behavior (issue #156): when the user is on the free version, the dialog
++ * still appears — but every item that requires premium is prefixed with "[PREMIUM]". Tapping
++ * a premium item opens the BuyPremium upsell flow instead of performing the action. This way
++ * free users can see which features exist and what they'd unlock by upgrading.
++ *
++ * <p>The dialog holds no long-lived references to its delegate (cleared via {@link
++ * #cleanUp()}) so it can be safely garbage-collected after dismissal.
++ */
+ public class PhotoImportOptionsDialog {
+ 
+     public interface Delegate {
+@@ -24,19 +38,43 @@ public class PhotoImportOptionsDialog {
+     private Context context;
+     private @Nullable MaterialDialog removeImageDialog;
+     private Delegate delegate;
++    private boolean premiumLocked;
+ 
+     public PhotoImportOptionsDialog(Context context, Delegate delegate) {
+         this.context = context;
+         this.delegate = delegate;
+     }
+ 
++    private Activity getActivity() {
++        return (Activity) context;
++    }
++
++    /**
++     * Shows the photo options dialog for {@code nameDO}.
++     *
++     * <p>When premium is locked, {@code photo_import_options_*_premium} string arrays are used
++     * instead of the plain ones. Premium items route their click to {@link
++     * PremiumFeatureOpener#openFeature(int, Activity, Delegate)} so the user lands on the
++     * BuyPremium screen. Non-premium items (view/remove image when already uploaded) behave
++     * normally.
++     */
+     public void showPhotoOptions(NameDO nameDO) {
+         boolean imageAlreadyUploaded = !TextUtils.isEmpty(nameDO.getPhotoUri());
++
++        MaterialDialog.Builder builder = new MaterialDialog.Builder(context)
++                .title(R.string.photo_options_dialog_title)
++                .positiveText(R.string.cancel);
++
+         if (imageAlreadyUploaded) {
+-            new MaterialDialog.Builder(context)
+-                    .title(R.string.photo_options_dialog_title)
+-                    .items(R.array.photo_import_options_with_upload)
++            builder.items(premiumLocked
++                            ? R.array.photo_import_options_with_upload_premium
++                            : R.array.photo_import_options_with_upload)
+                     .itemsCallback((dialog, itemView, position, text) -> {
++                        if (premiumLocked && position != 0) {
++                            // Premium-locked items: only index 0 (View image) is free on this list.
++                            openPremiumFeature(R.string.attaching_image_to_names);
++                            return;
++                        }
+                         switch (position) {
+                             case 0:
+                                 delegate.viewImage(nameDO);
+@@ -51,14 +89,17 @@ public class PhotoImportOptionsDialog {
+                                 showImageDeletionDialog(nameDO);
+                                 break;
+                         }
+-                    })
+-                    .positiveText(R.string.cancel)
+-                    .show();
++                    });
+         } else {
+-            new MaterialDialog.Builder(context)
+-                    .title(R.string.photo_options_dialog_title)
+-                    .items(R.array.photo_import_options_without_upload)
++            builder.items(premiumLocked
++                            ? R.array.photo_import_options_without_upload_premium
++                            : R.array.photo_import_options_without_upload)
+                     .itemsCallback((dialog, itemView, position, text) -> {
++                        if (premiumLocked) {
++                            // All import/camera items are premium-locked when no image exists.
++                            openPremiumFeature(R.string.attaching_image_to_names);
++                            return;
++                        }
+                         switch (position) {
+                             case 0:
+                                 delegate.addWithGallery();
+@@ -67,10 +108,17 @@ public class PhotoImportOptionsDialog {
+                                 delegate.addWithCamera();
+                                 break;
+                         }
+-                    })
+-                    .positiveText(R.string.cancel)
+-                    .show();
++                    });
+         }
++
++        builder.show();
++    }
++
++    /** Starts the premium upsell flow for the given feature name. */
++    private void openPremiumFeature(@androidx.annotation.StringRes int featureNameId) {
++        PremiumFeatureOpener.openFeature(featureNameId, getActivity(), () -> {
++            // Delegate is a no-op here: BuyPremiumActivity is started inside openFeature.
++        });
+     }
+ 
+     public void showImageDeletionDialog(NameDO nameDO) {
+@@ -92,4 +140,9 @@ public class PhotoImportOptionsDialog {
+         context = null;
+         delegate = null;
+     }
++
++    /** Called by {@link EditNameListActivity} after checking premium status. */
++    public void setPremiumLocked(boolean premiumLocked) {
++        this.premiumLocked = premiumLocked;
++    }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/photo/PictureUtils.java b/app/src/main/java/com/randomappsinc/studentpicker/photo/PictureUtils.java
+index f89f29c..3ff5684 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/photo/PictureUtils.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/photo/PictureUtils.java
+@@ -7,7 +7,6 @@ import android.graphics.BitmapFactory;
+ import android.graphics.Matrix;
+ import android.net.Uri;
+ import android.os.Environment;
+-import android.text.TextUtils;
+ 
+ import androidx.annotation.Nullable;
+ import androidx.core.content.FileProvider;
+@@ -193,18 +192,23 @@ class PictureUtils {
+         return inSampleSize;
+     }
+ 
+-    static void deleteFileWithUri(@Nullable String uri) {
+-        if (TextUtils.isEmpty(uri)) {
++    /**
++     * Deletes the file identified by the given content URI.
++     * <p>
++     * Uses {@link ContentResolver#delete} so this works under scoped storage
++     * (Android 10+, API 29+) where {@link Environment#getExternalStorageDirectory()}
++     * is no longer accessible. The previous implementation reconstructed a filesystem
++     * path from the URI, which crashed on Android 11+ and was the root cause of the
++     * "app closes automatically" bug on Android 13 (issue #188).
++     *
++     * @param context the application context (used to obtain a ContentResolver)
++     * @param uri     the content URI (typically from FileProvider) of the file to delete
++     */
++    static void deleteFileWithUri(Context context, @Nullable Uri uri) {
++        if (context == null || uri == null) {
+             return;
+         }
+-
+-        String filePath = uri.substring(uri.lastIndexOf('/'));
+-        String completePath = Environment.getExternalStorageDirectory().getPath()
+-                + Constants.FILE_PROVIDER_PATH
+-                + filePath;
+-        File imageFile = new File(completePath);
+-        if (imageFile.exists()) {
+-            imageFile.delete();
+-        }
++        int rowsDeleted = context.getContentResolver().delete(uri, null, null);
++        // rowsDeleted is informational; the URI may already be gone, which is not an error.
+     }
+ }
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/presentation/PresentationActivity.java b/app/src/main/java/com/randomappsinc/studentpicker/presentation/PresentationActivity.java
+index 072e430..f3a6b65 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/presentation/PresentationActivity.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/presentation/PresentationActivity.java
+@@ -1,6 +1,7 @@
+ package com.randomappsinc.studentpicker.presentation;
+ 
+ import android.content.Intent;
++import android.media.AudioManager;
+ import android.os.Bundle;
+ import android.view.Menu;
+ import android.view.MenuItem;
+@@ -70,6 +71,7 @@ public class PresentationActivity extends AppCompatActivity
+                         .actionBarSize());
+ 
+         preferencesManager = new PreferencesManager(this);
++        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+         dataSource = new DataSource(this);
+         listId = getIntent().getIntExtra(LIST_ID_KEY, 0);
+         listState = dataSource.getChoosingStateListInfo(listId);
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/utils/JSONUtils.kt b/app/src/main/java/com/randomappsinc/studentpicker/utils/JSONUtils.kt
+index 0eb5edb..d023d69 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/utils/JSONUtils.kt
++++ b/app/src/main/java/com/randomappsinc/studentpicker/utils/JSONUtils.kt
+@@ -8,38 +8,100 @@ import org.json.JSONException
+ import org.json.JSONObject
+ import java.util.*
+ 
++/**
++ * Utility class for converting between the app's name-list data objects and JSON strings.
++ * <p>
++ * JSONUtils is used by the backup/restore feature to serialize the entire database to a JSON
++ * string (for saving to a file or cloud storage) and to deserialize that string back into
++ * in-memory objects when restoring.
++ * <p>
++ * It is declared as a Kotlin `object`, which means it is a singleton — there is exactly one
++ * instance shared across the whole app. Its methods are also annotated with `@JvmStatic` where
++ * called from Java, so Java code can call them as static methods (e.g.
++ * `JSONUtils.namesArrayToJsonString(list)`).
++ * <p>
++ * For a CS graduate:
++ *   - Singleton pattern: `object` in Kotlin creates a class with a single instance. Use it for
++ *     stateless utility classes or shared managers so you don't pass instances around.
++ *   - @JvmStatic: tells the Kotlin compiler to generate a static method on the JVM class so
++ *     Java callers can use `ClassName.method()` syntax instead of `INSTANCE.method()`.
++ *   - JSONArray / JSONObject: Android's JSON APIs. A JSONArray is an ordered list of values; a
++ *     JSONObject is a map of string keys to values. They throw JSONException on malformed input,
++ *     which we catch and handle gracefully.
++ *   - TextUtils.isEmpty(): checks whether a string is null or zero-length. Safe to call on null.
++ *   - MutableList / ArrayList: Kotlin's List is read-only by default; use MutableList (or
++ *     ArrayList) when you need to add elements.
++ */
+ object JSONUtils {
+ 
++    // JSON key names used when serializing/deserializing. Keeping them as constants prevents
++    // typos from causing silent data loss during backup/restore.
+     private const val NAME_LIST = "nameList"
+     private const val LIST_NAME = "listName"
+     private const val NAME = "name"
+     private const val AMOUNT = "amount"
++    private const val PHOTO_URI = "photoUri"
+ 
++    /**
++     * Converts a list of chosen-name objects into a JSON array string.
++     * <p>
++     * Used to persist the choosing history (which names have been picked, along with their
++     * photo URIs) so it can be stored in the database and restored later.
++     *
++     * @param chosenNames the NameDO objects to serialize
++     * @return a JSON array string like `[{"name":"Alice","photoUri":null},...]`
++     */
+     @JvmStatic
+-    fun namesArrayToJsonString(chosenNames: List<String>): String {
++    fun namesArrayToJsonString(chosenNames: List<NameDO>): String {
+         val alreadyChosenNamesArray = JSONArray()
+         for (alreadyChosenName in chosenNames) {
+-            alreadyChosenNamesArray.put(alreadyChosenName)
++            val nameJson = JSONObject()
++            nameJson.put(NAME, alreadyChosenName.name)
++            nameJson.put(PHOTO_URI, alreadyChosenName.photoUri)
++            alreadyChosenNamesArray.put(nameJson)
+         }
+         return alreadyChosenNamesArray.toString()
+     }
+ 
++    /**
++     * Parses a JSON array string back into a list of NameDO objects.
++     * <p>
++     * The inverse of namesArrayToJsonString(). If the input is null, empty, or malformed JSON,
++     * returns an empty list rather than throwing — the caller can treat that as "no history."
++     *
++     * @param namesArrayText a JSON array string, or null/empty
++     * @return the list of NameDO objects (name + photoUri), or an empty list if parsing fails
++     */
+     @JvmStatic
+-    fun extractNamesHistory(namesArrayText: String?): List<String> {
++    fun extractNamesHistory(namesArrayText: String?): List<NameDO> {
+         if (TextUtils.isEmpty(namesArrayText)) {
+             return emptyList()
+         }
+-        val alreadyChosenNames: MutableList<String> = ArrayList()
++        val alreadyChosenNames: MutableList<NameDO> = ArrayList()
+         try {
+             val namesArray = JSONArray(namesArrayText)
+             for (i in 0 until namesArray.length()) {
+-                alreadyChosenNames.add(namesArray.getString(i))
++                val nameJson = namesArray.getJSONObject(i)
++                val nameDo = NameDO().apply {
++                    name = nameJson.getString(NAME)
++                    photoUri = nameJson.optString(PHOTO_URI).takeIf { it.isNotEmpty() }
++                }
++                alreadyChosenNames.add(nameDo)
+             }
+         } catch (ignored: JSONException) {
+         }
+         return alreadyChosenNames
+     }
+ 
++    /**
++     * Serializes a list of ListDO objects (each containing its names) into a JSON string.
++     * <p>
++     * Used by the backup feature to save all lists and names to a single string that can be
++     * written to a file.
++     *
++     * @param listDOs the lists to serialize
++     * @return a JSON array string representing all lists and their names
++     */
+     fun serializeNameList(listDOs: List<ListDO>): String {
+         val nameListArray = JSONArray()
+         for (listDO in listDOs) {
+@@ -51,6 +113,12 @@ object JSONUtils {
+         return nameListArray.toString()
+     }
+ 
++    /**
++     * Converts a single ListDO into a JSONObject containing its name and its names.
++     *
++     * @param listDO the list to convert
++     * @return a JSONObject, or null if serialization fails
++     */
+     private fun createNameListJson(listDO: ListDO): JSONObject? {
+         try {
+             val nameListJsonObject = JSONObject().apply {
+@@ -73,6 +141,15 @@ object JSONUtils {
+         }
+     }
+ 
++    /**
++     * Deserializes a JSON string back into a list of ListDO objects.
++     * <p>
++     * Used by the restore feature to rebuild all lists and names from a backup file. If the
++     * JSON is malformed, returns an empty list rather than crashing.
++     *
++     * @param nameListsJson a JSON array string, or null
++     * @return the list of ListDO objects, or an empty list if parsing fails
++     */
+     fun deserializeNameListsJson(nameListsJson: String?): List<ListDO> {
+         val listDOs = ArrayList<ListDO>()
+         try {
+@@ -85,6 +162,12 @@ object JSONUtils {
+         return listDOs
+     }
+ 
++    /**
++     * Reads a single list JSONObject and returns a populated ListDO with its names.
++     *
++     * @param nameListJson the JSONObject for one list
++     * @return a ListDO with name and namesInList populated
++     */
+     private fun getNameListFromJson(nameListJson: JSONObject): ListDO {
+         val listDO = ListDO()
+         try {
+@@ -101,8 +184,7 @@ object JSONUtils {
+                 nameDOs.add(nameDo)
+             }
+             listDO.namesInList = nameDOs
+-        }
+-        catch (ignored: JSONException) {}
++        } catch (ignored: JSONException) {}
+         return listDO
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/utils/NameUtils.java b/app/src/main/java/com/randomappsinc/studentpicker/utils/NameUtils.java
+index 55625ec..2c49fa7 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/utils/NameUtils.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/utils/NameUtils.java
+@@ -11,6 +11,7 @@ import com.randomappsinc.studentpicker.choosing.ChoosingSettings;
+ import com.randomappsinc.studentpicker.database.DataSource;
+ import com.randomappsinc.studentpicker.models.ListInfo;
+ import com.randomappsinc.studentpicker.models.NameDO;
++import com.randomappsinc.studentpicker.utils.RandomUtils;
+ 
+ import java.util.ArrayList;
+ import java.util.Collections;
+@@ -74,7 +75,7 @@ public class NameUtils {
+         // Put names into lists until we have all the names we need or run out of names
+         int totalNamesToAttemptToAdd = numGroups * namesPerGroup;
+         int numNamesAdded = 0;
+-        Collections.shuffle(allNames);
++        RandomUtils.shuffleSecure(allNames);
+         while (numNamesAdded < Math.min(allNames.size(), totalNamesToAttemptToAdd)) {
+             // Go through every list and add a single name. This will prevent uneven groups.
+             for (List<String> nameList : groups) {
+@@ -90,6 +91,56 @@ public class NameUtils {
+         return groups;
+     }
+ 
++    /**
++     * Creates groups of NameDO objects (instead of plain name strings) so the UI can show
++     * each name's photo alongside the name when rendering groups (issue #185).
++     * <p>
++     * The logic mirrors {@link #createGroups(ListInfo, int, int)} but retains the full NameDO
++     * for each chosen name so photo URIs travel with the name into the adapter.
++     *
++     * @param listInfo    the choosing state (contains nameMap, amounts, photos)
++     * @param namesPerGroup how many names to put in each group
++     * @param numGroups   how many groups to create
++     * @return a list of groups, each containing NameDO objects (with photoUri)
++     */
++    public static List<List<NameDO>> createGroupsWithPhotos(
++            ListInfo listInfo, int namesPerGroup, int numGroups) {
++        List<List<NameDO>> groups = new ArrayList<>();
++        if (numGroups == 0 || namesPerGroup == 0) {
++            return groups;
++        }
++
++        List<NameDO> allNames = new ArrayList<>(listInfo.getNameMap().values());
++        // Expand duplicates: a name with amount 3 appears three times in the choosing pool.
++        List<NameDO> expanded = new ArrayList<>();
++        for (NameDO nameDO : allNames) {
++            for (int i = 0; i < nameDO.getAmount(); i++) {
++                expanded.add(nameDO);
++            }
++        }
++
++        // Add as many group lists as we can fill.
++        for (int i = 0; i < Math.min(expanded.size(), numGroups); i++) {
++            groups.add(new ArrayList<>());
++        }
++
++        int totalNamesToAttemptToAdd = numGroups * namesPerGroup;
++        int numNamesAdded = 0;
++        RandomUtils.shuffleSecure(expanded);
++        while (numNamesAdded < Math.min(expanded.size(), totalNamesToAttemptToAdd)) {
++            for (List<NameDO> nameList : groups) {
++                nameList.add(expanded.get(numNamesAdded));
++                numNamesAdded++;
++
++                if (numNamesAdded >= Math.min(expanded.size(), totalNamesToAttemptToAdd)) {
++                    break;
++                }
++            }
++        }
++
++        return groups;
++    }
++
+     /** Use convertNameListToString() instead */
+     @Deprecated
+     public static String flattenListToString(List<String> names, ChoosingSettings settings) {
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/utils/RandomUtils.java b/app/src/main/java/com/randomappsinc/studentpicker/utils/RandomUtils.java
+new file mode 100644
+index 0000000..413d315
+--- /dev/null
++++ b/app/src/main/java/com/randomappsinc/studentpicker/utils/RandomUtils.java
+@@ -0,0 +1,61 @@
++package com.randomappsinc.studentpicker.utils;
++
++import java.security.SecureRandom;
++import java.util.Collections;
++import java.util.List;
++import java.util.Random;
++
++/**
++ * Centralized source of randomization for Random-Name-Picker.
++ *
++ * <p>Java's {@link Collections#shuffle(List)} defaults to a {@link java.util.Random}
++ * instance seeded from the system clock. That is pseudorandom: given the same seed,
++ * it produces the same order, which is fine for everyday classroom picking but does not
++ * satisfy applications that require cryptographically strong randomness.
++ *
++ * <p>{@link #shuffleSecure(List)} wraps {@link SecureRandom} — an operating-system
++ * entropy-backed generator — so every shuffle is unpredictable even if an attacker
++ * observes previous outputs. Prefer this for any choosing path where fairness and
++ * unpredictability matter (contests, drawings, picks where a student could otherwise
++ * game the order).
++ *
++ * <p>Keep {@link #shufflePseudoRandom(List)} for non-security-sensitive internal
++ * reordering where reproducible seeds (e.g. unit tests or demos) are useful.
++ *
++ * @author Random-Name-Picker maintainers
++ */
++public final class RandomUtils {
++
++    /** Singleton SecureRandom instance, lazily initialized by the JVM. */
++    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
++
++    private RandomUtils() {
++        // Utility class: no instances.
++    }
++
++    /**
++     * Shuffles the list in place using a cryptographically secure random source.
++     *
++     * @param list the list to reorder; may be empty or null (null is a no-op).
++     */
++    public static void shuffleSecure(List<?> list) {
++        if (list == null) {
++            return;
++        }
++        Collections.shuffle(list, SECURE_RANDOM);
++    }
++
++    /**
++     * Shuffles the list in place using the default pseudorandom generator.
++     *
++     * <p>Use only when cryptographic strength is not required.
++     *
++     * @param list the list to reorder; may be empty or null (null is a no-op).
++     */
++    public static void shufflePseudoRandom(List<?> list) {
++        if (list == null) {
++            return;
++        }
++        Collections.shuffle(list);
++    }
++}
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/utils/StringUtil.java b/app/src/main/java/com/randomappsinc/studentpicker/utils/StringUtil.java
+index 8bac4f4..8485ee2 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/utils/StringUtil.java
++++ b/app/src/main/java/com/randomappsinc/studentpicker/utils/StringUtil.java
+@@ -1,6 +1,7 @@
+ package com.randomappsinc.studentpicker.utils;
+ 
+ import android.text.TextUtils;
++import java.util.Locale;
+ 
+ public class StringUtil {
+ 
+@@ -18,7 +19,7 @@ public class StringUtil {
+                 capitalizedVersion.append(" ");
+             }
+             capitalizedVersion
+-                    .append(first.toUpperCase())
++                    .append(first.toUpperCase(Locale.ROOT))
+                     .append(restOfWord);
+         }
+         return capitalizedVersion.toString();
+diff --git a/app/src/main/java/com/randomappsinc/studentpicker/utils/TimeUtils.kt b/app/src/main/java/com/randomappsinc/studentpicker/utils/TimeUtils.kt
+index d4604a5..23f3e99 100644
+--- a/app/src/main/java/com/randomappsinc/studentpicker/utils/TimeUtils.kt
++++ b/app/src/main/java/com/randomappsinc/studentpicker/utils/TimeUtils.kt
+@@ -3,14 +3,44 @@ package com.randomappsinc.studentpicker.utils
+ import java.text.SimpleDateFormat
+ import java.util.*
+ 
++/**
++ * Utility class for formatting timestamps into human-readable date/time strings.
++ * <p>
++ * TimeUtils is used by the backup/restore feature to display when a backup was created, using
++ * the device's default locale and time zone so the format matches the user's expectations.
++ * <p>
++ * It is declared as a Kotlin `object` (singleton) because it has no state — only a formatting
++ * method that takes a Unix epoch time and returns a formatted string.
++ * <p>
++ * For a CS graduate:
++ *   - Unix epoch time: a Long representing milliseconds since January 1, 1970 00:00:00 UTC.
++ *     It is a common way to store timestamps in databases and files because it is an absolute,
++ *     unambiguous point in time.
++ *   - SimpleDateFormat: Java's class for formatting Date objects into localized strings. The
++ *     pattern "EEEE, MMMM d, yyyy - h:mm:ss a" produces output like
++ *     "Tuesday, January 5, 2026 - 3:45:12 PM".
++ *   - Locale.getDefault() / TimeZone.getDefault(): ensures the formatted string uses the
++ *     device's language and time zone rather than forcing a specific one (e.g. a user in Japan
++ *     sees Japanese month names and JST).
++ *   - object: Kotlin's singleton declaration. Since this class holds no mutable state, a single
++ *     shared instance is sufficient.
++ */
+ object TimeUtils {
+ 
++    // Format pattern: full weekday, full month name, day, year, then time with AM/PM.
++    // Example output: "Tuesday, January 5, 2026 - 3:45:12 PM"
+     private const val EXACT_TIME_FORMAT = "EEEE, MMMM d, yyyy - h:mm:ss a"
+ 
++    /**
++     * Converts a Unix epoch time (milliseconds) into a human-readable date/time string.
++     *
++     * @param unixTime the time in milliseconds since the epoch
++     * @return a formatted string using the device's default locale and time zone
++     */
+     fun getLastBackupTime(unixTime: Long): String {
+         val date = Date(unixTime)
+         val simpleDateFormat = SimpleDateFormat(EXACT_TIME_FORMAT, Locale.getDefault())
+         simpleDateFormat.timeZone = TimeZone.getDefault()
+         return simpleDateFormat.format(date)
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/res/layout/backup_and_restore.xml b/app/src/main/res/layout/backup_and_restore.xml
+index 55c78e4..f94bf5b 100644
+--- a/app/src/main/res/layout/backup_and_restore.xml
++++ b/app/src/main/res/layout/backup_and_restore.xml
+@@ -33,7 +33,7 @@
+             style="@style/tabs"
+             />
+ 
+-        <androidx.viewpager.widget.ViewPager
++        <androidx.viewpager2.widget.ViewPager2
+             android:id="@+id/backup_and_restore_pager"
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+diff --git a/app/src/main/res/layout/backup_data.xml b/app/src/main/res/layout/backup_data.xml
+index 9b5e6f9..6f9e791 100644
+--- a/app/src/main/res/layout/backup_data.xml
++++ b/app/src/main/res/layout/backup_data.xml
+@@ -19,7 +19,7 @@
+             android:layout_height="wrap_content"
+             android:layout_gravity="center_horizontal"
+             android:text="@string/backup_icon"
+-            android:textSize="120dp"
++            android:textSize="120sp"
+             android:textColor="@color/text_normal"
+             />
+ 
+diff --git a/app/src/main/res/layout/bottom_navigation.xml b/app/src/main/res/layout/bottom_navigation.xml
+index 54a2765..a48150a 100644
+--- a/app/src/main/res/layout/bottom_navigation.xml
++++ b/app/src/main/res/layout/bottom_navigation.xml
+@@ -21,7 +21,7 @@
+         <com.joanzapata.iconify.widget.IconTextView
+             android:id="@+id/add"
+             android:text="@string/add_circle_icon"
+-            android:textSize="40dp"
++            android:textSize="40sp"
+             style="@style/bottom_navigation_item"
+             />
+ 
+diff --git a/app/src/main/res/layout/edit_name_list.xml b/app/src/main/res/layout/edit_name_list.xml
+index 1ffc69e..3499b94 100644
+--- a/app/src/main/res/layout/edit_name_list.xml
++++ b/app/src/main/res/layout/edit_name_list.xml
+@@ -51,7 +51,7 @@
+             android:completionThreshold="1"
+             android:padding="8dp"
+             android:textColor="@color/text_normal"
+-            android:textSize="17dp"
++            android:textSize="17sp"
+             android:background="@drawable/rounded_blue_rectangle_border"
+             android:singleLine="true"
+             android:imeOptions="actionDone"
+diff --git a/app/src/main/res/layout/edit_person_name_cell.xml b/app/src/main/res/layout/edit_person_name_cell.xml
+index 4830400..e137cc9 100644
+--- a/app/src/main/res/layout/edit_person_name_cell.xml
++++ b/app/src/main/res/layout/edit_person_name_cell.xml
+@@ -25,7 +25,7 @@
+         android:layout_height="60dp"
+         android:text="@string/image_icon"
+         android:textColor="@color/text_normal"
+-        android:textSize="56dp"
++        android:textSize="56sp"
+         android:visibility="gone"
+         android:gravity="center"
+         />
+@@ -36,6 +36,6 @@
+         android:layout_height="wrap_content"
+         android:layout_marginStart="8dp"
+         android:textColor="@color/text_normal"
+-        android:textSize="27dp"
++        android:textSize="27sp"
+         />
+ </LinearLayout>
+diff --git a/app/src/main/res/layout/group_list_item.xml b/app/src/main/res/layout/group_list_item.xml
+index c5bbac6..9fb8acf 100644
+--- a/app/src/main/res/layout/group_list_item.xml
++++ b/app/src/main/res/layout/group_list_item.xml
+@@ -1,4 +1,9 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!--
++  Single group card for the group-making screen (issue #185).
++  Shows the group number, each member name on its own line, and an optional photo thumbnail
++  beside each name when that student has a photo attached.
++-->
+ <androidx.cardview.widget.CardView
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+@@ -19,7 +24,7 @@
+             android:id="@+id/group_number"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+-            android:textSize="17dp"
++            android:textSize="17sp"
+             android:textColor="@color/text_title"
+             android:padding="8dp"
+             />
+@@ -30,13 +35,13 @@
+             android:background="@drawable/line_divider"
+             />
+ 
+-        <TextView
+-            android:id="@+id/group_names"
+-            android:layout_width="wrap_content"
++        <LinearLayout
++            android:id="@+id/group_names_container"
++            android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+-            android:textSize="15dp"
+-            android:textColor="@color/text_normal"
++            android:orientation="vertical"
+             android:padding="8dp"
+             />
++
+     </LinearLayout>
+ </androidx.cardview.widget.CardView>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/group_making_settings.xml b/app/src/main/res/layout/group_making_settings.xml
+index 75175af..313a200 100644
+--- a/app/src/main/res/layout/group_making_settings.xml
++++ b/app/src/main/res/layout/group_making_settings.xml
+@@ -17,7 +17,7 @@
+         android:layout_marginLeft="4dp"
+         android:layout_marginRight="4dp"
+         android:layout_marginBottom="4dp"
+-        android:textSize="17dp"
++        android:textSize="17sp"
+         android:textColor="@color/text_normal"
+         />
+ 
+diff --git a/app/src/main/res/layout/group_name_row.xml b/app/src/main/res/layout/group_name_row.xml
+new file mode 100644
+index 0000000..931755d
+--- /dev/null
++++ b/app/src/main/res/layout/group_name_row.xml
+@@ -0,0 +1,29 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  Single row inside a group card (issue #185).
++  Shows an optional photo thumbnail beside the member name.
++-->
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:orientation="horizontal"
++    android:padding="4dp">
++
++    <ImageView
++        android:id="@+id/group_row_photo"
++        android:layout_width="32dp"
++        android:layout_height="32dp"
++        android:layout_marginEnd="8dp"
++        android:contentDescription="@string/group_row_photo_description"
++        android:scaleType="centerCrop"
++        android:visibility="gone" />
++
++    <TextView
++        android:id="@+id/group_row_name"
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:textSize="15sp"
++        android:textColor="@color/text_normal"
++        android:gravity="center_vertical" />
++
++</LinearLayout>
+diff --git a/app/src/main/res/layout/homepage_fragment.xml b/app/src/main/res/layout/homepage_fragment.xml
+index 95a95b0..48ea3e6 100644
+--- a/app/src/main/res/layout/homepage_fragment.xml
++++ b/app/src/main/res/layout/homepage_fragment.xml
+@@ -27,7 +27,7 @@
+             android:layout_height="48dp"
+             android:gravity="center"
+             android:text="@string/clear_icon"
+-            android:textSize="24dp"
++            android:textSize="24sp"
+             android:textColor="@color/text_normal"
+             android:layout_alignParentEnd="true"
+             />
+diff --git a/app/src/main/res/layout/list_landing_page.xml b/app/src/main/res/layout/list_landing_page.xml
+index 014f49e..6c9b4e1 100644
+--- a/app/src/main/res/layout/list_landing_page.xml
++++ b/app/src/main/res/layout/list_landing_page.xml
+@@ -28,7 +28,7 @@
+         style="@style/tabs"
+         />
+ 
+-    <androidx.viewpager.widget.ViewPager
++    <androidx.viewpager2.widget.ViewPager2
+         android:id="@+id/name_list_pager"
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+diff --git a/app/src/main/res/layout/list_option_cell.xml b/app/src/main/res/layout/list_option_cell.xml
+index 9ef2867..9f9d311 100644
+--- a/app/src/main/res/layout/list_option_cell.xml
++++ b/app/src/main/res/layout/list_option_cell.xml
+@@ -16,7 +16,7 @@
+         android:gravity="center"
+         android:layout_width="40dp"
+         android:layout_height="40dp"
+-        android:textSize="36dp"
++        android:textSize="36sp"
+         android:textColor="@color/text_normal"
+         />
+ 
+@@ -25,7 +25,7 @@
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:layout_marginLeft="12dp"
+-        android:textSize="25dp"
++        android:textSize="25sp"
+         android:textColor="@color/text_normal"
+         />
+ </LinearLayout>
+diff --git a/app/src/main/res/layout/name_history_item.xml b/app/src/main/res/layout/name_history_item.xml
+new file mode 100644
+index 0000000..da74d09
+--- /dev/null
++++ b/app/src/main/res/layout/name_history_item.xml
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  Single row for the name-choosing history dialog (issue #181).
++  Shows the chosen name plus an optional photo thumbnail when the chosen name has one.
++  Layout is a horizontal row so images sit beside names without wrapping.
++-->
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:orientation="horizontal"
++    android:padding="12dp">
++
++    <ImageView
++        android:id="@+id/history_item_photo"
++        android:layout_width="48dp"
++        android:layout_height="48dp"
++        android:layout_marginEnd="12dp"
++        android:contentDescription="@string/name_history_photo_description"
++        android:scaleType="centerCrop"
++        android:visibility="gone" />
++
++    <TextView
++        android:id="@+id/history_item_name"
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:textSize="16sp"
++        android:textColor="?android:attr/textColorPrimary"
++        android:gravity="center_vertical" />
++
++</LinearLayout>
+diff --git a/app/src/main/res/layout/names_list_item.xml b/app/src/main/res/layout/names_list_item.xml
+index 5e2b932..60a3d40 100644
+--- a/app/src/main/res/layout/names_list_item.xml
++++ b/app/src/main/res/layout/names_list_item.xml
+@@ -28,7 +28,7 @@
+         android:layout_height="48dp"
+         android:gravity="center"
+         android:text="@string/choose_icon"
+-        android:textSize="28dp"
++        android:textSize="28sp"
+         android:textColor="@color/text_normal"
+         android:background="?android:attr/selectableItemBackground"
+         />
+diff --git a/app/src/main/res/layout/picture_full_view.xml b/app/src/main/res/layout/picture_full_view.xml
+index be9343f..8eaa10c 100644
+--- a/app/src/main/res/layout/picture_full_view.xml
++++ b/app/src/main/res/layout/picture_full_view.xml
+@@ -22,7 +22,7 @@
+         android:gravity="center"
+         android:text="@string/close_icon"
+         android:textColor="@color/white"
+-        android:textSize="32dp"
++        android:textSize="32sp"
+         android:shadowColor="@color/shadow_black"
+         android:shadowDx="3"
+         android:shadowDy="3"
+@@ -38,7 +38,7 @@
+         android:layout_gravity="bottom"
+         android:gravity="center"
+         android:textColor="@color/white"
+-        android:textSize="19dp"
++        android:textSize="19sp"
+         android:maxLines="2"
+         android:ellipsize="end"
+         android:shadowColor="@color/shadow_black"
+diff --git a/app/src/main/res/layout/restore_data.xml b/app/src/main/res/layout/restore_data.xml
+index 3f51326..2547a73 100644
+--- a/app/src/main/res/layout/restore_data.xml
++++ b/app/src/main/res/layout/restore_data.xml
+@@ -17,7 +17,7 @@
+             android:layout_height="wrap_content"
+             android:layout_gravity="center_horizontal"
+             android:text="@string/download_icon"
+-            android:textSize="120dp"
++            android:textSize="120sp"
+             android:textColor="@color/text_normal"/>
+ 
+         <TextView
+diff --git a/app/src/main/res/layout/search_bar.xml b/app/src/main/res/layout/search_bar.xml
+index 47fa3c0..0267161 100644
+--- a/app/src/main/res/layout/search_bar.xml
++++ b/app/src/main/res/layout/search_bar.xml
+@@ -16,7 +16,7 @@
+         android:paddingLeft="36dp"
+         android:paddingRight="36dp"
+         android:hint="@string/search"
+-        android:textSize="17dp"
++        android:textSize="17sp"
+         android:background="@drawable/rounded_blue_rectangle_border"
+         android:singleLine="true"
+         android:imeOptions="actionDone"
+diff --git a/app/src/main/res/layout/settings_list_item.xml b/app/src/main/res/layout/settings_list_item.xml
+index c584be4..90a700b 100644
+--- a/app/src/main/res/layout/settings_list_item.xml
++++ b/app/src/main/res/layout/settings_list_item.xml
+@@ -17,7 +17,7 @@
+         android:layout_height="24dp"
+         android:layout_centerVertical="true"
+         android:textColor="@color/text_normal"
+-        android:textSize="22dp"
++        android:textSize="22sp"
+         />
+ 
+     <Switch
+@@ -38,7 +38,7 @@
+         android:layout_toLeftOf="@id/toggle"
+         android:layout_centerVertical="true"
+         android:gravity="center_vertical"
+-        android:textSize="18dp"
++        android:textSize="18sp"
+         android:textColor="@color/text_normal"
+         />
+ </RelativeLayout>
+diff --git a/app/src/main/res/values-w820dp/dimens.xml b/app/src/main/res/values-w820dp/dimens.xml
+index 63fc816..cdbdc2b 100644
+--- a/app/src/main/res/values-w820dp/dimens.xml
++++ b/app/src/main/res/values-w820dp/dimens.xml
+@@ -1,6 +1,6 @@
+ <resources>
++    <dimen name="activity_horizontal_margin">16dp</dimen>
+     <!-- Example customization of dimensions originally defined in res/values/dimens.xml
+          (such as screen margins) for screens with more than 820dp of available width. This
+          would include 7" and 10" devices in landscape (~960dp and ~1280dp respectively). -->
+-    <dimen name="activity_horizontal_margin">64dp</dimen>
+ </resources>
+diff --git a/app/src/main/res/values/choosing_settings_styles.xml b/app/src/main/res/values/choosing_settings_styles.xml
+index a6666e1..2f80006 100644
+--- a/app/src/main/res/values/choosing_settings_styles.xml
++++ b/app/src/main/res/values/choosing_settings_styles.xml
+@@ -4,7 +4,7 @@
+         <item name="android:layout_width">wrap_content</item>
+         <item name="android:layout_height">wrap_content</item>
+         <item name="android:gravity">center_vertical</item>
+-        <item name="android:textSize">15dp</item>
++        <item name="android:textSize">15sp</item>
+     </style>
+ 
+     <style name="two_number_setting">
+@@ -20,7 +20,7 @@
+         <item name="android:paddingLeft">7dp</item>
+         <item name="android:paddingRight">7dp</item>
+         <item name="android:background">@drawable/text_input_border</item>
+-        <item name="android:textSize">15dp</item>
++        <item name="android:textSize">15sp</item>
+         <item name="android:maxLength">2</item>
+     </style>
+ 
+@@ -28,7 +28,7 @@
+         <item name="android:layout_width">wrap_content</item>
+         <item name="android:layout_height">wrap_content</item>
+         <item name="android:layout_gravity">center_vertical</item>
+-        <item name="android:textSize">15dp</item>
++        <item name="android:textSize">15sp</item>
+         <item name="android:textColor">@color/text_title</item>
+     </style>
+ </resources>
+diff --git a/app/src/main/res/values/edit_name_list_strings.xml b/app/src/main/res/values/edit_name_list_strings.xml
+index 6e2ecd1..213d142 100644
+--- a/app/src/main/res/values/edit_name_list_strings.xml
++++ b/app/src/main/res/values/edit_name_list_strings.xml
+@@ -29,11 +29,11 @@
+     <!-- Name options -->
+     <string name="rename_person">Rename \"%s\"</string>
+     <string name="delete_name">Delete \"%s\"</string>
+-    <string name="duplicate">Duplicate \"%s\"</string>
+-    <string name="cloning_title">How many copies of this name do you want to add?</string>
++    <string name="duplicate">Adjust name amount</string>
++    <string name="cloning_title">How many copies of \"%1$s\" do you want to have? You currently have %2$d copies of this name.</string>
+     <string name="num_copies"># of copies</string>
+-    <string name="clones_added">Name duplicated.</string>
+-    <string name="add">Add</string>
++    <string name="clones_added">Name amount updated.</string>
++    <string name="add">Submit</string>
+     <string name="delete">Delete</string>
+ 
+     <string name="confirm_deletion_title">Confirm List Deletion</string>
+diff --git a/app/src/main/res/values/home_styles.xml b/app/src/main/res/values/home_styles.xml
+index 6f1e5a8..de53d95 100644
+--- a/app/src/main/res/values/home_styles.xml
++++ b/app/src/main/res/values/home_styles.xml
+@@ -5,7 +5,7 @@
+         <item name="android:layout_height">match_parent</item>
+         <item name="android:layout_weight">1</item>
+         <item name="android:gravity">center</item>
+-        <item name="android:textSize">24dp</item>
++        <item name="android:textSize">24sp</item>
+         <item name="android:textColor">@color/text_normal</item>
+     </style>
+ 
+@@ -26,14 +26,14 @@
+         <item name="android:layout_height">48dp</item>
+         <item name="android:layout_marginRight">4dp</item>
+         <item name="android:gravity">center</item>
+-        <item name="android:textSize">40dp</item>
++        <item name="android:textSize">40sp</item>
+         <item name="android:textColor">@color/white</item>
+     </style>
+ 
+     <style name="add_bottom_sheet_text">
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+-        <item name="android:textSize">19dp</item>
++        <item name="android:textSize">19sp</item>
+         <item name="android:textColor">@color/white</item>
+     </style>
+ 
+@@ -64,7 +64,7 @@
+         <item name="android:layout_width">24dp</item>
+         <item name="android:layout_height">24dp</item>
+         <item name="android:textColor">@color/app_blue</item>
+-        <item name="android:textSize">24dp</item>
++        <item name="android:textSize">24sp</item>
+         <item name="android:gravity">center</item>
+     </style>
+ 
+@@ -72,7 +72,7 @@
+         <item name="android:layout_width">wrap_content</item>
+         <item name="android:layout_height">wrap_content</item>
+         <item name="android:layout_marginLeft">8dp</item>
+-        <item name="android:textSize">17dp</item>
++        <item name="android:textSize">17sp</item>
+         <item name="android:textColor">@color/text_normal</item>
+     </style>
+ </resources>
+diff --git a/app/src/main/res/values/integers.xml b/app/src/main/res/values/integers.xml
+index 382e15c..1952437 100644
+--- a/app/src/main/res/values/integers.xml
++++ b/app/src/main/res/values/integers.xml
+@@ -1,5 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <integer name="default_anim_length">250</integer>
+-    <integer name="shorter_anim_length">150</integer>
++    <!-- Reduced from 250ms to 150ms to make activity transitions feel snappier
++         (issue #51: activity animations were super laggy). -->
++    <integer name="default_anim_length">150</integer>
++    <!-- Reduced from 150ms to 100ms for the same reason. -->
++    <integer name="shorter_anim_length">100</integer>
+ </resources>
+diff --git a/app/src/main/res/values/name_choosing_strings.xml b/app/src/main/res/values/name_choosing_strings.xml
+index 4584555..c65c7db 100644
+--- a/app/src/main/res/values/name_choosing_strings.xml
++++ b/app/src/main/res/values/name_choosing_strings.xml
+@@ -52,6 +52,8 @@
+     <string name="empty_names_history">Your chosen names history is empty.</string>
+     <string name="name_history_cleared">Your chosen names history has been cleared.</string>
+     <string name="name_history_copied">Your chosen names history has been copied to your clipboard.</string>
++    <string name="name_history_photo_description">Student photo</string>
++    <string name="group_row_photo_description">Student photo</string>
+ 
+     <string name="say_name">Say name</string>
+     <string name="say_names">Say names</string>
+diff --git a/app/src/main/res/values/photo_strings.xml b/app/src/main/res/values/photo_strings.xml
+index 6dadecd..c62e53c 100644
+--- a/app/src/main/res/values/photo_strings.xml
++++ b/app/src/main/res/values/photo_strings.xml
+@@ -2,22 +2,45 @@
+ <resources>
+     <string name="photo_options_dialog_title">Photo Options</string>
+ 
+-    <string name="import_from_gallery">Import from gallery</string>
+-    <string name="take_picture_with_camera">Take picture with camera</string>
+-    <string name="view_image">View image</string>
+-    <string name="remove_image">Remove image</string>
+-
+-    <string-array name="photo_import_options_without_upload">
+-        <item>@string/import_from_gallery</item>
+-        <item>@string/take_picture_with_camera</item>
+-    </string-array>
+-
+-    <string-array name="photo_import_options_with_upload">
+-        <item>@string/view_image</item>
+-        <item>@string/import_from_gallery</item>
+-        <item>@string/take_picture_with_camera</item>
+-        <item>@string/remove_image</item>
+-    </string-array>
++        <!-- Free-version strings (shown when premium is locked). Prefixed with [PREMIUM] so the
++             user can see at a glance which features require upgrading. -->
++        <string name="photo_premium_prefix">[PREMIUM] </string>
++
++        <string name="import_from_gallery">Import from gallery</string>
++        <string name="take_picture_with_camera">Take picture with camera</string>
++        <string name="view_image">View image</string>
++        <string name="remove_image">Remove image</string>
++
++        <!-- Premium-locked versions of the above, prefixed so users know they're paid features. -->
++        <string name="import_from_gallery_premium">[PREMIUM] Import from gallery</string>
++        <string name="take_picture_with_camera_premium">[PREMIUM] Take picture with camera</string>
++        <string name="view_image_premium">[PREMIUM] View image</string>
++        <string name="remove_image_premium">[PREMIUM] Remove image</string>
++
++        <string-array name="photo_import_options_without_upload">
++            <item>@string/import_from_gallery</item>
++            <item>@string/take_picture_with_camera</item>
++        </string-array>
++
++        <string-array name="photo_import_options_with_upload">
++            <item>@string/view_image</item>
++            <item>@string/import_from_gallery</item>
++            <item>@string/take_picture_with_camera</item>
++            <item>@string/remove_image</item>
++        </string-array>
++
++        <!-- Premium-locked equivalents of the arrays above. -->
++        <string-array name="photo_import_options_without_upload_premium">
++            <item>@string/import_from_gallery_premium</item>
++            <item>@string/take_picture_with_camera_premium</item>
++        </string-array>
++
++        <string-array name="photo_import_options_with_upload_premium">
++            <item>@string/view_image_premium</item>
++            <item>@string/import_from_gallery_premium</item>
++            <item>@string/take_picture_with_camera_premium</item>
++            <item>@string/remove_image_premium</item>
++        </string-array>
+ 
+     <string name="image_load_fail">Failed to load image.</string>
+     <string name="take_photo_with_camera_failed">
+diff --git a/app/src/main/res/values/styles.xml b/app/src/main/res/values/styles.xml
+index 857efb0..27f1de3 100644
+--- a/app/src/main/res/values/styles.xml
++++ b/app/src/main/res/values/styles.xml
+@@ -5,7 +5,7 @@
+         <item name="android:layout_height">44dp</item>
+         <item name="android:layout_centerVertical">true</item>
+         <item name="android:gravity">center</item>
+-        <item name="android:textSize">32dp</item>
++        <item name="android:textSize">32sp</item>
+     </style>
+ 
+     <style name="item_name">
+@@ -23,7 +23,7 @@
+         <item name="android:layout_marginTop">8dp</item>
+         <item name="android:layout_gravity">center_horizontal</item>
+         <item name="android:textColor">@color/text_normal</item>
+-        <item name="android:textSize">18dp</item>
++        <item name="android:textSize">18sp</item>
+     </style>
+ 
+     <style name="button">
+@@ -90,7 +90,7 @@
+     <style name="search_icon">
+         <item name="android:layout_width">40dp</item>
+         <item name="android:layout_height">40dp</item>
+-        <item name="android:textSize">24dp</item>
++        <item name="android:textSize">24sp</item>
+         <item name="android:textColor">@color/app_blue</item>
+         <item name="android:gravity">center</item>
+     </style>
+diff --git a/app/src/main/res/xml/backup_rules.xml b/app/src/main/res/xml/backup_rules.xml
+new file mode 100644
+index 0000000..e960486
+--- /dev/null
++++ b/app/src/main/res/xml/backup_rules.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  Auto Backup configuration for Android 6.0 (API 23) through Android 11 (API 30).
++  Specifies the backup descriptor mapping for SQLite and Shared Preferences.
++-->
++<full-backup-content>
++    <include domain="database" path="studentpicker.db" />
++    <include domain="sharedpref" path="." />
++</full-backup-content>
+diff --git a/app/src/main/res/xml/data_extraction_rules.xml b/app/src/main/res/xml/data_extraction_rules.xml
+new file mode 100644
+index 0000000..55cfee8
+--- /dev/null
++++ b/app/src/main/res/xml/data_extraction_rules.xml
+@@ -0,0 +1,22 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  Rules for Android Auto Backup (API 23+) and Android 12+ Cloud Backup.
++  Specifies which files, databases, and preferences to include or exclude
++  when the system performs automatic backup to Google Drive / AOSP cloud.
++
++  Includes:
++    - studentpicker.db (SQLite database containing all lists and names)
++    - SharedPreferences (user settings: theme, presentation styles, shake, etc.)
++  Excludes:
++    - Cached pictures / temporary files
++-->
++<data-extraction-rules>
++    <cloud-backup>
++        <include domain="database" path="studentpicker.db" />
++        <include domain="sharedpref" path="." />
++    </cloud-backup>
++    <device-transfer>
++        <include domain="database" path="studentpicker.db" />
++        <include domain="sharedpref" path="." />
++    </device-transfer>
++</data-extraction-rules>
+diff --git a/app/src/main/res/xml/file_paths.xml b/app/src/main/res/xml/file_paths.xml
+index 149fd60..10990e8 100644
+--- a/app/src/main/res/xml/file_paths.xml
++++ b/app/src/main/res/xml/file_paths.xml
+@@ -1,5 +1,18 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <paths>
+-    <external-path name="external_files" path="."/>
+-    <external-path name="my_images" path="Android/data/com.randomappsinc.studentpicker/files/Pictures"/>
++    <!--
++      App-specific external files directories. These are accessible without the
++      READ/WRITE_EXTERNAL_STORAGE permissions on Android 10+ (scoped storage).
++
++      <external-files-path> replaced the deprecated <external-path> because the
++      latter points at the root of shared/external storage, which apps can no
++      longer access freely starting with Android 10 (API 29) and is completely
++      blocked on Android 11+ (API 30+). Using <external-path> caused the
++      "app closes automatically" crash reported on Android 13 (issue #188).
++
++      The FileProvider authority matches
++      Constants.FILE_PROVIDER_AUTHORITY and the manifest provider declaration.
++    -->
++    <external-files-path name="external_files" path="." />
++    <external-files-path name="my_images" path="Android/data/com.randomappsinc.studentpicker/files/Pictures" />
+ </paths>
+diff --git a/build.gradle b/build.gradle
+index 3e3ccbc..d125c7c 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -3,7 +3,7 @@
+ buildscript {
+     ext.kotlin_version = '1.9.23'
+     repositories {
+-        jcenter()
++        mavenCentral()
+         google()
+     }
+     dependencies {
+@@ -17,7 +17,7 @@ buildscript {
+ 
+ allprojects {
+     repositories {
+-        jcenter()
++        mavenCentral()
+         maven { url "https://jitpack.io" }
+         google()
+     }

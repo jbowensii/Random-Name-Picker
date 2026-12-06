@@ -6,12 +6,21 @@ jacoco {
     toolVersion = "0.8.12"
 }
 
+configurations {
+    jacocoAnt
+}
+
+dependencies {
+    jacocoAnt "org.jacoco:org.jacoco.ant:0.8.12"
+    testRuntimeOnly "org.jacoco:org.jacoco.agent:0.8.12:runtime"
+}
+
 android {
     compileSdk 34
 
-    def versionMajor = 4
-    def versionMinor = 3
-    def versionPatch = 17
+    def versionMajor = 5
+    def versionMinor = 0
+    def versionPatch = 0
 
     defaultConfig {
         applicationId "com.randomappsinc.studentpicker"
@@ -52,8 +61,14 @@ android {
     }
     
     testOptions {
+        unitTests.all {
+            jacoco {
+                includeNoLocationClasses = true
+                excludes = ['jdk.internal.*']
+            }
+        }
         unitTests {
-            // Pure JVM tests — no Android resources needed
+            includeAndroidResources = true
             returnDefaultValues = true
         }
     }
@@ -95,6 +110,45 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }
 
+// ===== JaCoCo Offline Instrumentation =====
+// Pre-instrument classes on disk so Robolectric's sandbox classloader
+// loads instrumented bytecode and JaCoCo probes fire for all app code.
+task instrumentDebugClasses(dependsOn: ['compileDebugJavaWithJavac', 'compileDebugKotlin']) {
+    doLast {
+        ant.taskdef(
+                name: 'jacocoInstrument',
+                classname: 'org.jacoco.ant.InstrumentTask',
+                classpath: configurations.jacocoAnt.asPath
+        )
+        ant.jacocoInstrument(destdir: "$buildDir/intermediates/jacocoinstrumented/classes") {
+            fileset(dir: "$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes") {
+                exclude(name: '**/R.class')
+                exclude(name: '**/R$*.class')
+                exclude(name: '**/BuildConfig.*')
+                exclude(name: '**/Manifest*.*')
+                exclude(name: '**/*Test*.*')
+                exclude(name: 'android/**')
+                exclude(name: '**/databinding/**')
+                exclude(name: '**/*_ViewBinding*')
+            }
+        }
+    }
+}
+
+// Wire testDebugUnitTest to use pre-instrumented classes with JaCoCo agent
+// active for data collection. Offline instrumentation puts probes in bytecode;
+// the runtime agent records probe hits when tests execute them.
+afterEvaluate {
+    tasks.matching { it.name == 'testDebugUnitTest' }.configureEach {
+        dependsOn instrumentDebugClasses
+        classpath = files("$buildDir/intermediates/jacocoinstrumented/classes") + classpath
+        jacoco {
+            enabled = false
+        }
+        jvmArgs "-Djacoco-agent.destfile=$buildDir/jacoco/testDebugUnitTest.exec"
+    }
+}
+
 def coverageSourceDirs = [
         "$projectDir/src/main/java"
 ]
@@ -108,10 +162,19 @@ task jacocoTestReport(type: JacocoReport) {
     dependsOn 'testDebugUnitTest'
     executionData = fileTree(dir: "$buildDir/jacoco", include: "*.exec")
     sourceDirectories = files(coverageSourceDirs)
-    classDirectories = files(
-            files("$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes").builtBy('compileDebugJavaWithJavac'),
-            files("$buildDir/tmp/kotlin-classes/debug").builtBy('compileDebugKotlin')
-    )
+    def fileFilter = [
+            '**/R.class',
+            '**/R$*.class',
+            '**/BuildConfig.*',
+            '**/Manifest*.*',
+            '**/*Test*.*',
+            'android/**/*.*',
+            '**/databinding/**',
+            '**/*_ViewBinding*.*'
+    ]
+    def javaTree = fileTree(dir: "$buildDir/intermediates/javac/debug/compileDebugJavaWithJavac/classes", excludes: fileFilter)
+    def kotlinTree = fileTree(dir: "$buildDir/tmp/kotlin-classes/debug", excludes: fileFilter)
+    classDirectories = files([javaTree, kotlinTree])
     reports {
         html.destination = file("$buildDir/reports/jacoco")
     }

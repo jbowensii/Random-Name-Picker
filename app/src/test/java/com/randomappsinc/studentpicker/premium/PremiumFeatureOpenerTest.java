@@ -10,4 +10,16 @@ public class PremiumFeatureOpenerTest {
     public void classExists() {
         assertNotNull(PremiumFeatureOpener.class);
     }
+
+    @Test
+    public void delegate_interface_hasOpenFeatureMethod() throws Exception {
+        assertNotNull(PremiumFeatureOpener.Delegate.class.getDeclaredMethod("openFeature"));
+    }
+
+    @Test
+    public void openFeature_methodExists() throws Exception {
+        assertNotNull(PremiumFeatureOpener.class.getDeclaredMethod(
+            "openFeature", int.class, android.app.Activity.class,
+            PremiumFeatureOpener.Delegate.class));
+    }
 }

@@ -4,10 +4,10 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertNotNull;
 
-public class RenameDialogTest {
+public class DuplicationDialogCompleteTest {
 
     @Test
     public void classExists() {
-        assertNotNull(RenameDialog.class);
+        assertNotNull(DuplicationDialog.class);
     }
 }
