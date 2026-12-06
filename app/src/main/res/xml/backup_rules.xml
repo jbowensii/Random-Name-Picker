@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Auto Backup configuration for Android 6.0 (API 23) through Android 11 (API 30).
+  Specifies the backup descriptor mapping for SQLite and Shared Preferences.
+-->
+<full-backup-content>
+    <include domain="database" path="studentpicker.db" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

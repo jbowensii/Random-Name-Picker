@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rules for Android Auto Backup (API 23+) and Android 12+ Cloud Backup.
+  Specifies which files, databases, and preferences to include or exclude
+  when the system performs automatic backup to Google Drive / AOSP cloud.
+
+  Includes:
+    - studentpicker.db (SQLite database containing all lists and names)
+    - SharedPreferences (user settings: theme, presentation styles, shake, etc.)
+  Excludes:
+    - Cached pictures / temporary files
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="studentpicker.db" />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="studentpicker.db" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>
